@@ -1,0 +1,11 @@
+[project]
+name = "rio-accessibility"
+version = "0.1.0"
+requires-python = "==3.12.3"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,231 @@
+# Checksums may be added as sha256 after each candidate is inspected.
+[[source]]
+id = "ibge-municipalities-rj"
+url = "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2022/UFs/RJ/RJ_Municipios_2022.zip"
+filename = "RJ_Municipios_2022.zip"
+sha256 = "2158c211288424e6b907f2c7fce95cea5e6decf0038cff748508d4a83fdb364f"
+format = "shapefile"
+reference = "2022 census geography"
+coverage = "Rio de Janeiro state"
+terms = "Verify 2022 archive notice. The 2023 release has CC BY 4.0-compatible terms."
+
+[[source]]
+id = "ibge-tracts-rj"
+url = "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/setores/shp/UF/RJ_setores_CD2022.zip"
+filename = "RJ_setores_CD2022.zip"
+format = "shapefile"
+reference = "2022 census geography"
+coverage = "Rio de Janeiro state"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "ibge-tract-income"
+url = "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios_Rendimento_do_Responsavel/Agregados_por_setores_renda_responsavel_BR_20260508_csv.zip"
+filename = "Agregados_por_setores_renda_responsavel_BR_20260508_csv.zip"
+format = "csv_zip"
+reference = "2022 census, 2026-05-08 release"
+coverage = "Brazil"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "ibge-tract-income-dictionary"
+url = "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios_Rendimento_do_Responsavel/dicionario_de_dados_renda_responsavel_20260508.xlsx"
+filename = "dicionario_de_dados_renda_responsavel_20260508.xlsx"
+format = "xlsx"
+reference = "2022 census, 2026-05-08 release"
+coverage = "Brazil"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "inea-west-atlantic-2025"
+url = "https://relevos.com.br/wp-content/uploads/2026/12/inea-historico-balneabilidade-barra-zona-sul-2025.pdf"
+filename = "inea-historico-balneabilidade-barra-zona-sul-2025.pdf"
+sha256 = "f56366d6cbccb91ee9046f7b965ba56a0a329283121fdab792a73125935f28ad"
+format = "pdf"
+reference = "2025 bulletin history, mirrored by Relevos"
+coverage = "Rio municipal South and Southwest zones"
+terms = "Public mirror. Redistribution terms pending."
+
+[[source]]
+id = "inea-paqueta-2026"
+url = "https://relevos.com.br/wp-content/uploads/2026/12/inea-historico-balneabilidade-paqueta-2026.pdf"
+filename = "inea-historico-balneabilidade-paqueta-2026.pdf"
+format = "pdf"
+reference = "2026 bulletin history sample, mirrored by Relevos"
+coverage = "Paquetá"
+terms = "Public mirror. Redistribution terms pending."
+
+[[source]]
+id = "inea-raw-2026-10"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2026/10/Dados-brutos_Praias_Portal-atualiz.-22-10-26.xlsx"
+filename = "Dados-brutos_Praias_Portal-atualiz.-22-10-26.xlsx"
+format = "xlsx"
+reference = "Publisher describes records from 2005. File name indicates a 2026-10-22 update."
+coverage = "Monitored beaches in Rio de Janeiro state"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "smtr-schedule"
+url = "https://dados.mobilidade.rio/gtfs/schedule"
+filename = "smtr-schedule.zip"
+format = "gtfs"
+reference = "Mutable endpoint. Pin a checksum and confirm service dates after retrieval."
+coverage = "Rio municipal bus and BRT"
+terms = "Confirm publisher terms for exact snapshot."
+
+[[source]]
+id = "osm-urca-scout"
+url = "https://api.openstreetmap.org/api/0.6/map?bbox=-43.174,-22.952,-43.171,-22.949"
+filename = "osm-urca-scout.osm"
+format = "osm"
+reference = "Mutable API sample for tag inspection. Pin a dated extract for routing."
+coverage = "Small Urca bounding box"
+terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "ibge-grid-26"
+url = "https://geoftp.ibge.gov.br/recortes_para_fins_estatisticos/grade_estatistica/censo_2022/grade_estatistica/grade_id26.zip"
+filename = "grade_id26.zip"
+sha256 = "497df9f0f6d33a7db19a89dad8e94023626b7bf75bed61685779f6e74697457c"
+format = "shapefile"
+reference = "2022 census statistical grid, 2025 release"
+coverage = "Quadrant 26, covering the Flamengo screening extent"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "ibge-grid-27"
+url = "https://geoftp.ibge.gov.br/recortes_para_fins_estatisticos/grade_estatistica/censo_2022/grade_estatistica/grade_id27.zip"
+filename = "grade_id27.zip"
+sha256 = "55eefdef102e23a291566d0f43109a17a1a44add721dcdf338f64fd7249c31d2"
+format = "shapefile"
+reference = "2022 census statistical grid, 2025 release"
+coverage = "Quadrant 27, east of the Flamengo screening extent"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "osm-flamengo-scout"
+url = "https://api.openstreetmap.org/api/0.6/map?bbox=-43.177,-22.932,-43.169,-22.925"
+filename = "flamengo.osm"
+sha256 = "320427692e59c1d8a095bfa780df4c86077793ea365c8bd8925d797fc6c57373"
+format = "osm"
+reference = "OSM API response imported 2026-12-24. XML provides element timestamps and no extract-wide data timestamp."
+coverage = "Corrêa Dutra approach and the adjacent Flamengo beach stretch near INEA station FL004"
+terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "relevos-bathing-campaigns"
+url = "https://relevos.com.br/wp-content/uploads/2026/12/relevos-balneabilidade-dados.csv"
+filename = "relevos-balneabilidade-dados.csv"
+sha256 = "a1e90c80ed1262d3ba75312daee0b059f37665e3fc3285f4e36e605d3e57e5ee"
+format = "csv"
+reference = "Third-party transcription of INEA campaign histories, 2019–2026"
+coverage = "Rio zones and sites represented in the transcription"
+terms = "Public download. Redistribution terms pending."
+
+[[source]]
+id = "inea-west-atlantic-2024"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2024/12/barra_e_zona_sul_historico-4.pdf"
+filename = "barra_e_zona_sul_historico-4.pdf"
+sha256 = "5b589af204f39a274cd20d63004e33f60bcda6c93f07a7646752f33c01f7d11e"
+format = "pdf"
+reference = "2024 official campaign history"
+coverage = "Rio municipal South and Southwest zones"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "osm-flamengo-vermelha-corridor"
+url = "https://overpass-api.de/api/interpreter?data=%5Bout%3Axml%5D%5Btimeout%3A45%5D%3B%28way%5B%22highway%22%5D%28-22.958%2C-43.184%2C-22.924%2C-43.159%29%3Bway%5B%22natural%22%3D%22beach%22%5D%28-22.958%2C-43.184%2C-22.924%2C-43.159%29%3B%29%3B%28._%3B%3E%3B%29%3Bout%20meta%3B"
+filename = "flamengo-vermelha-corridor.osm"
+sha256 = "3afaf79d84ee421ff53145be99002bb28b4e5fee426fe67f4bce53038c61ea8d"
+format = "osm"
+reference = "Overpass highway and beach ways with referenced nodes. OSM base timestamp 2026-12-24T21:01:05Z."
+coverage = "Flamengo, Botafogo and Urca walking corridor"
+terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "inea-mage-sao-goncalo-2023"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2023/11/mage_-sao_goncalo_historico.pdf"
+filename = "mage_-sao_goncalo_historico.pdf"
+sha256 = "a901dc5b5768a17ab43539e6f292ceb141165061e7d5d8a24c32d9dd49adac4b"
+format = "pdf"
+reference = "Official 2023 dated history snapshot. Check final observation and station coverage."
+coverage = "Magé and São Gonçalo bulletin series"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "praiashoje-mage-campaigns"
+url = "https://praiashoje.com.br/dados/balneabilidade-mage-e-itaguai-analises.csv"
+filename = "balneabilidade-mage-e-itaguai-analises.csv"
+sha256 = "c71ef68ec43d9b0ce3f0abb08df1d399d5f16a07e15bc83d4866683c22206f96"
+format = "csv"
+reference = "Secondary INEA bulletin transcription. Filter Magé and verify against dated official histories."
+coverage = "Magé and Coroa Grande in Itaguaí"
+terms = "CC BY 4.0 per publisher. Attribute PraiasHoje and link the report."
+
+[[source]]
+id = "inea-niteroi-2025-sample"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2025/04/niteroi_historico-1.pdf"
+filename = "niteroi_historico-1.pdf"
+format = "pdf"
+reference = "2025 partial-year history. Sample for format and station identity checks."
+coverage = "Niterói municipal bathing stations, bay and ocean shores"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "osm-bay-ferries"
+url = "https://overpass-api.de/api/interpreter?data=%5Bout%3Axml%5D%5Btimeout%3A45%5D%3B%28nwr%5B%22amenity%22%3D%22ferry_terminal%22%5D%28-22.98%2C-43.30%2C-22.68%2C-43.03%29%3Bway%5B%22route%22%3D%22ferry%22%5D%28-22.98%2C-43.30%2C-22.68%2C-43.03%29%3Brelation%5B%22type%22%3D%22route%22%5D%5B%22route%22%3D%22ferry%22%5D%28-22.98%2C-43.30%2C-22.68%2C-43.03%29%3B%29%3B%28._%3B%3E%3E%3B%29%3Bout%20meta%3B"
+filename = "guanabara-ferries.osm"
+format = "osm"
+reference = "OSM ferry routes and terminals. Record the extract timestamp and checksum after retrieval."
+coverage = "Guanabara Bay including Praça XV, Arariboia, Charitas, Paquetá and Cocotá"
+terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "osm-bay-ferry-walk-links"
+url = "https://overpass-api.de/api/interpreter?data=%5Bout%3Axml%5D%5Btimeout%3A60%5D%3B%0A%28%0A++way%5B%22highway%22%5D%28-22.911%2C-43.187%2C-22.894%2C-43.164%29%3B%0A++way%5B%22highway%22%5D%28-22.918%2C-43.147%2C-22.885%2C-43.104%29%3B%0A++way%5B%22highway%22%5D%28-22.776%2C-43.119%2C-22.746%2C-43.099%29%3B%0A++nwr%5B%22amenity%22%3D%22ferry_terminal%22%5D%28-22.911%2C-43.187%2C-22.894%2C-43.164%29%3B%0A++nwr%5B%22amenity%22%3D%22ferry_terminal%22%5D%28-22.918%2C-43.147%2C-22.885%2C-43.104%29%3B%0A++nwr%5B%22amenity%22%3D%22ferry_terminal%22%5D%28-22.776%2C-43.119%2C-22.746%2C-43.099%29%3B%0A%29%3B%0A%28._%3B%3E%3E%3B%29%3B%0Aout+meta%3B%0A"
+filename = "ferry-walk-links.osm"
+sha256 = "1e3bf4ddd52edd461965f0604dff77581b17233e638758fb5d4969f908b60ab7"
+format = "osm"
+reference = "OSM Overpass walking connector snapshot. OSM base timestamp 2026-12-24T22:40:54Z."
+coverage = "Praça XV approaches, Arariboia to Icaraí, and Paquetá"
+terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "inea-niteroi-2025-december"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2025/12/niteroi_historico-4.pdf"
+filename = "niteroi_historico-4.pdf"
+sha256 = "66e37813ca7950e6744784fcd15a3a7230271fd63873da84f05b6df714f234c7"
+format = "pdf"
+reference = "December 2025 history release. Verify terminal campaign date and station coverage."
+coverage = "Niterói municipal bathing stations, bay and ocean shores"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "inea-paqueta-2024-december"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2024/12/paqueta_historico-1.pdf"
+filename = "paqueta_historico-1.pdf"
+sha256 = "54e72f05ac36a891677a465fb0c1fa5bbcfced16d7e21d0b22789c0a4b6d0891"
+format = "pdf"
+reference = "December 2024 history referenced by the local Relevos transcription."
+coverage = "Paquetá bathing stations"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "inea-paqueta-2025-december"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2025/12/paqueta_historico-5.pdf"
+filename = "paqueta_historico-5.pdf"
+sha256 = "495a14b51e144a1f886a25222bfed0960218e8b9c85586a44a9d96d712496d01"
+format = "pdf"
+reference = "December 2025 history referenced by the local Relevos transcription."
+coverage = "Paquetá bathing stations"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "osm-niteroi-piratininga-walk"
+url = "https://overpass-api.de/api/interpreter?data=%5Bout%3Axml%5D%5Btimeout%3A90%5D%3B%0A%28%0A++way%5B%22highway%22%5D%28-22.965%2C-43.126%2C-22.908%2C-43.065%29%3B%0A++nwr%5B%22natural%22%3D%22beach%22%5D%28-22.965%2C-43.126%2C-22.908%2C-43.065%29%3B%0A%29%3B%0A%28._%3B%3E%3E%3B%29%3B%0Aout+meta%3B%0A"
+filename = "niteroi-piratininga-walk.osm"
+sha256 = "24ec9dfa6ea4f18abfbf470819877cbfcdf086670c6c10f1b29d3855dc3ba846"
+format = "osm"
+reference = "OSM Overpass walking connector snapshot. OSM base timestamp 2026-12-24T23:05:20Z."
+coverage = "Overlapping Niterói east-shore paths from Icaraí via São Francisco and Charitas toward Piratininga"
+terms = "ODbL. Credit OpenStreetMap contributors."

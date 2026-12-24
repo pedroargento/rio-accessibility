@@ -1,0 +1,53 @@
+ready_from = "08:00"
+ready_until = "10:00"
+boarding_buffer_minutes = 5
+walking_speed_kmh = 4.5
+threshold_minutes = [30, 45, 60, 90, 120, 150]
+
+[terminal."Praça XV"]
+board = "3649949144"
+alight = "3649949144"
+building_way = "193659993"
+
+[terminal.Arariboia]
+board = "1821973344"
+alight = "1821973344"
+building_way = "171108666"
+
+[terminal."Paquetá"]
+board = "12584672792"
+alight = "7405434494"
+building_way = "33762890"
+
+[[origin]]
+id = "rio-centro"
+label = "Rua São José × Rua da Quitanda, Rio"
+node = "481590200"
+
+[[origin]]
+id = "niteroi-terminal"
+label = "Arariboia terminal approach, Niterói"
+node = "1821973344"
+
+[[origin]]
+id = "paqueta-village"
+label = "Rua Furquim Werneck, Paquetá"
+node = "320968565"
+
+[[beach]]
+id = "boa-viagem"
+name = "Boa Viagem"
+station = "BV001"
+node = "1924376943"
+
+[[beach]]
+id = "icarai"
+name = "Icaraí"
+station = "IC001"
+node = "320621241"
+
+[[beach]]
+id = "moreninha"
+name = "Moreninha"
+station = "MR0000"
+node = "2217837848"

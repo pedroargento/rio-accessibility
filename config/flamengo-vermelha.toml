@@ -1,0 +1,24 @@
+# Deliberate origin sample spanning the corridor, selected before routing.
+walking_speed_kmh = 4.5
+threshold_minutes = [15, 30, 45, 60]
+horizon_minutes = 60
+flamengo_node = "335714421"
+vermelha_node = "6142911327"
+vermelha_beach_way = "15059191"
+vermelha_access_way = "655676263"
+
+[[origin]]
+name = "Flamengo, Rua Corrêa Dutra"
+node = "5300230184"
+
+[[origin]]
+name = "Botafogo, Rua Barão de Itambi"
+node = "378684139"
+
+[[origin]]
+name = "Botafogo, Rua General Severiano"
+node = "4237558762"
+
+[[origin]]
+name = "Urca, Rua Urbano Santos"
+node = "186301540"

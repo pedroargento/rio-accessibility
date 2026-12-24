@@ -1,0 +1,7 @@
+# Flamengo waterfront origin window, in west/south/east/north order.
+origin_bounds = [-43.179, -22.940, -43.171, -22.925]
+context_bounds = [-43.184, -22.958, -43.160, -22.924]
+max_origin_displacement_m = 150
+walking_speed_kmh = 4.5
+threshold_minutes = [15, 30, 45]
+horizon_minutes = 60

@@ -1,0 +1,35 @@
+{
+  "input_label": "synthetic walking contract",
+  "network_id": "synthetic-directed-v1",
+  "horizon_minutes": 60,
+  "threshold_minutes": [15, 30, 45, 60],
+  "nodes": [
+    {"node_id": "west"}, {"node_id": "bay"}, {"node_id": "ocean"},
+    {"node_id": "island"}, {"node_id": "far"}
+  ],
+  "edges": [
+    {"from": "west", "to": "ocean", "minutes": 34},
+    {"from": "west", "to": "bay", "minutes": 8},
+    {"from": "bay", "to": "island", "minutes": 3},
+    {"from": "far", "to": "ocean", "minutes": 75}
+  ],
+  "segments": [
+    {"segment_id": "ocean-segment", "in_bay": false, "baseline_status": "reliable"},
+    {"segment_id": "bay-segment", "in_bay": true, "baseline_status": "unreliable"},
+    {"segment_id": "unknown-segment", "in_bay": true, "baseline_status": "unknown"}
+  ],
+  "entrances": [
+    {"entrance_id": "ocean-access", "segment_id": "ocean-segment", "access": "verified", "node": "ocean", "connector_minutes": 1},
+    {"entrance_id": "bay-access-a", "segment_id": "bay-segment", "access": "verified", "node": "bay", "connector_minutes": 3},
+    {"entrance_id": "bay-access-b", "segment_id": "bay-segment", "access": "verified", "node": "bay", "connector_minutes": 1},
+    {"entrance_id": "island-access", "segment_id": "unknown-segment", "access": "verified", "node": "island", "connector_minutes": 1},
+    {"entrance_id": "closed-access", "segment_id": "bay-segment", "access": "closed", "node": "west", "connector_minutes": 0}
+  ],
+  "origins": [
+    {"origin_id": "example-001", "residents": 10, "node": "west", "connector_minutes": 2},
+    {"origin_id": "example-002", "residents": 7, "node": "island", "connector_minutes": 0},
+    {"origin_id": "example-003", "residents": 5, "node": "ocean", "connector_minutes": 0},
+    {"origin_id": "example-004", "residents": 3, "node": null, "connector_minutes": null},
+    {"origin_id": "example-005", "residents": 2, "node": "far", "connector_minutes": 0}
+  ]
+}

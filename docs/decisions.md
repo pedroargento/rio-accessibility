@@ -1,0 +1,20 @@
+# Decision log
+
+| Status | Decision | Evidence or criterion |
+| --- | --- | --- |
+| Set by project scope | Study existing public beaches and keep the direction and magnitude of the practical finding open. Milestone 0 is research design and feasibility. | Project brief. |
+| Recommended | Use the statutory 22-municipality set and 2022 resident weights. Permit cross-boundary routing and competing beaches. | LC 184/2018 and IBGE's common census vintage. Review outer destinations against buffer convergence. |
+| Adopted | Inventory the full Guanabara Bay shoreline and islands. Use the South Zone work as a local example. | Retain the metropolitan resident denominator and verify bay-facing municipality and beach membership against the shoreline. [Bay analysis scope](bay-analysis.md) |
+| Recommended | Use segment-level water status and entrance-level access, grouped by named beach for choice metrics. | Histories exhibit multiple monitoring points per beach. Public access requires separate evidence. |
+| Proposed for pilot | Use 2023–2025 and a yearly 80% reliability rule with coverage criteria. Use 30-minute walking access as the primary threshold. | Compare documented coverage across pilot shores before freezing. Register thresholds, period and date policy before examining headline gains. |
+| Adopted for the Flamengo scout | Use the mapped promenade endpoint near FL004 as a provisional destination. | The mapped route crosses under the highway. Test alternate endpoints if the entrance location changes measured access. |
+| Adopted for scenario analysis | Allow audited public bay beaches to become eligible in restoration. Count only stretches supported by baseline evidence in the planning baseline. | Keep unknown water quality explicit and rerun with unknown bay stretches eligible in both scenarios. Repeat with a recent reference period to account for already realized improvement. [Methodology](methodology.md#how-to-read-the-full-restoration-scenario) |
+| Proposed sensitivity | Include sparsely monitored public bay beaches with repeated unsuitable results in a separate restoration scenario. | Use station-level evidence across multiple years and retain strict annual eligibility results. Assess how much this changes population access. [Methods](methodology.md#sparse-monitoring-with-repeated-unsuitable-results) |
+| Open | Adopt an explicit bay-mouth line and inventory treatment for artificial basins, islands, rocky shore and public beaches with incomplete monitoring. | Review candidate classifications on a map with local evidence. Record conditional bounds for unknown quality and access. |
+| Open | Establish the final baseline period, spatial resolution of mixed stations and approach to intermittently suitable beaches. | Inspect official campaigns, date consistency and crosswalk, then compare reliability and aligned-week specifications. |
+| Open | Choose the tract socioeconomic indicator and resident allocation method. | Confirm the census dictionary and coverage, compare contextual income with sanitation or other candidates and quantify join uncertainty. |
+| Adopted | Exclude parking from car access estimates. | Car trips end at a legal road approach near the beach. Report driving time and round-trip road costs where supported. [Methodology](methodology.md#travel-times-and-estimands) |
+| Conditional | Publish transit estimates only for a network and dates with documented coverage. Treat a Rio municipal bus/BRT demonstration as a limited pilot. | Current confirmed evidence falls short of complete cross-bay service. Verify actual operating calendars and licenses, especially ferries and intermunicipal routes. |
+| Recommended | Use local Python and GeoParquet with routed outputs cached by network, connector and routing parameters. | This permits paired scenarios and subsequent studies to reuse the same geometry and graph without a server. |
+
+Source evidence and licensing gaps are recorded in the [data audit](data-sources.md). Pilot changes to a proposed assumption should record the date, evidence, rationale and affected outputs.

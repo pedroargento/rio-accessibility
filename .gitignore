@@ -1,0 +1,10 @@
+# Local environment
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Raw snapshots, manual downloads and generated outputs stay local.
+# Regenerate derived data from the pinned manifest (config/sources.toml).
+/data/
+/docs/*.pdf
+/docs/*.csv

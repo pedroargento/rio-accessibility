@@ -1,0 +1,23 @@
+# Scout inputs and independently checked route endpoints, 2026-12-24.
+origin_node = "5300230184"
+origin_grid_cell = "200ME61134N87578"
+promenade_node = "335714421"
+station_code = "FL004"
+origin_cell_population = 1749
+walking_speed_kmh = 4.5
+screening_year = 2025
+screening_fraction = 0.8
+pdf_page_columns = [36, 27]
+pdftotext_version = "24.02.0"
+
+# Ordered shared-node route. The two adjacent expressway bridges are excluded.
+way_ids = ["5136170", "1348034647", "228343612", "30420406", "29727268", "30420415", "372935991"]
+
+[comparison]
+beach_id = "praia-vermelha-urca"
+name = "Praia Vermelha"
+station_code = "VR000"
+station_coordinates = [-43.16438056, -22.95530000]
+public_approach = "Praça General Tibúrcio via Avenida Pasteur"
+in_bay = false
+pdf_2024_page_columns = [47, 49]

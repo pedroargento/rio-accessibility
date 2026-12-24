@@ -1,0 +1,51 @@
+# Operator service pattern observed on 2026-12-24. This is a regular
+# Saturday scenario, with no claim about a specific holiday or actual trip.
+review_date = 2026-12-24
+time_zone = "America/Sao_Paulo"
+ready_from = "08:00"
+ready_until = "11:00"
+sample_step_minutes = 1
+boarding_buffer_minutes = [0, 5]
+threshold_minutes = [30, 45, 60, 90]
+
+[[service]]
+id = "praca-xv-to-arariboia"
+origin = "Praça XV"
+destination = "Arariboia"
+source = "https://barcasrio.com.br/linhas_/1009/"
+first_departure = "06:00"
+last_departure = "23:30"
+headway_minutes = 30
+published_upper_crossing_minutes = 22
+full_fare_centavos = 500
+
+[[service]]
+id = "arariboia-to-praca-xv"
+origin = "Arariboia"
+destination = "Praça XV"
+source = "https://barcasrio.com.br/linhas_/1009/"
+first_departure = "05:30"
+last_departure = "23:30"
+headway_minutes = 30
+published_upper_crossing_minutes = 22
+full_fare_centavos = 500
+
+# The listed morning departures cover the readiness window and its next
+# departure. This pilot does not use the differently marked cargo sailings.
+[[service]]
+id = "praca-xv-to-paqueta"
+origin = "Praça XV"
+destination = "Paquetá"
+source = "https://barcasrio.com.br/linhas_/1009-3/"
+departures = ["07:00", "08:30", "10:00", "11:30"]
+published_upper_crossing_minutes = 81
+full_fare_centavos = 500
+
+[[service]]
+id = "paqueta-to-praca-xv"
+origin = "Paquetá"
+destination = "Praça XV"
+source = "https://barcasrio.com.br/linhas_/1009-3/"
+departures = ["06:00", "08:30", "10:00", "11:30"]
+published_upper_crossing_minutes = 81
+full_fare_centavos = 500
