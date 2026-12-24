@@ -1,6 +1,8 @@
 # Data sources and feasibility evidence
 
-Audit dated 2026-12-24. **Inspected** means the browser returned records or a document with data. **Listed** means a publisher index, catalog or archive advertised a file or service. **Reported** means a third party described a feed or successfully processed a snapshot. Local tests with curl against INEA, GeoFTP and the SMTR feed returned DNS errors before HTTP. The browser could read the two sample PDFs below and several publisher indexes, but did not return binary payloads or queried features for local inspection. No local sample or checksum was obtained. A failed probe here leaves publisher-side downloadability unresolved.
+Audit dated 2026-12-24. This page records the Milestone 0 browser audit. Since then the boundary, grid, INEA history, transcription and OSM files used by the pilots have been imported and pinned with SHA-256 checksums in the [source manifest](../config/sources.toml), including the final INEA 2023 South Zone history. The [pilot notes](pilot.md) record those checks. The tables below still describe the remaining gaps.
+
+**Inspected** means the browser returned records or a document with data. **Listed** means a publisher index, catalog or archive advertised a file or service. **Reported** means a third party described a feed or successfully processed a snapshot. Local tests with curl against INEA, GeoFTP and the SMTR feed returned DNS errors before HTTP. The browser could read the two sample PDFs below and several publisher indexes, but did not return binary payloads or queried features for local inspection. No local sample or checksum was obtained. A failed probe here leaves publisher-side downloadability unresolved.
 
 ## Population, socioeconomic data and boundaries
 

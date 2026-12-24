@@ -1,11 +1,18 @@
 [project]
 name = "rio-accessibility"
 version = "0.1.0"
+description = "Reproducible beach-access scenarios for metropolitan Rio de Janeiro"
 requires-python = "==3.12.3"
-dependencies = []
+dependencies = [
+    "duckdb==2.0.1",
+    "geopandas==1.2.1",
+    "osmnx==2.2.0",
+    "pyarrow==27.0.0",
+]
 
 [dependency-groups]
 dev = ["pytest==8.3.5"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

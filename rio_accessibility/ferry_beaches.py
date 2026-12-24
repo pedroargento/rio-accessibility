@@ -11,9 +11,10 @@ import tomllib
 from xml.etree import ElementTree
 
 from rio_accessibility.acquire import inspect_snapshot
-from rio_accessibility.corridor import coordinates, foot_edges, refs, tags
+from rio_accessibility.corridor import coordinates, refs, tags
 from rio_accessibility.ferry import clock_minutes, departures, next_departure
 from rio_accessibility.ferry_bathing import station_audit
+from rio_accessibility.network import walk_edges
 from rio_accessibility.flamengo import distance_m
 from rio_accessibility.walking import nearest
 
@@ -128,7 +129,7 @@ def build(raw, output, paired=False):
             if row["year"] == design["baseline_year"]
         }
     nodes, ways, checksums = load_walking_network(raw, manifest, sources)
-    edges = foot_edges(ways, nodes, settings["walking_speed_kmh"] * 1000 / 60)
+    edges = walk_edges(ways, nodes, settings["walking_speed_kmh"] * 1000 / 60)
     terminals = settings["terminal"]
     origins, beaches = settings["origin"], settings["beach"]
     if paired:

@@ -65,6 +65,11 @@ def station_counts(text, station_code, page_columns):
     counts = Counter()
     for page, width in zip(pages, page_columns):
         rows = [line for line in page.splitlines() if station.search(line)]
+        if width == 0:
+            # A page declared empty, such as a trailing title-only page.
+            if rows:
+                raise ValueError(f"unexpected {station_code} row on a page declared empty")
+            continue
         if len(rows) != 1:
             raise ValueError(f"expected one {station_code} row per page")
         cells = status.findall(station.split(rows[0], maxsplit=1)[1])
@@ -147,19 +152,24 @@ def build_outputs(raw, include_baseline=False):
     comparison = None
     if include_baseline:
         older = sources["inea-west-atlantic-2024"]
+        oldest = sources["inea-west-atlantic-2023"]
         csv_source = sources["relevos-bathing-campaigns"]
-        for source in (older, csv_source):
+        for source in (older, oldest, csv_source):
             checked[source["id"]] = inspect_snapshot(raw / source["filename"], source)
         text_2024 = subprocess.check_output(
             ["pdftotext", "-layout", str(raw / older["filename"]), "-"], encoding="utf-8"
         )
+        text_2023 = subprocess.check_output(
+            ["pdftotext", "-layout", str(raw / oldest["filename"]), "-"], encoding="utf-8"
+        )
         official_2024 = station_counts(text_2024, settings["station_code"], [47, 49])
+        official_2023 = station_counts(text_2023, settings["station_code"], settings["pdf_2023_page_columns"])
         # Both pilot station rows show a suitable January 2 classification
         # omitted from the transcription. January 30 is blank in both rows.
         correction = {"date": "2024-01-02", "status": "Própria", "source": "INEA 2024 PDF"}
         baseline = baseline_screen(
             raw / csv_source["filename"], settings["station_code"],
-            settings["screening_fraction"], {2024: official_2024, 2025: counts}, correction,
+            settings["screening_fraction"], {2023: official_2023, 2024: official_2024, 2025: counts}, correction,
         )
         baseline["source_sha256"] = {
             key: row["sha256"] for key, row in checked.items() if "inea" in key or "relevos" in key
@@ -168,6 +178,7 @@ def build_outputs(raw, include_baseline=False):
         station = candidate["station_code"]
         comparison = baseline_screen(
             raw / csv_source["filename"], station, settings["screening_fraction"], {
+                2023: station_counts(text_2023, station, settings["pdf_2023_page_columns"]),
                 2024: station_counts(text_2024, station, candidate["pdf_2024_page_columns"]),
                 2025: station_counts(text, station, settings["pdf_page_columns"]),
             }, correction,

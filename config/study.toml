@@ -1,0 +1,123 @@
+# Frozen study choices for the metropolitan Guanabara Bay estimate.
+#
+# Frozen on 2026-12-24, before any metropolitan estimate was run. Local pilot
+# results (Flamengo window, Flamengo–Vermelha corridor, Niterói–Paquetá ferry
+# probes) had already been inspected. They are disclosed in docs/decisions.md.
+# A change to any value below needs a dated decision-log entry with evidence,
+# rationale and affected outputs, and the original value stays reported as the
+# pre-registered specification.
+
+[study]
+frozen_on = 2026-12-24
+population_reference_year = 2022
+population_source = "IBGE 2022 statistical grid, native resolution"
+population_weight_field = "TOTAL"
+# LC 184/2018, Article 1. IBGE seven-digit municipality codes.
+resident_municipalities = "LC 184/2018 Article 1, 22 municipalities"
+local_metric_crs = "EPSG:31983"   # SIRGAS 2000 / UTM 23S
+source_crs_geographic = "EPSG:4674"  # x = longitude, y = latitude
+id_columns_as_strings = true
+
+[destinations]
+# Treatment membership is decided by side of the bay-mouth transect, then by
+# shoreline review. Points are the OSM way centroids of the two forts, taken
+# from Overpass at OSM base 2026-12-24T23:32:31Z. Forte São José is part of
+# the Fortaleza de São João complex in Urca. Inside = the bay side (north).
+bay_mouth_west = { lon = -43.1515, lat = -22.9406, osm = "way/42291492", name = "Forte São José (Fortaleza de São João)" }
+bay_mouth_east = { lon = -43.13349, lat = -22.93802, osm = "way/203261900", name = "Fortaleza de Santa Cruz da Barra" }
+treatment = "existing public bathing beaches on the bay side of the transect, mainland and islands, with an audited public approach"
+# Lagoons and artificial bathing basins (for example Piscinão de Ramos) are
+# recorded in the inventory but are neither treatment destinations nor
+# alternatives in the primary run.
+lagoons_and_artificial_basins = "inventory_only"
+# Atlantic and other non-bay beaches are alternatives in both scenarios.
+alternatives = "public beaches outside the transect reachable within the routing horizon"
+entrance_snap_cap_m = 75
+
+[water_quality]
+status_source = "INEA official bulletin classification"
+suitable_status = "Própria"
+baseline_years = [2023, 2024, 2025]
+recent_reference_years = [2024, 2025]
+# Strict annual rule: a stretch is reliable when every baseline year meets all
+# three conditions.
+reliability_threshold = 0.80
+min_classified_campaigns_per_year = 10
+require_all_quarters = true
+# Several stations on one undivided stretch: a campaign is suitable when all
+# required stations are suitable, unsuitable when any is unsuitable, unknown
+# otherwise. Each campaign counts once per stretch.
+multi_station_rule = "all_suitable"
+# Recurrent unsuitable results under sparse monitoring (restoration sensitivity).
+sparse_min_campaigns_per_year = 3
+sparse_min_years = 2
+sparse_rule = "majority unsuitable in each qualifying year"
+
+[water_quality.sensitivity]
+reliability_thresholds = [0.70, 0.90, 1.00]
+# Pooled share across the whole baseline period, with the same coverage rules.
+# Less sensitive to a single campaign than the every-year rule.
+pooled_period_threshold = 0.80
+# Report, for each stretch, how many campaigns would have to change for the
+# annual rule to flip.
+report_margin_in_campaigns = true
+
+[scenarios]
+# Planning case: bay stretches with unknown water quality are unavailable at
+# baseline and eligible under restoration. The two sensitivities are reported
+# in the same table as the headline, not in an appendix.
+primary_unknown_bay_policy = "restore"
+sensitivity_unknown_bay_policies = ["exclude", "eligible_in_both"]
+include_sparse_adverse_scenario = true
+hold_fixed = ["population", "network", "entrances", "access_restrictions", "non_bay_destinations"]
+
+[walking]
+speed_kmh = 4.5
+sensitivity_speeds_kmh = [3.5, 5.0]
+primary_threshold_minutes = 30
+check_threshold_minutes = [15, 45, 60]
+horizon_minutes = 60
+origin_snap_cap_m = 150
+# Standard pedestrian profile: the OSMnx 2.2.0 "walk" network filter, applied
+# to each way's tags with Overpass semantics, plus the explicit-permission
+# override below. Every walkable way is walked in both directions.
+# Barrier nodes are not modeled. tests/test_network.py checks this string
+# against the pinned OSMnx release.
+network_profile = "osmnx-2.2.0-walk"
+network_filter = '["highway"]["area"!~"yes"]["access"!~"private"]["highway"!~"abandoned|bus_guideway|construction|cycleway|motor|no|planned|platform|proposed|raceway|razed|rest_area|services"]["foot"!~"no"]["service"!~"private"]["sidewalk"!~"separate"]["sidewalk:both"!~"separate"]["sidewalk:left"!~"separate"]["sidewalk:right"!~"separate"]'
+# General override, as in the OSRM and Valhalla foot profiles: an explicit
+# pedestrian permission admits a way the OSMnx filter would drop, unless it is
+# an area or not built. Added after the pilot rerun showed the plain filter
+# drops shared seafront paths (highway=cycleway + foot=designated) and roads
+# tagged foot=yes with a separate sidewalk on one side only.
+explicit_foot_values = ["yes", "designated", "permissive"]
+# Documented exceptions to the standard profile. Each entry needs OSM IDs,
+# evidence and a review date. Empty at freeze.
+manual_blocked_nodes = []
+manual_blocked_ways = []
+# Straight-line distance at walking speed is a lower bound on time. Flag any
+# area where network and straight-line x 1.3 results disagree at a threshold.
+straight_line_check_detour = 1.3
+
+[transit]
+primary_threshold_minutes = 45
+check_threshold_minutes = [30, 60]
+service_day = "representative nonholiday Saturday, morning departures, within a verified feed period"
+publish_only_with_documented_coverage = true
+
+[driving]
+endpoint = "legal road approach near each beach"
+parking = "excluded"
+
+[reporting]
+# Every table and figure uses the same thresholds for every origin in a mode.
+common_thresholds = true
+report = ["resolved_share", "full_population_share", "unresolved_residents", "newly_served_range"]
+
+[open]
+# Not frozen. Decide before the step that needs them.
+items = [
+  "tract socioeconomic indicator and resident allocation method",
+  "segment boundaries where stations may describe different water",
+  "transit service date and operator coverage",
+]

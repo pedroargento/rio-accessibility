@@ -12,10 +12,8 @@ from zipfile import ZipFile
 
 from rio_accessibility.acquire import inspect_snapshot
 from rio_accessibility.flamengo import build_outputs, distance_m
+from rio_accessibility.network import walk_edges
 from rio_accessibility.walking import compare, nearest
-
-
-HARD_BARRIERS = {"wall", "fence", "gate", "lift_gate", "swing_gate", "block", "turnstile"}
 
 
 def tags(element):
@@ -24,56 +22,6 @@ def tags(element):
 
 def refs(way):
     return [node.attrib["ref"] for node in way.findall("nd")]
-
-
-def foot_edges(ways, nodes, speed):
-    forbidden = {"no", "private", "customers", "destination", "permissive"}
-    ordinary = {
-        "footway", "path", "pedestrian", "steps", "residential", "living_street",
-        "service", "unclassified", "tertiary", "tertiary_link",
-    }
-    explicit_foot = {"yes", "designated", "official"}
-    blocked = set()
-    for key, node in nodes.items():
-        t = tags(node)
-        if t.get("foot", t.get("access")) in forbidden or (
-            t.get("barrier") in HARD_BARRIERS and t.get("foot") not in explicit_foot
-        ):
-            blocked.add(key)
-
-    edges = {}
-    for way_id, way in ways.items():
-        t = tags(way)
-        road = t.get("highway")
-        if road in {None, "motorway", "motorway_link", "construction", "proposed"}:
-            continue
-        if t.get("foot", t.get("access")) in forbidden or (
-            t.get("foot:conditional") or t.get("access:conditional")
-        ):
-            continue
-        if road not in ordinary and t.get("foot") not in explicit_foot and not (
-            road in {"primary", "secondary", "primary_link", "secondary_link"}
-            and t.get("sidewalk") in {"yes", "both", "left", "right"}
-        ):
-            continue
-        if t.get("sidewalk") == "separate" and road not in {"footway", "path", "pedestrian"}:
-            continue
-        line = refs(way)
-        for start, end in zip(line, line[1:]):
-            if start in blocked or end in blocked or start == end:
-                continue
-            minutes = distance_m(coordinates(nodes[start]), coordinates(nodes[end])) / speed
-            direction = t.get("oneway:foot")
-            pairs = []
-            if direction != "-1":
-                pairs.append((start, end))
-            if direction not in {"yes", "1", "true"}:
-                pairs.append((end, start))
-            for pair in pairs:
-                candidate = (minutes, way_id)
-                if pair not in edges or candidate < edges[pair]:
-                    edges[pair] = candidate
-    return edges
 
 
 def coordinates(node):
@@ -88,11 +36,15 @@ def ring_contains(x, y, ring):
 
 
 def grid_polygons(path, window):
-    """Read polygons touching a small window in the pinned tile 26."""
+    """Read polygons touching a small window in one pinned IBGE grid tile."""
     with ZipFile(path) as archive:
-        shp = archive.read("grade_id26.shp")
-        index = archive.read("grade_id26.shx")
-        dbf = archive.read("grade_id26.dbf")
+        stems = sorted({name[:-4] for name in archive.namelist() if name.lower().endswith(".shp")})
+        if len(stems) != 1:
+            raise ValueError(f"expected one shapefile in the grid archive, found {stems}")
+        stem = stems[0]
+        shp = archive.read(stem + ".shp")
+        index = archive.read(stem + ".shx")
+        dbf = archive.read(stem + ".dbf")
     length, header, width = struct.unpack_from("<IHH", dbf, 4)
     fields, position = {}, 1
     for offset in range(32, header - 1, 32):
@@ -163,7 +115,7 @@ def run(raw, output):
         raise ValueError("Praia Vermelha endpoint must join the beach outline and access path")
 
     speed = settings["walking_speed_kmh"] * 1000 / 60
-    edges = foot_edges(ways, nodes, speed)
+    edges = walk_edges(ways, nodes, speed)
     used_nodes = {node for pair in edges for node in pair}
     sample = settings["origin"]
     cells = origin_cells(raw / grid["filename"], {row["node"]: coordinates(nodes[row["node"]]) for row in sample})

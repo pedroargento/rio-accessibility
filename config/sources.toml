@@ -123,6 +123,16 @@ coverage = "Rio zones and sites represented in the transcription"
 terms = "Public download. Redistribution terms pending."
 
 [[source]]
+id = "inea-west-atlantic-2023"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2023/12/barra_e_zona_sul_historico-6.pdf"
+filename = "barra_e_zona_sul_historico-2023-12-6.pdf"
+sha256 = "e2061a6de5ede42c414555de9c9295ea59c54a1d5cb732e03affd06717acaa93"
+format = "pdf"
+reference = "2023 official campaign history. Final 2023 upload, Last-Modified 2023-12-28, campaigns 2 Jan to 27 Dec. Earlier uploads -5 and below end before 27 Dec."
+coverage = "Rio municipal South and Southwest zones"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
 id = "inea-west-atlantic-2024"
 url = "https://www.inea.rj.gov.br/wp-content/uploads/2024/12/barra_e_zona_sul_historico-4.pdf"
 filename = "barra_e_zona_sul_historico-4.pdf"

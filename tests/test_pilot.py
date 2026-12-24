@@ -8,7 +8,7 @@ from zipfile import ZipFile
 from xml.etree import ElementTree
 
 from rio_accessibility.acquire import acquire, inspect_file
-from rio_accessibility.corridor import foot_edges, ring_contains
+from rio_accessibility.corridor import ring_contains
 from rio_accessibility.ferry import departures, next_departure
 from rio_accessibility.ferry_beaches import earliest_arrivals, paired_thresholds
 from rio_accessibility.flamengo import station_counts
@@ -118,23 +118,6 @@ class BulletinTest(unittest.TestCase):
             station_counts(pages, "FL004", [3, 1])
 
 class CorridorTest(unittest.TestCase):
-    def test_shared_nodes_and_foot_access(self):
-        root = ElementTree.fromstring("""
-            <osm>
-              <node id="a" lon="0" lat="0"/>
-              <node id="b" lon="0" lat="0.001"/>
-              <node id="c" lon="0" lat="0.002"><tag k="barrier" v="gate"/></node>
-              <way id="1"><nd ref="a"/><nd ref="b"/>
-                <tag k="highway" v="footway"/><tag k="oneway:foot" v="-1"/></way>
-              <way id="2"><nd ref="a"/><nd ref="b"/>
-                <tag k="highway" v="trunk"/><tag k="foot" v="no"/></way>
-              <way id="3"><nd ref="b"/><nd ref="c"/><tag k="highway" v="footway"/></way>
-            </osm>
-        """)
-        ways = {way.attrib["id"]: way for way in root.findall("way")}
-        nodes = {node.attrib["id"]: node for node in root.findall("node")}
-        self.assertEqual(set(foot_edges(ways, nodes, 75)), {("b", "a")})
-
     def test_grid_polygon_contains_point(self):
         ring = [(0, 0), (4, 0), (4, 4), (0, 4)]
         self.assertEqual(ring_contains(2, 2, ring), 1)

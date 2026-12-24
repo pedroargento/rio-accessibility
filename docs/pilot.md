@@ -1,17 +1,18 @@
 # Milestone 1 pilot status
 
-The first pass establishes source acquisition and paired walking on a controlled fixture. A Rio pilot run requires verified downloads, populated spatial tables and audited routes. The walking fixture is invented and carries no estimate for Rio.
+The pilot now has pinned local snapshots, reconciled 2023–2025 station histories for Flamengo and Praia Vermelha, and paired walking runs on real OSM extracts and IBGE cells for small, deliberately chosen footprints. None of these runs is a neighborhood or metropolitan estimate. The study choices for the metropolitan run are frozen in [`config/study.toml`](../config/study.toml) and the [decision log](decisions.md). The walking fixture in `tests/fixtures/walking.json` is invented and carries no estimate for Rio.
 
 ## Reproduce the first pass
 
-With Python 3.12.3 available locally, the acquisition and walking commands run with the standard library.
+The project is a uv project with Python 3.12.3 and exact dependency pins in `pyproject.toml` and `uv.lock`. The PDF readers also need Poppler `pdftotext` 24.02.0 on the path.
 
 ```sh
-uv run --offline --no-sync python -m unittest discover -s tests -v
-uv run --offline --no-sync python -m rio_accessibility.walking tests/fixtures/walking.json
+uv sync
+uv run pytest
+uv run python -m rio_accessibility.walking tests/fixtures/walking.json
 ```
 
-With registry access, use `uv lock` and `uv run python -m pytest`. Pytest is pinned in the development group. The current workspace could run the five pytest-compatible test cases via unittest. It could not resolve pytest for the lock file.
+Add `--offline` to `uv run` once the environment is synced and the registry is unreachable.
 
 ```sh
 mkdir -p data/raw
@@ -37,7 +38,7 @@ Walking output includes selected entrance IDs, route status, thresholds, totals,
 | Inner bay | Mauá, Magé | Historical inventory establishes a lead. Confirm current beach extent and public access, then determine whether dated station observations exist. |
 | Atlantic | Copacabana or Piratininga | Validate coastline segmentation and competing public entrances. Confirm common-period status coverage. |
 
-All nine URLs in the starter manifest initially failed DNS resolution from the workspace. The manually supplied boundary, grid, INEA and Flamengo OSM files have since been imported and pinned in the manifest. Grid tile 26 has been verified for the Flamengo screen. A complete metropolitan tile list still needs to be checked against the confirmed study geometry. The manually supplied corridor snapshot supports the four reviewed representative origins. A larger routing buffer and destination inventory are needed before extrapolation. The two mirrored INEA PDFs can be inspected through the browser as described in the [data audit](data-sources.md).
+All nine URLs in the starter manifest initially failed DNS resolution from the workspace. Network access worked on the evening of 2026-12-24, when the INEA 2023 history was fetched with the acquisition command and the uv lock was resolved. The manually supplied boundary, grid, INEA and Flamengo OSM files have since been imported and pinned in the manifest. Grid tile 26 has been verified for the Flamengo screen. A complete metropolitan tile list still needs to be checked against the confirmed study geometry. The manually supplied corridor snapshot supports the four reviewed representative origins. A larger routing buffer and destination inventory are needed before extrapolation. The two mirrored INEA PDFs can be inspected through the browser as described in the [data audit](data-sources.md).
 
 ## Manual intake on 2026-12-24
 
@@ -74,15 +75,17 @@ At FL004, 57 of 63 published 2025 classifications were suitable (90.5%). This cl
 
 ### Reconcile the 2023–2025 station baseline
 
-Run `uv run --offline --no-sync python -m rio_accessibility.flamengo --baseline` after importing the Relevos CSV and INEA 2024 PDF. The extra output is `data/derived/flamengo-baseline-screen.json`.
+Run `uv run --offline --no-sync python -m rio_accessibility.flamengo --baseline` after importing the Relevos CSV and the INEA 2023 and 2024 PDFs. The extra output is `data/derived/flamengo-baseline-screen.json`.
 
 | Year | Suitable / classified | Share | Evidence |
 | --- | ---: | ---: | --- |
-| 2023 | 34 / 93 | 36.6% | Secondary transcription. Original PDF still to be checked locally. |
+| 2023 | 34 / 93 | 36.6% | INEA final 2023 history (upload of 28 December 2023, campaigns through 27 December) agrees with the transcription. |
 | 2024 | 77 / 96 | 80.2% | INEA PDF. Added its January 2 suitable classification, absent from the CSV. January 30 is blank in the PDF and absent from the CSV. |
 | 2025 | 57 / 63 | 90.5% | Relevos CSV totals agree with the INEA history. |
 
-All three years have classified observations in each quarter. The 2023 share fails the proposed threshold of 80% in every year, so the provisional station baseline is unreliable. The 2024 PDF reconciliation confirms aggregate status counts. The January 2 and January 30 checks used the PDF's word coordinates. The CSV also has an impossible FL004 date, April 31, 2021, outside the pilot window. This reinforces the need to validate dates before using the broader transcription. No paired accessibility estimate follows from this station check alone. [Relevos dataset](https://relevos.com.br/wp-content/uploads/2026/12/relevos-balneabilidade-dados.csv) · [INEA 2024 history](https://www.inea.rj.gov.br/wp-content/uploads/2024/12/barra_e_zona_sul_historico-4.pdf)
+All three years have classified observations in each quarter. The 2023 share fails the 80% threshold, so the station baseline is unreliable. INEA re-uploads each year's history as campaigns accumulate. Earlier 2023 uploads end on 21 December or before and give 33 / 92, so the manifest pins the final upload.
+
+Flamengo's second station, FL000, gives 31 / 93 (33.3%) in 2023, 76 / 96 (79.2%) in 2024 and 53 / 63 (84.1%) in 2025 in the same official files. Its 2024 share is just under the rule. The pilot uses FL004 alone. Under the frozen multi-station rule, or if FL000 marks a separate stretch, Flamengo also fails the 2024–2025 reference period. The zero gain reported below for that period depends on the single-station choice and must be revisited when the Flamengo stretches are delineated. The 2024 PDF reconciliation confirms aggregate status counts. The January 2 and January 30 checks used the PDF's word coordinates. The CSV also has an impossible FL004 date, April 31, 2021, outside the pilot window. This reinforces the need to validate dates before using the broader transcription. No paired accessibility estimate follows from this station check alone. [Relevos dataset](https://relevos.com.br/wp-content/uploads/2026/12/relevos-balneabilidade-dados.csv) · [INEA 2024 history](https://www.inea.rj.gov.br/wp-content/uploads/2024/12/barra_e_zona_sul_historico-4.pdf)
 
 ## Atlantic comparison — Praia Vermelha
 
@@ -94,7 +97,7 @@ Praia Vermelha in Urca is the provisional comparison outside the bay treatment a
 | 2024 | 88 / 96 | 91.7% |
 | 2025 | 59 / 63 | 93.7% |
 
-All four quarters are represented in each year. The 2023 counts are from the secondary transcription. The 2024 and 2025 counts reconcile with the official-history PDFs. As at Flamengo, the 2024 transcription omits a suitable January 2 result and has no January 30 result, which is blank in the PDF. Praia Vermelha clears the provisional reliability rule and is a candidate in both scenarios. Flamengo enters the restored scenario under the provisional baseline rule. The two-beach run requires a connected network and reviewed endpoints.
+All four quarters are represented in each year. All three years reconcile with the official-history PDFs. As at Flamengo, the 2024 transcription omits a suitable January 2 result and has no January 30 result, which is blank in the PDF. Praia Vermelha clears the provisional reliability rule and is a candidate in both scenarios. Flamengo enters the restored scenario under the provisional baseline rule. The two-beach run requires a connected network and reviewed endpoints.
 
 The command with `--baseline` writes `data/derived/praia-vermelha-baseline-screen.json`. The source manifest pins the successful manually exported Overpass corridor snapshot, with OSM base timestamp 2026-12-24T21:01:05Z. The [saved Overpass query](../config/flamengo-vermelha.overpassql) can be run in [Overpass Turbo](https://overpass-turbo.eu/) and exported using **Export → raw OSM data → download**. A new live export is a new snapshot and will have its own checksum. [Overpass Turbo export documentation](https://wiki.openstreetmap.org/wiki/Overpass_turbo)
 
@@ -108,14 +111,14 @@ uv run --offline --no-sync python -m rio_accessibility.corridor
 
 | Representative origin | Cell residents | To Flamengo | To Praia Vermelha | Within 30 minutes after restoration |
 | --- | ---: | ---: | ---: | --- |
-| Rua Corrêa Dutra, Flamengo | 1,749 | 8.6 min | 63.0 min | Newly covered |
-| Rua Barão de Itambi, Botafogo | 1,066 | 26.8 min | 38.5 min | Newly covered |
-| Rua General Severiano, Botafogo | 302 | 46.6 min | 16.7 min | Already covered |
-| Rua Urbano Santos, Urca | 125 | 59.2 min | 8.5 min | Already covered |
+| Rua Corrêa Dutra, Flamengo | 1,749 | 8.6 min | 62.3 min | Newly covered |
+| Rua Barão de Itambi, Botafogo | 1,066 | 26.8 min | 38.4 min | Newly covered |
+| Rua General Severiano, Botafogo | 302 | 45.9 min | 16.7 min | Already covered |
+| Rua Urbano Santos, Urca | 125 | 58.5 min | 8.5 min | Already covered |
 
 At 30 minutes the resident-weighted count rises from 427 to 3,242 in these four deliberately selected cells, a difference of 2,815. The shorter 2024–2025 baseline yields zero gain because both stations clear the rule in those years and both destinations start eligible. The contrast quantifies dependence on the study period for this sample.
 
-The route uses shared OSM nodes and 4.5 km/h with no off-network connectors. The IBGE population weight comes from the polygon containing each representative street node. Flamengo uses the documented promenade proxy and Praia Vermelha uses node `6142911327`, where footway `655676263` meets the mapped beach. The route check reproduced the Flamengo scout walk and verified costs against the mapped path lengths and straight-line lower bounds. Under the assumed speed, even the straight-line distances to Praia Vermelha from the two gaining origins exceed 30 minutes. The 63-minute route is available in the path diagnostics and falls outside the 60-minute scenario reporting horizon.
+The route uses shared OSM nodes, the frozen standard pedestrian profile and 4.5 km/h with no off-network connectors. Replacing the earlier custom filter with that profile on 2026-12-24 shortened some routes by up to 0.7 minutes and left every count unchanged. The IBGE population weight comes from the polygon containing each representative street node. Flamengo uses the documented promenade proxy and Praia Vermelha uses node `6142911327`, where footway `655676263` meets the mapped beach. The route check reproduced the Flamengo scout walk and verified costs against the mapped path lengths and straight-line lower bounds. Under the assumed speed, even the straight-line distances to Praia Vermelha from the two gaining origins exceed 30 minutes. The 62-minute route is available in the path diagnostics and falls outside the 60-minute scenario reporting horizon.
 
 The sample omits other beaches, travel modes and variation within cells. It cannot estimate either neighborhood-wide or metropolitan gains. Some mapped major roads use explicit pedestrian permission or sidewalk tags. A broader pilot should test alternative network filters, walking speeds and destinations. Geometries are based on © OpenStreetMap contributors. [OSM attribution and license](https://www.openstreetmap.org/copyright)
 

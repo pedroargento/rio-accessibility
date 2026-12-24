@@ -8,7 +8,8 @@ import tomllib
 from xml.etree import ElementTree
 
 from rio_accessibility.acquire import inspect_snapshot
-from rio_accessibility.corridor import coordinates, foot_edges, grid_polygons, refs, ring_contains, tags
+from rio_accessibility.corridor import coordinates, grid_polygons, refs, ring_contains, tags
+from rio_accessibility.network import walk_edges
 from rio_accessibility.flamengo import build_outputs, distance_m
 from rio_accessibility.flamengo_figures import render
 from rio_accessibility.walking import compare, nearest
@@ -68,7 +69,7 @@ def build(raw, output):
     nodes = {node.attrib["id"]: node for node in root.findall("node")}
     ways = {way.attrib["id"]: way for way in root.findall("way")}
     speed = config["walking_speed_kmh"] * 1000 / 60
-    edges = foot_edges(ways, nodes, speed)
+    edges = walk_edges(ways, nodes, speed)
     active = {node for pair in edges for node in pair}
     # Use street or footpath nodes as within-cell origin proxies. Avoid choosing
     # a node that participates only in a major-road centerline.

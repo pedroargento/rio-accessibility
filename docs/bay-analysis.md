@@ -84,13 +84,15 @@ Three representative origins and three candidate beaches are specified in the [p
 
 | Representative origin | Candidate beach | Walking-only median | Walking and ferry median |
 | --- | --- | ---: | ---: |
-| Rua São José × Rua da Quitanda, Rio | Boa Viagem | No modeled path | 80.2 min |
-| Rua São José × Rua da Quitanda, Rio | Icaraí | No modeled path | 97.6 min |
+| Rua São José × Rua da Quitanda, Rio | Boa Viagem | No modeled path | 78.7 min |
+| Rua São José × Rua da Quitanda, Rio | Icaraí | No modeled path | 91.4 min |
 | Rua São José × Rua da Quitanda, Rio | Moreninha | No modeled path | 145.3 min |
-| Arariboia terminal approach, Niterói | Boa Viagem | 31.7 min | 31.7 min |
+| Arariboia terminal approach, Niterói | Boa Viagem | 30.2 min | 30.2 min |
 | Rua Furquim Werneck, Paquetá | Moreninha | 12.5 min | 12.5 min |
 
-Boa Viagem is within 90 minutes for 100 of the 120 tested ready times at the Rio origin once ferries are available. This is a share of model start times, with no population or behavior weights. It illustrates how itineraries might change if the candidate bathing destinations are suitable. The comparison uses a limited set of destinations and walking extracts. A water-quality baseline requires their histories and the competing beach inventory before estimating additional access. Mode comparisons with bus or road alternatives also require networks for those modes.
+Walking links use the frozen standard pedestrian profile in [`config/study.toml`](../config/study.toml) since 2026-12-24. The earlier custom filter dropped shared seafront paths and roads with explicit pedestrian permission, which lengthened some Niterói walks by about six minutes.
+
+Boa Viagem is within 90 minutes for 104 of the 120 tested ready times at the Rio origin once ferries are available. This is a share of model start times, with no population or behavior weights. It illustrates how itineraries might change if the candidate bathing destinations are suitable. The comparison uses a limited set of destinations and walking extracts. A water-quality baseline requires their histories and the competing beach inventory before estimating additional access. Mode comparisons with bus or road alternatives also require networks for those modes.
 
 Run `uv run --offline --no-sync python -m rio_accessibility.ferry_beaches`. The command generates a JSON comparison with per-destination times, access curves and example itineraries, plus a GeoJSON of the verified shared-node walking paths. Operator fares are included as illustrative full-fare one-way costs for the example itineraries. [Barcas Rio timetables and fares](https://barcasrio.com.br/linhas-horarios-e-tarifas/)
 
@@ -114,17 +116,21 @@ Run `uv run --offline --no-sync python -m rio_accessibility.ferry_bathing` to re
 
 The 2025 station records make Piratininga the baseline option in this four-beach inventory. Restoration also makes the monitored stretches at Boa Viagem, Icaraí and Moreninha eligible. Run the comparison with `uv run --offline --no-sync python -m rio_accessibility.ferry_beaches --water-quality-2025`. Outputs are `ferry-beach-2025-comparison.json` and `ferry-beach-2025-walking-links.geojson` under `data/derived/`.
 
-| Representative origin | Time threshold | Walking only, baseline → restoration | Walking and ferries, baseline → restoration |
-| --- | ---: | ---: | ---: |
-| Rio Centro | 90 min | 0 → 0 | 0 → 100 |
-| Arariboia, Niterói | 45 min | 0 → 120 | 0 → 120 |
-| Rua Furquim Werneck, Paquetá | 30 min | 0 → 120 | 0 → 120 |
-| Via Chico Xavier, Piratininga | 30 min | 120 → 120 | 120 → 120 |
+Each cell counts start minutes, out of 120, with a beach within the threshold, as baseline → restoration. Every origin is shown at the same thresholds.
 
-Counts refer to the 120 Saturday start minutes at each origin. The two extracts leave Piratininga disconnected from the Arariboia walking component. Even a straight-line last walk from any modeled ferry terminal would take at least 114 minutes at 4.5 km/h, before any waiting or time aboard. The absence of a 90-minute trip to the specified Piratininga approach therefore holds even if a shorter walking connection is later mapped. This check applies to the modeled ferry terminals, streets, speeds and destination set. Bus and car service could give different results. Via Chico Xavier already reaches the Piratininga seafront approach on foot in about 10 minutes. The results describe representative routes and start times. Population weights and a larger set of qualifying alternative beaches are needed for a regional gain estimate.
+| Representative origin | Mode | 30 min | 45 min | 60 min | 90 min |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rio Centro | Walking only | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
+| Rio Centro | Walking and ferries | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 104 |
+| Arariboia, Niterói | Walking only | 0 → 0 | 0 → 120 | 0 → 120 | 0 → 120 |
+| Arariboia, Niterói | Walking and ferries | 0 → 0 | 0 → 120 | 0 → 120 | 0 → 120 |
+| Rua Furquim Werneck, Paquetá | Either | 0 → 120 | 0 → 120 | 0 → 120 | 0 → 120 |
+| Via Chico Xavier, Piratininga | Either | 120 → 120 | 120 → 120 | 120 → 120 | 120 → 120 |
+
+Counts refer to the 120 Saturday start minutes at each origin. With the standard pedestrian profile the two extracts now join, and Arariboia reaches the Piratininga approach on foot in about 180 minutes, beyond every reported threshold. A straight-line last walk from any modeled ferry terminal would take at least 114 minutes at 4.5 km/h, so no 90-minute trip to that approach exists through these terminals. This check applies to the modeled ferry terminals, streets, speeds and destination set. Bus and car service could give different results. Via Chico Xavier already reaches the Piratininga seafront approach on foot in about 10 minutes. The results describe representative routes and start times. Population weights and a larger set of qualifying alternative beaches are needed for a regional gain estimate.
 
 ## Analysis sequence
 
-1. Confirm the shoreline and bay-mouth boundary, then catalog candidate beaches, water quality stations and access points around every shore.
+1. Apply the frozen bay-mouth transect between Forte São José and Fortaleza de Santa Cruz ([study choices](../config/study.toml)), confirm the shoreline, then catalog candidate beaches, water quality stations and access points around every shore.
 2. Complete the first inner-bay imports and pair them with a Niterói shore audit, including ocean alternatives and an island connection. Use a region-wide network snapshot with municipal and mode coverage checks before attempting region-wide routing.
 3. Run walking and other modes where source coverage supports them, compare common time thresholds and baseline periods, then add validated cost comparisons and contextual recovery cases.

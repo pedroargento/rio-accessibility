@@ -8,6 +8,8 @@ walking_speed_kmh = 4.5
 screening_year = 2025
 screening_fraction = 0.8
 pdf_page_columns = [36, 27]
+# Final 2023 upload: two station pages, then two title-only pages.
+pdf_2023_page_columns = [47, 46, 0, 0]
 pdftotext_version = "24.02.0"
 
 # Ordered shared-node route. The two adjacent expressway bridges are excluded.
