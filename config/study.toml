@@ -118,6 +118,19 @@ promenade_gap_cap_m = 25
 # re-enter. Wider than the 60-minute horizon at 4.5 km/h (4.5 km).
 regional_network_source = "geofabrik-sudeste-2026-01-01"
 regional_buffer_m = 5000
+# Metropolitan approach rule (decided 2026-12-25, before any metropolitan
+# estimate). Headline: a beach is reachable wherever an existing walkable node
+# lies within approach_gap_m of its sand (OSM natural=beach outline in the
+# regional snapshot), excluding nodes that touch only arterial roads. The walk
+# from the node to the sand adds gap / speed. Beaches without a mapped outline
+# use the nearest such node within station_fallback_m of an INEA station.
+# Hand-checked entrances are always kept. Beaches with documented barriers
+# (config/access-barriers.csv) are a separate reported layer: their gain
+# needs access works, not only clean water. Checked-entrances-only results
+# are an internal audit diagnostic, not a reported result.
+approach_gap_m = 20
+approach_arterials = ["trunk", "trunk_link", "primary", "primary_link"]
+station_fallback_m = 150
 # Straight-line distance at walking speed is a lower bound on time. Flag any
 # area where network and straight-line x 1.3 results disagree at a threshold.
 straight_line_check_detour = 1.3

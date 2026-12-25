@@ -1,0 +1,21 @@
+beach_id,osm,method,note
+leme,way/14585813,name,
+copacabana,relation/5514745,name and station distance,
+diabo,way/15061804,name,
+arpoador,way/224432056,name,
+ipanema,way/42364539,name and station distance,
+leblon,way/14584821,name and station distance,
+vidigal,way/15063192,name,
+pepino,way/15065321,name,
+joatinga,way/15065599,name,
+barra-da-tijuca,relation/5528552,name and station distance,
+recreio-reserva,relation/19405220,station distance (50 m),OSM names it Praia da Reserva
+recreio,way/372177028,name and station distance,
+pontal-sernambetiba,way/15069623,name,
+pontal-sernambetiba,way/962414400,station distance (30 m),Praia da Macumba; INEA's PS000 and PS001 lie on this stretch
+prainha-rio,relation/5538967,name and location,Near Grumari; two other OSM beaches named Prainha are outside Rio
+grumari,relation/5538963,name and station distance,
+barra-guaratiba,relation/5538961,name,
+itaipu,way/29148758,name and station distance,
+itacoatiara,way/29148423,name and station distance,
+ipiranga,way/326236333,station distance (186 m),Unnamed outline; nearest sand to IN0000

@@ -10,6 +10,9 @@ Setup is in the [README](../README.md#setup). Analysis commands use local snapsh
 | --- | --- | --- |
 | `uv run python -m rio_accessibility.acquire [source-id ...]` | Snapshots and receipts in `data/raw/` | [Acquisition](#acquisition) |
 | `uv run python -m rio_accessibility.regional_network` | `walk-network/nodes.parquet`, `edges.parquet`, `network.json` | [Regional walking network](#regional-walking-network--2026-12-25) |
+| `uv run python -m rio_accessibility.approaches` | `approaches.parquet`, `approaches.json` (run after `regional_network`, `screen`, `destinations`) | [Metropolitan walking estimate](#metropolitan-walking-estimate--first-run-2026-12-25) |
+| `uv run python -m rio_accessibility.metro_walk` | `metro-walk.json`, `metro-walk-cells.parquet` (run after `approaches`, `population`, `cases`) | [Metropolitan walking estimate](#metropolitan-walking-estimate--first-run-2026-12-25) |
+| `uv run python -m rio_accessibility.metro_walk --pilot-check` | `metro-walk-pilot-check.json` (run after `regional_network`, `population` and `local_walk`) | [Routing check](#routing-on-the-regional-network--2026-12-25) |
 | `uv run python -m rio_accessibility.population` | `population-cells.parquet`, `population-check.json` | [Metropolitan population](#metropolitan-population--2026-12-25) |
 | `uv run python -m rio_accessibility.cases` | `case-units.geojson`, `case-units.json` (run after `population`) | [Case units](#case-units--2026-12-25) |
 | `uv run python -m rio_accessibility.screen` | `destination-screen.json`, `destination-screen.csv` | [Destination screen](#destination-screen--2026-12-25) |
@@ -196,6 +199,109 @@ network: Flamengo–Vermelha corridor 93.6%, Ilha do Governador and Ramos
 98.3%, Magé and Paquetá 99.3%, São Gonçalo 95.9%. The pilots were exported
 in December 2026, so the gaps include a year of mapping. The build takes
 about a minute and 5 GB of memory.
+
+## Metropolitan walking estimate · first run, 2026-12-25
+
+All 12,011,690 residents of the 22 municipalities, routed on the
+1 January 2026 network to the approaches of 72 beaches (3,444 points:
+3,432 within 20 m of mapped sand, 7 station fallbacks, 4 checked entrances
+and the Piratininga proxy). Water status follows the destination screen
+with station segments; unknown and unmonitored bay beaches follow the
+restore policy; outside-bay alternatives are held at their 2023–2025
+status.
+
+| Residents within | 2023–2025 records | Restored bay |
+| --- | ---: | ---: |
+| 15 min | 247,983 | 569,662 |
+| 30 min | 449,610 | 1,075,620 |
+| 45 min | 649,734 | 1,491,151 |
+| 60 min | 799,725 | 1,901,950 |
+
+**626,010 residents gain a qualifying beach within 30 minutes.** Under the
+2024–2025 reference, 564,390 are already within 30 minutes, so 114,780 of
+the gain has been realized (the cells near Flamengo's FL004 segment) and
+511,230 remains.
+
+| Unknown-beach policy | Within 30 min, baseline | Restored | Newly within 30 |
+| --- | ---: | ---: | ---: |
+| Restore (headline) | 449,610 | 1,075,620 | 626,010 |
+| Exclude unknown bay beaches | 449,610 | 814,357 | 364,747 |
+| Unknown bay beaches eligible in both | 724,525 | 1,075,620 | 351,095 |
+
+About 260,000 of the headline gain rests on beaches without complete
+records, almost all on Ilha do Governador and at Ramos.
+
+| Municipality | Newly within 30 min |
+| --- | ---: |
+| Rio de Janeiro | 391,161 |
+| Niterói | 177,604 |
+| São Gonçalo | 35,607 |
+| Magé | 21,638 |
+| Other 18 municipalities | 0 |
+
+| Case unit | Residents | Newly within 30 min |
+| --- | ---: | ---: |
+| Niterói Praias da Baía | 199,848 | 176,015 |
+| Ilha do Governador | 184,531 | 151,506 |
+| Maré | 124,836 | 37,634 |
+| Ramos | 130,770 | 34,517 |
+| Magé, Guia de Pacobaíba | 28,247 | 21,638 |
+| São Gonçalo seat district | 286,155 | 3,858 |
+| Duque de Caxias first district | 298,012 | 0 |
+| São João de Meriti | 441,351 | 0 |
+
+Restored beaches serving the most newly reached residents: Icaraí
+116,957, Flamengo 85,430, Botafogo 76,640, Ramos 74,154, Pedrinhas 32,481,
+Flechas 28,805.
+
+**Origins.** The pilot origin rule snaps 11,700,433 residents. Cells with
+no local street node fall back to the nearest walkable non-arterial node
+inside the cell (158,264) or within 150 m of its centre (93,918). 59,075
+residents (0.5%) stay unsnapped and 90,804 have no path to any approach.
+
+**Limits of this run.**
+
+- The documented-barrier layer holds only Imbuí, so the run excluding
+  barriers equals the headline. Evidence for the Galeão and air-base shore,
+  Ramos and Jurujuba harbour is still to be gathered.
+- Four outlines mapped after 1 January 2026 (Secreta, Samanguaiá,
+  Havaizinho, Barra de Piratininga) are missing, and nine beaches have no
+  approach: Glória, Pelônias, Curvo, Paquetá's Prainha and the five Itaoca
+  beaches.
+- Promenade approaches are not yet checked against imagery.
+- The walking-speed and pre-correction profile sensitivities are not yet
+  run.
+
+## Routing on the regional network · 2026-12-25
+
+`metro_walk` routes on compressed arrays of the regional network: one
+multi-source search per scenario from every eligible approach, stopped at
+the 60-minute horizon, with ties broken by approach label as in the pilot
+engine. Origins follow the pilot rule: the local street or footpath node
+inside each cell nearest its centre, within 150 m. A cell that is not
+reached is beyond the horizon when its network component holds an
+approach, and has no path otherwise. Each scenario takes about a second.
+
+The check reruns the six pilot windows on the 1 January 2026 network with
+the pilot's approaches and 2025 water status, and compares every cell with
+the December 2026 pilot output:
+
+| | Pilot (Dec 2026 extracts) | Regional (Jan 2026 snapshot) |
+| --- | ---: | ---: |
+| Mainland residents within 30 min, baseline | 58,624 | 58,624 |
+| Mainland residents within 30 min, restored | 144,052 | 142,964 |
+| Paquetá within 30 min, restored | 3,431 | 3,431 |
+
+- **The whole restored gap is one Icaraí cell (1,088 residents).** Its pilot
+  origin node was created during 2026, so in January the cell has no local
+  street node within 150 m and is unsnapped.
+- **Two promenade approach nodes** (one each at Gragoatá and São
+  Francisco) did not exist in January; 336 approaches were used.
+- **Times agree.** Where both networks time a cell at baseline, the median
+  difference is 0.0 minutes. Nine cells (3,215 residents) shift by more
+  than 2 minutes after restoration, all inside 30 minutes either way: eight
+  Boa Viagem cells are about 8 minutes faster in January and one Icaraí
+  cell is 2 minutes slower.
 
 ## Metropolitan population · 2026-12-25
 

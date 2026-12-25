@@ -9,6 +9,7 @@ great-circle distance as the pilots.
 Outputs in data/derived/walk-network/:
 - nodes.parquet: node_id (int64), lon, lat (EPSG:4326, longitude first);
 - edges.parquet: u, v (node IDs, one row per direction), length_m, way_id;
+- ways.parquet: way_id, highway (for choosing origin nodes on local streets);
 - network.json: counts, source checksum, OSM timestamp and settings.
 """
 
@@ -47,7 +48,7 @@ def extract(path, region, settings):
     blocked_nodes = {int(row["id"]) for row in settings.get("manual_blocked_nodes", [])}
     prepare(region)
     west, south, east, north = region.bounds
-    locations, edges = {}, {}
+    locations, edges, highway = {}, {}, {}
     stats = {"highway_ways_read": 0, "walkable_ways_kept": 0, "ways_outside_region": 0,
              "ways_with_missing_locations": 0}
     # Node locations are cached before the filter runs, so nodes must be read
@@ -73,6 +74,7 @@ def extract(path, region, settings):
             stats["ways_outside_region"] += 1
             continue
         stats["walkable_ways_kept"] += 1
+        highway[way.id] = tags.get("highway", "")
         for (start, lon1, lat1), (end, lon2, lat2) in zip(refs, refs[1:]):
             if start == end or start in blocked_nodes or end in blocked_nodes:
                 continue
@@ -95,7 +97,9 @@ def extract(path, region, settings):
         "length_m": np.round(np.fromiter((v[0] for v in values), float, len(values)), 3),
         "way_id": np.fromiter((v[1] for v in values), np.int64, len(values)),
     }).sort_values(["u", "v"], ignore_index=True)
-    return nodes, edge_frame, stats
+    ways = pd.DataFrame({"way_id": np.fromiter(highway, np.int64, len(highway)),
+                         "highway": list(highway.values())}).sort_values("way_id", ignore_index=True)
+    return nodes, edge_frame, ways, stats
 
 
 def components(nodes, edges):
@@ -128,12 +132,13 @@ def build(raw, output):
     timestamp = header.get("osmosis_replication_timestamp")
 
     region = region_polygon(raw, sources, settings["regional_buffer_m"], study["study"]["local_metric_crs"])
-    nodes, edges, stats = extract(path, region, settings)
+    nodes, edges, ways, stats = extract(path, region, settings)
     sizes = components(nodes, edges)
     folder = output / "walk-network"
     folder.mkdir(parents=True, exist_ok=True)
     nodes.to_parquet(folder / "nodes.parquet", index=False)
     edges.to_parquet(folder / "edges.parquet", index=False)
+    ways.to_parquet(folder / "ways.parquet", index=False)
     report = {
         "source": settings["regional_network_source"], "sha256": checksum, "osm_timestamp": timestamp,
         "profile": settings["network_profile"], "respect_access_no": settings["respect_access_no"],

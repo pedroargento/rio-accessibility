@@ -6,7 +6,8 @@ pinned tract archive. Grid cells from `population-cells.parquet` are assigned
 to the tract containing their centre (largest overlap for shoreline cells),
 then to the unit containing that tract.
 
-Outputs: `case-units.geojson` and `case-units.json`.
+Outputs: `case-units.geojson`, `case-units.json` and `case-cells.parquet`
+(cell_id to unit_id).
 """
 
 import argparse
@@ -81,6 +82,8 @@ def build(raw, derived):
     out = shapes.join(gpd.pd.DataFrame(rows).set_index("unit_id")[["section", "residents"]]).reset_index()
     out.to_crs("EPSG:4674").to_file(derived / "case-units.geojson", driver="GeoJSON")
     (derived / "case-units.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    cells.loc[cells["unit_id"].notna(), ["cell_id", "unit_id"]].sort_values("cell_id").to_parquet(
+        derived / "case-cells.parquet", index=False)
     return report
 
 
