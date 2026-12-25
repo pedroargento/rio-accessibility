@@ -324,3 +324,13 @@ format = "pdf"
 reference = "Niterói Lei 3.385/2019, Plano Diretor. Retrieved 2026-12-25. PDF page 77, Mapa 01 Bairros e Regiões (dated December 2017), defines planning-region membership by colour. Read visually on 2026-12-25 for the Praias da Baía case unit."
 coverage = "Niterói planning regions and bairros"
 terms = "Municipal law, public."
+
+[[source]]
+id = "geofabrik-sudeste-2026-01-01"
+url = "https://download.geofabrik.de/south-america/brazil/sudeste/sudeste-260101.osm.pbf"
+filename = "sudeste-260101.osm.pbf"
+sha256 = "ab9a9775c506b656d75b39b1a52d8707a03ba50e87bbf7de59c5858a9837ccf7"
+format = "osm_pbf"
+reference = "Geofabrik yearly snapshot, kept permanently. OSM replication timestamp 2026-01-01T21:21:30Z. Geofabrik MD5 5e6b94700a0cd7da747975dd50b7a84a verified. Retrieved 2026-12-25."
+coverage = "Brazil Sudeste region; clipped to the 22 metropolitan municipalities plus regional_buffer_m for the walking network."
+terms = "ODbL. Credit OpenStreetMap contributors; extract by Geofabrik."

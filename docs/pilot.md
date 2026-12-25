@@ -9,6 +9,7 @@ Setup is in the [README](../README.md#setup). Analysis commands use local snapsh
 | Command | Output | Section |
 | --- | --- | --- |
 | `uv run python -m rio_accessibility.acquire [source-id ...]` | Snapshots and receipts in `data/raw/` | [Acquisition](#acquisition) |
+| `uv run python -m rio_accessibility.regional_network` | `walk-network/nodes.parquet`, `edges.parquet`, `network.json` | [Regional walking network](#regional-walking-network--2026-12-25) |
 | `uv run python -m rio_accessibility.population` | `population-cells.parquet`, `population-check.json` | [Metropolitan population](#metropolitan-population--2026-12-25) |
 | `uv run python -m rio_accessibility.cases` | `case-units.geojson`, `case-units.json` (run after `population`) | [Case units](#case-units--2026-12-25) |
 | `uv run python -m rio_accessibility.screen` | `destination-screen.json`, `destination-screen.csv` | [Destination screen](#destination-screen--2026-12-25) |
@@ -170,6 +171,31 @@ Start minutes, out of 120, with a suitable beach within each threshold, as basel
 | Via Chico Xavier, Piratininga | Either | 120 → 120 | 120 → 120 | 120 → 120 | 120 → 120 |
 
 Arariboia reaches Piratininga on foot in about 187 minutes. A straight-line last walk from any modeled terminal takes at least 114 minutes, so no 90-minute trip to that approach exists through these terminals. The counts are shares of start times with no population weights. Bus and car networks could change the comparison.
+
+## Regional walking network · 2026-12-25
+
+The metropolitan network comes from Geofabrik's permanent 1 January 2026
+Sudeste snapshot (OSM timestamp 2026-01-01T21:21:30Z), read with pyosmium
+4.4.0. Every way passing the frozen walking profile is kept if any of its
+nodes lies within the 22 municipalities plus 5 km. The pilot extracts and the
+regional build share one walking predicate (`network.way_walkable`).
+
+| | Value |
+| --- | ---: |
+| Highway ways read (Sudeste) | 2,788,340 |
+| Walkable ways kept | 199,856 |
+| Nodes | 1,402,612 |
+| Walkable length | 41,885 km |
+| Connected components | 1,352 |
+| Nodes in the largest component | 97.3% |
+
+Ilha do Governador, Fundão, Niterói and Magé are in the main component.
+Paquetá is a separate 440-node component, as expected without ferries. The
+share of each pilot extract's walkable segments also present in the regional
+network: Flamengo–Vermelha corridor 93.6%, Ilha do Governador and Ramos
+98.3%, Magé and Paquetá 99.3%, São Gonçalo 95.9%. The pilots were exported
+in December 2026, so the gaps include a year of mapping. The build takes
+about a minute and 5 GB of memory.
 
 ## Metropolitan population · 2026-12-25
 

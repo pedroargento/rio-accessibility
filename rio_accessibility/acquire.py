@@ -30,6 +30,11 @@ def inspect_file(path, format):
             if stream.read(5) != b"%PDF-":
                 raise ValueError("expected a PDF signature")
         return []
+    if format == "osm_pbf":
+        with path.open("rb") as stream:
+            if b"OSMHeader" not in stream.read(64):
+                raise ValueError("expected an OSM PBF file starting with an OSMHeader block")
+        return []
     if format == "json":
         with path.open(encoding="utf-8") as stream:
             document = json.load(stream)

@@ -113,6 +113,26 @@ def load_walking_network(raw, manifest, source_ids):
     return nodes, ways, checksums
 
 
+def way_walkable(settings):
+    """Return a predicate (way_id, tags) -> bool for the frozen walking profile.
+
+    Shared by the pilot XML extracts and the regional PBF network so both apply
+    the same filter, explicit-permission override, access correction and
+    manual block list.
+    """
+    clauses = parse_filter(settings["network_filter"])
+    explicit = set(settings.get("explicit_foot_values", ()))
+    blocked_ways = {str(row["id"]) for row in settings.get("manual_blocked_ways", [])}
+    respect_access_no = settings.get("respect_access_no")
+
+    def walkable(way_id, tags):
+        if respect_access_no and tags.get("access") == "no" and tags.get("foot") not in explicit:
+            return False
+        return str(way_id) not in blocked_ways and admits(tags, clauses, explicit)
+
+    return walkable
+
+
 def walk_edges(ways, nodes, speed_m_per_minute, settings=None):
     """Return {(from, to): (minutes, way_id)} for every walkable way segment.
 
@@ -120,16 +140,11 @@ def walk_edges(ways, nodes, speed_m_per_minute, settings=None):
     between the same nodes keep the shortest segment.
     """
     settings = load_walking_settings() if settings is None else settings
-    clauses = parse_filter(settings["network_filter"])
-    explicit = set(settings.get("explicit_foot_values", ()))
+    walkable = way_walkable(settings)
     blocked_nodes = {str(row["id"]) for row in settings.get("manual_blocked_nodes", [])}
-    blocked_ways = {str(row["id"]) for row in settings.get("manual_blocked_ways", [])}
     edges = {}
     for way_id, way in ways.items():
-        tags = _tags(way)
-        if settings.get("respect_access_no") and tags.get("access") == "no" and tags.get("foot") not in explicit:
-            continue
-        if way_id in blocked_ways or not admits(tags, clauses, explicit):
+        if not walkable(way_id, _tags(way)):
             continue
         line = [node.attrib["ref"] for node in way.findall("nd")]
         for start, end in zip(line, line[1:]):
