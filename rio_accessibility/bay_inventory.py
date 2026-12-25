@@ -21,7 +21,8 @@ def export_stations(rows):
             raise ValueError(f"duplicate station {station}")
         seen.add(station)
         lon, lat = float(row["longitude"]), float(row["latitude"])
-        if not (-43.4 < lon < -42.8 and -23.1 < lat < -22.6):
+        # Bounds of the 22 metropolitan municipalities, rounded outward.
+        if not (-44.0 < lon < -42.4 and -23.2 < lat < -22.2):
             raise ValueError(f"coordinates outside the inventory region for {station}")
         if row["treatment_area"] not in {"bay", "alternative"}:
             raise ValueError(f"unknown treatment assignment for {station}")

@@ -1,10 +1,9 @@
 """Screen every candidate beach under the frozen water-quality rule.
 
-For each beach and baseline year, campaigns are combined across the beach's
-stations (a campaign is suitable only if every station was suitable on that
-date) and the annual rule is applied: at least the minimum number of classified
-campaigns, all four quarters, and the reliability threshold. A beach's baseline
-status is then:
+Each station defines a segment of its beach: the part nearer that station than
+any other station of the same beach. The annual rule (minimum classified
+campaigns, all four quarters, reliability threshold) is applied to each
+station, and a segment's baseline status is:
 
 - pass: passes every baseline year;
 - fail: fails at least one year, either on full coverage or because it could
@@ -12,12 +11,18 @@ status is then:
 - unknown: neither, because a year is missing or under-covered;
 - no_record: no INEA station.
 
+A beach passes when every segment passes, is partial when some do, and is a
+destination at baseline wherever a segment passes. The frozen 2026-12-24 rule,
+which combines all stations by date into one record, is kept as a sensitivity
+(`baseline_all_stations`).
+
 Bay beaches that are unknown or have no record are unavailable at baseline
 under the frozen restore policy and are labelled "assumed".
 """
 
 import argparse
 from collections import Counter, defaultdict
+from math import cos, radians
 import csv
 from datetime import date
 import json
@@ -123,7 +128,35 @@ def period_status(years):
     return "unknown"
 
 
-def screen(beaches, records, rule):
+def combine_segments(statuses):
+    """Beach status from its segments: pass, partial, fail or unknown."""
+    if all(s == "pass" for s in statuses):
+        return "pass"
+    if any(s == "pass" for s in statuses):
+        return "partial"
+    if all(s == "fail" for s in statuses):
+        return "fail"
+    return "unknown"
+
+
+def segment_for(segments, lon, lat):
+    """Return the station whose segment contains a point on the beach.
+
+    A segment is the part of the beach nearer its station than any other
+    station of the same beach. Stations without coordinates cannot be placed;
+    a single-station beach always returns its station.
+    """
+    if len(segments) == 1:
+        return segments[0]["station"]
+    placed = [s for s in segments if s.get("lon") is not None]
+    if not placed:
+        raise ValueError("no located station to assign the point to")
+    scale = cos(radians(lat))
+    return min(placed, key=lambda s: ((s["lon"] - lon) * scale) ** 2 + (s["lat"] - lat) ** 2)["station"]
+
+
+def screen(beaches, records, rule, coordinates=None):
+    coordinates = coordinates or {}
     out = []
     baseline, recent = rule["baseline_years"], rule["recent_reference_years"]
     for beach in beaches:
@@ -131,21 +164,34 @@ def screen(beaches, records, rule):
         row = {"beach_id": beach["beach_id"], "beach_name": beach["beach_name"],
                "municipality_ibge": beach["municipality_ibge"], "area": beach["area"], "stations": codes}
         if not codes:
-            row.update(years={}, baseline="no_record", recent="no_record")
+            row.update(years={}, segments=[], baseline="no_record", recent="no_record",
+                       baseline_all_stations="no_record", recent_all_stations="no_record")
         else:
+            # Frozen 2026-12-24 rule, kept as a sensitivity: one combined record.
             row["years"] = {str(y): year_result(records, codes, y, rule) for y in baseline}
-            row["baseline"] = period_status(row["years"])
-            row["recent"] = period_status({y: row["years"][str(y)] for y in map(str, recent)})
+            row["baseline_all_stations"] = period_status(row["years"])
+            row["recent_all_stations"] = period_status({y: row["years"][str(y)] for y in map(str, recent)})
+            segments = []
+            for code in codes:
+                years = {str(y): year_result(records, [code], y, rule) for y in baseline}
+                lon, lat = coordinates.get(code, (None, None))
+                segments.append({
+                    "station": code, "lon": lon, "lat": lat, "years": years,
+                    "baseline": period_status(years),
+                    "recent": period_status({y: years[str(y)] for y in map(str, recent)}),
+                })
+            row["segments"] = segments
+            row["baseline"] = combine_segments([s["baseline"] for s in segments])
+            row["recent"] = combine_segments([s["recent"] for s in segments])
+            row["unplaced_stations"] = [s["station"] for s in segments if s["lon"] is None and len(segments) > 1]
             sparse_years = sum(r.get("sparse_adverse", False) for r in row["years"].values())
             row["sparse_adverse"] = sparse_years >= rule["sparse_min_years"]
-        row["evidence"] = "measured" if row["baseline"] in {"pass", "fail"} else "assumed"
-        if row["area"] == "bay":
-            row["available_at_baseline"] = row["baseline"] == "pass"
-        else:
-            # Outside-bay alternatives stay in both scenarios when their
-            # records pass. Others are flagged for review, not dropped silently.
-            row["available_at_baseline"] = row["baseline"] == "pass"
-            row["alternative_needs_review"] = row["baseline"] != "pass"
+        row["evidence"] = "measured" if row["baseline"] in {"pass", "partial", "fail"} else "assumed"
+        # A beach is a destination at baseline where at least one segment
+        # passes; routing then uses only approaches in passing segments.
+        row["available_at_baseline"] = row["baseline"] in {"pass", "partial"}
+        if row["area"] != "bay":
+            row["alternative_needs_review"] = not row["available_at_baseline"]
         out.append(row)
     return out
 
@@ -166,7 +212,10 @@ def build(raw, output):
         beaches = list(csv.DictReader(stream))
     codes = {code for beach in beaches for code in beach["station_codes"].split()}
     records, evidence = read_histories(raw, sources, settings, codes)
-    rows = screen(beaches, records, rule)
+    with Path("config/bay-stations.csv").open(encoding="utf-8") as stream:
+        located = {row["campaign_code"]: (float(row["longitude"]), float(row["latitude"]))
+                   for row in csv.DictReader(stream)}
+    rows = screen(beaches, records, rule, located)
     report = {"baseline_years": rule["baseline_years"], "recent_reference_years": rule["recent_reference_years"],
               "summary": summarize(rows), "sources": evidence, "beaches": rows}
     output.mkdir(parents=True, exist_ok=True)
@@ -175,7 +224,8 @@ def build(raw, output):
         writer = csv.writer(stream)
         years = [str(y) for y in rule["baseline_years"]]
         writer.writerow(["beach_id", "beach_name", "area", "stations", *[f"{y}" for y in years],
-                         "baseline", "recent", "evidence", "available_at_baseline"])
+                         "baseline", "recent", "segments", "baseline_all_stations", "evidence",
+                         "available_at_baseline"])
         for row in rows:
             cells = []
             for y in years:
@@ -183,7 +233,9 @@ def build(raw, output):
                 cells.append("" if r is None else r["status"] if "suitable" not in r
                              else f"{r['status']} {r['suitable']}/{r['classified']}")
             writer.writerow([row["beach_id"], row["beach_name"], row["area"], " ".join(row["stations"]),
-                             *cells, row["baseline"], row["recent"], row["evidence"], row["available_at_baseline"]])
+                             *cells, row["baseline"], row["recent"],
+                             "; ".join(f"{g['station']} {g['baseline']}" for g in row["segments"]),
+                             row["baseline_all_stations"], row["evidence"], row["available_at_baseline"]])
     return report
 
 

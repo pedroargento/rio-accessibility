@@ -1,4 +1,4 @@
-from rio_accessibility.screen import period_status, screen, year_result
+from rio_accessibility.screen import combine_segments, period_status, screen, segment_for, year_result
 
 RULE = {"min_classified_campaigns_per_year": 10, "reliability_threshold": 0.8,
         "sparse_min_campaigns_per_year": 3, "sparse_min_years": 2,
@@ -33,3 +33,24 @@ def test_one_failing_year_settles_a_beach_and_missing_years_stay_unknown():
     beaches = [{"beach_id": "x", "beach_name": "X", "municipality_ibge": "1", "area": "bay", "station_codes": ""}]
     row = screen(beaches, {}, RULE)[0]
     assert (row["baseline"], row["evidence"], row["available_at_baseline"]) == ("no_record", "assumed", False)
+
+
+def test_one_failing_station_leaves_the_other_segments_available():
+    records = {**campaigns("A", 2023, ["própria"] * 12), **campaigns("A", 2024, ["própria"] * 12),
+               **campaigns("B", 2023, ["imprópria"] * 12), **campaigns("B", 2024, ["imprópria"] * 12)}
+    beaches = [{"beach_id": "x", "beach_name": "X", "municipality_ibge": "1", "area": "alternative",
+                "station_codes": "A B"}]
+    row = screen(beaches, records, RULE, {"A": (0.0, 0.0), "B": (0.01, 0.0)})[0]
+    assert (row["baseline"], row["baseline_all_stations"], row["available_at_baseline"]) == ("partial", "fail", True)
+    assert [s["baseline"] for s in row["segments"]] == ["pass", "fail"]
+
+
+def test_segment_status_and_assignment():
+    assert combine_segments(["pass", "pass"]) == "pass"
+    assert combine_segments(["pass", "unknown"]) == "partial"
+    assert combine_segments(["fail", "unknown"]) == "unknown"
+    segments = [{"station": "A", "lon": 0.0, "lat": 0.0}, {"station": "B", "lon": 0.01, "lat": 0.0},
+                {"station": "C", "lon": None, "lat": None}]
+    assert segment_for(segments, 0.002, 0.0) == "A"
+    assert segment_for(segments, 0.008, 0.0) == "B"
+    assert segment_for(segments[2:], 5.0, 5.0) == "C"

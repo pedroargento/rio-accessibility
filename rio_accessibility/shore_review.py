@@ -230,6 +230,13 @@ def main():
     with Path("config/bay-stations.csv").open(encoding="utf-8") as stream:
         points = export_stations(csv.DictReader(stream))["features"]
     stations = gpd.GeoDataFrame.from_features(points, crs=4326).set_index("campaign_code")
+    # The numbered review is a fixed record of the stations on its sheets.
+    # Stations added later, such as those located for beach segments, are not
+    # part of it.
+    listed = {code for _, codes in SHEETS.values() for code in codes.split()}
+    if listed - set(stations.index):
+        raise ValueError("a review sheet names a station missing from the station table")
+    stations = stations[stations.index.isin(listed)]
     lines = context(raw, study)
     projected = features.to_crs(crs)
     sites = stations.to_crs(crs)

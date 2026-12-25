@@ -219,36 +219,46 @@ cited by Wikipedia and have not been checked against the portal itself.
 ## Destination screen · 2026-12-25
 
 Every candidate in [`config/beaches.csv`](../config/beaches.csv) is screened
-under the frozen rule over 2023–2025, reading the official histories listed
-in [`config/inea-histories.toml`](../config/inea-histories.toml). A campaign
-counts as suitable only when every station of the beach was suitable on that
-date. A year fails outright when coverage is complete and the share is below
-80%, or when the share could not reach 80% even if every unclassified
-campaign had been suitable. One failing year settles a beach.
+over 2023–2025, reading the official histories listed in
+[`config/inea-histories.toml`](../config/inea-histories.toml). Each station
+defines a segment of its beach, the part nearer that station than the
+beach's other stations, and is screened on its own record. A year fails
+outright when coverage is complete and the share is below 80%, or when the
+share could not reach 80% even if every unclassified campaign had been
+suitable. One failing year settles a segment. A beach is *partial* when some
+segments pass, and its passing segments are baseline destinations.
 
-| Area | Pass (measured) | Fail (measured) | Unknown (assumed) | No station (assumed) |
-| --- | ---: | ---: | ---: | ---: |
-| Bay | 0 | 26 | 13 | 19 |
-| Outside the bay | 11 | 9 | 3 | 4 |
+| Area | Pass | Partial | Fail | Unknown (assumed) | No station (assumed) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bay | 0 | 0 | 26 | 13 | 19 |
+| Outside the bay | 10 | 6 | 6 | 1 | 4 |
 
-- **No bay beach passes the baseline.** Flamengo is closest: FL004 passes
-  2024 (77/96) but FL000 does not (76/96), and their joint record fails
-  (71/96). Every other monitored bay beach fails at least one year,
-  usually all three. Under the restore policy, restoration therefore adds
-  every bay beach, and the realized part of the gain is zero under both the
-  2023–2025 and 2024–2025 baselines.
+Under the frozen all-stations rule, kept as a sensitivity, the outside-bay
+row is 11 pass, 9 fail and 3 unknown, with no partial beaches.
+
+- **No bay beach passes 2023–2025.** Both Flamengo segments fail 2023.
+  Every other monitored bay beach fails at least one year at every station,
+  usually all three. Under the restore policy, restoration adds every bay
+  beach.
+- **Flamengo's FL004 segment passes 2024–2025** (77/96 and 57/63), while
+  FL000 misses 2024 at 76/96. Under the 2024–2025 reference, that segment
+  is already a destination, so the realized part of the gain is the
+  access it provides.
+- **Long ocean beaches are partial, not excluded.** Copacabana's CP004,
+  CP005 and CP008 segments pass every year; only the CP100 segment fails
+  (50/63 in 2025). Ipanema's IP003 segment fails while IP006 and IP010
+  pass. In Barra da Tijuca only the BD007 segment passes. Vidigal, São
+  Conrado and Leblon fail on their own stations.
+- **Unplaced stations.** IP010 and BD011 postdate the January 2019
+  coordinate list, so they are screened but cannot define a segment; their
+  stretch takes the status of the nearest placed station.
 - **Unknown bay beaches** are the 12 Ilha do Governador and Ramos beaches
   (no histories obtained) and Praia da Luz (never sampled).
-- **Copacabana fails 2025 on one station.** CP100 had 50/63 suitable; the
-  other three stations pass every year. Under the frozen rule the whole
-  beach is unavailable in both scenarios. Ipanema (IP003 in 2023 and 2024),
-  Vidigal and São Conrado (2024) fail the same way. Segment boundaries for
-  long beaches are an open item in the decision log.
-- **Three western alternatives are unknown** (Recreio, Recreio/Reserva and
-  Prainha). Their 2023 rows are blank before March in the official file,
-  so the first quarter is missing. The Relevos transcription has results
+- **Western alternatives.** The 2023 rows for Recreio, Recreio/Reserva,
+  Prainha and Grumari GM001 are blank before March in the official file,
+  so their first quarter is missing; the Relevos transcription has results
   for those dates. These beaches are hours from the bay on foot.
-- **Reader checks.** The general reader now reads all 38–39 South Zone and
+- **Reader checks.** The general reader reads all 38–39 South Zone and
   Barra stations in each year. It matches the reconciled FL004, FL000,
   BT000, BT001 and VR000 counts exactly, and agrees with the Relevos
   transcription on all 9,350 shared records. The 2023 and 2024 files split

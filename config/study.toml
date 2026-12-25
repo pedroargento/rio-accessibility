@@ -52,10 +52,15 @@ recent_reference_years = [2024, 2025]
 reliability_threshold = 0.80
 min_classified_campaigns_per_year = 10
 require_all_quarters = true
-# Several stations on one undivided stretch: a campaign is suitable when all
-# required stations are suitable, unsuitable when any is unsuitable, unknown
-# otherwise. Each campaign counts once per stretch.
-multi_station_rule = "all_suitable"
+# Several stations on one beach (changed 2026-12-25, see the decision log):
+# each station defines a segment, the part of the beach nearer that station
+# than any other station of the beach. Each segment is screened on its own
+# station, and only approaches in passing segments are baseline destinations.
+# Station coordinates: config/bay-stations.csv (INEA January 2019 list).
+multi_station_rule = "segment"
+# Frozen 2026-12-24 rule, still reported as a sensitivity: one combined record
+# per beach, a campaign suitable only when every station is suitable.
+multi_station_rule_sensitivity = "all_suitable"
 # Recurrent unsuitable results under sparse monitoring (restoration sensitivity).
 sparse_min_campaigns_per_year = 3
 sparse_min_years = 2
