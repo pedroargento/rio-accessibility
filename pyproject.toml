@@ -9,6 +9,7 @@ dependencies = [
     "osmium==4.4.0",
     "osmnx==2.2.0",
     "pyarrow==27.0.0",
+    "r5py==1.1.7",
 ]
 
 [dependency-groups]

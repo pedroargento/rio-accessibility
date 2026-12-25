@@ -14,7 +14,8 @@ For every beach in config/beaches.csv:
   their entrances (or the pilot proxy standing in for them).
 
 Each approach is assigned to the station segment containing it. Outputs:
-data/derived/approaches.parquet and approaches.json.
+data/derived/approaches.parquet, approaches.json and beach-sand.parquet (the
+mapped sand per beach, used by the driving run).
 """
 
 import argparse
@@ -98,6 +99,7 @@ def build(raw, derived):
     tree = shapely.STRtree(points.values)
 
     rows, report = [], {"missing_outlines": {}, "beaches": {}}
+    sands = []
 
     def add(beach_id, node_id, lon, lat, kind, gap):
         segment = screen[beach_id]["segments"]
@@ -126,6 +128,7 @@ def build(raw, derived):
         shapes = [outlines[k] for k in ids[key] if k in outlines]
         if shapes:
             sand = gpd.GeoSeries([shapely.union_all(shapes)], crs="EPSG:4326").to_crs(metric).iloc[0]
+            sands.append((key, sand))
             near = tree.query(sand, predicate="dwithin", distance=walking["approach_gap_m"])
             for i in near:
                 gap = float(sand.distance(points.values[i]))
@@ -172,6 +175,8 @@ def build(raw, derived):
         "approaches": len(frame), "by_kind": dict(Counter(frame["kind"])),
     }
     frame.to_parquet(derived / "approaches.parquet", index=False)
+    gpd.GeoDataFrame({"beach_id": [k for k, _ in sands]}, geometry=[g for _, g in sands], crs=metric).to_parquet(
+        derived / "beach-sand.parquet", index=False)
     (derived / "approaches.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     return report
 

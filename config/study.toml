@@ -140,10 +140,49 @@ primary_threshold_minutes = 45
 check_threshold_minutes = [30, 60]
 service_day = "representative nonholiday Saturday, morning departures, within a verified feed period"
 publish_only_with_documented_coverage = true
+# Scope decided 2026-12-25, before any transit result: residents of the
+# municipality of Rio de Janeiro only. Feeds: the SMTR municipal bus and BRT
+# schedule, plus Metro, VLT and SuperVia schedules built from OSM route
+# relations and operator-published frequencies, plus the pinned Barcas
+# timetables. Intermunicipal buses and Niterói or São Gonçalo municipal buses
+# have no public feed, so other municipalities are reported for walking and
+# driving only, and egress at Niterói beaches is on foot from the ferry.
+origin_municipalities = ["3304557"]
+departure_window = ["08:00", "10:00"]
+travel_time_statistic = "median over departures in the window"
+engine = "r5py"
+# r5py 1.1.7 (locked) downloads R5 v7.5.1 (r5-v7.5.1-r5py-all.jar, sha256
+# d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7) on first use; Java 21.
 
 [driving]
 endpoint = "legal road approach near each beach"
 parking = "excluded"
+# Settings decided 2026-12-25, before any driving result.
+# Network: the OSMnx 2.2.0 drive filter on the regional snapshot, with
+# oneway, roundabout and motorway direction rules. Speeds: posted maxspeed,
+# otherwise the defaults below by road type (km/h). Headline: free-flow; the
+# congestion sensitivity multiplies every speed by congestion_factor.
+primary_threshold_minutes = 45
+check_threshold_minutes = [30, 60]
+horizon_minutes = 90
+congestion_factor = 0.6
+# Origins: the nearest drivable node not on a motorway or trunk road within
+# origin_snap_cap_m of the cell centre; the walk to the car is not counted.
+origin_snap_cap_m = 300
+# Destinations: drivable nodes not on a motorway or trunk road within
+# approach_gap_m of the beach sand, or within station_fallback_m of an INEA
+# station for beaches without an outline. Added 2026-12-25 after an
+# approach check, before results were reported: a beach whose sand has no
+# such node within approach_gap_m (Flamengo, behind the Aterro expressways)
+# uses the nearest one within station_fallback_m of the sand. The walk from road to sand and
+# parking search are outside the measure.
+approach_gap_m = 100
+station_fallback_m = 300
+no_stop_roads = ["motorway", "motorway_link", "trunk", "trunk_link"]
+default_speed_kmh = { motorway = 90, motorway_link = 50, trunk = 70, trunk_link = 40, primary = 60, primary_link = 40, secondary = 50, secondary_link = 30, tertiary = 40, tertiary_link = 30, unclassified = 30, residential = 30, living_street = 10, road = 30 }
+# Driving gains appear mostly as minutes saved; report the resident-weighted
+# change in time among origins timed in both scenarios alongside counts.
+report_minutes_saved = true
 
 [reporting]
 # Every table and figure uses the same thresholds for every origin in a mode.

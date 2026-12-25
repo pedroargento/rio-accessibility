@@ -12,6 +12,8 @@ Setup is in the [README](../README.md#setup). Analysis commands use local snapsh
 | `uv run python -m rio_accessibility.regional_network` | `walk-network/nodes.parquet`, `edges.parquet`, `network.json` | [Regional walking network](#regional-walking-network--2026-12-25) |
 | `uv run python -m rio_accessibility.approaches` | `approaches.parquet`, `approaches.json` (run after `regional_network`, `screen`, `destinations`) | [Metropolitan walking estimate](#metropolitan-walking-estimate--first-run-2026-12-25) |
 | `uv run python -m rio_accessibility.metro_walk` | `metro-walk.json`, `metro-walk-cells.parquet` (run after `approaches`, `population`, `cases`) | [Metropolitan walking estimate](#metropolitan-walking-estimate--first-run-2026-12-25) |
+| `uv run python -m rio_accessibility.drive_network` | `drive-network/` (after `regional_network`) | [Metropolitan driving estimate](#metropolitan-driving-estimate--first-run-2026-12-25) |
+| `uv run python -m rio_accessibility.metro_drive` | `metro-drive.json`, `metro-drive-cells.parquet` (after `drive_network`, `approaches`) | [Metropolitan driving estimate](#metropolitan-driving-estimate--first-run-2026-12-25) |
 | `uv run python -m rio_accessibility.metro_walk --pilot-check` | `metro-walk-pilot-check.json` (run after `regional_network`, `population` and `local_walk`) | [Routing check](#routing-on-the-regional-network--2026-12-25) |
 | `uv run python -m rio_accessibility.population` | `population-cells.parquet`, `population-check.json` | [Metropolitan population](#metropolitan-population--2026-12-25) |
 | `uv run python -m rio_accessibility.cases` | `case-units.geojson`, `case-units.json` (run after `population`) | [Case units](#case-units--2026-12-25) |
@@ -271,6 +273,68 @@ residents (0.5%) stay unsnapped and 90,804 have no path to any approach.
 - Promenade approaches are not yet checked against imagery.
 - The walking-speed and pre-correction profile sensitivities are not yet
   run.
+
+## Metropolitan driving estimate · first run, 2026-12-25
+
+Free-flow driving time from all 12,011,690 residents to a road point near
+59 beaches (3,957 points). The car network is the OSMnx drive filter on the
+1 January 2026 snapshot: 1,031,027 nodes, 97.9% in the main network, with
+posted speed limits on 11,917 ways and road-type defaults elsewhere.
+Parking and the walk from road to sand are outside the measure, and the
+Paquetá beaches are car-free.
+
+| Residents within (free-flow) | 2023–2025 records | Restored bay |
+| --- | ---: | ---: |
+| 30 min | 8,243,672 | 10,610,368 |
+| 45 min | 11,117,710 | 11,722,525 |
+| 60 min | 11,715,476 | 11,923,836 |
+
+**By car, almost everyone already reaches a beach, so restoration mostly
+saves time.** Among the 11,959,643 residents timed in both scenarios, the
+mean saving is 8.3 minutes each way (median 8.8); 6.9 million save at least
+5 minutes and 5.6 million at least 10. 604,815 residents come newly within
+45 minutes, almost all on the edges of the metro area (Petrópolis 127,983,
+Magé 101,007, Japeri 90,935, Guapimirim 50,984, Rio Bonito 50,240). Under the
+2024–2025 reference 37,021 of them are already within 45 minutes.
+
+**Report driving by area, not as one metro-wide average.** Rio holds half
+the residents, and half of them save under 2 minutes because they already
+live near an ocean beach (South Zone, Barra, West Zone coast). This is
+geography: the model does not know who uses a car.
+
+| Free-flow minutes saved each way | Residents | Median | Mean | Saving 10+ min |
+| --- | ---: | ---: | ---: | ---: |
+| Whole metro area | 11,959,643 | 8.8 | 8.3 | 47% |
+| Rio de Janeiro | 6,164,112 | 2.1 | 3.7 | 13% |
+| **Metro area excluding Rio** | 5,795,531 | **12.8** | 13.2 | 83% |
+| São Gonçalo | 895,670 | 17.6 | 16.3 | 84% |
+| Duque de Caxias | 805,845 | 12.0 | 12.7 | 100% |
+| Nova Iguaçu | 786,950 | 12.8 | 11.5 | 87% |
+| Belford Roxo | 484,044 | 12.8 | 12.6 | 100% |
+| Niterói | 481,769 | 11.6 | 9.4 | 61% |
+| São João de Meriti | 441,190 | 12.8 | 12.5 | 100% |
+| Petrópolis | 274,629 | 12.0 | 13.2 | 100% |
+| Magé | 228,270 | 24.8 | 27.2 | 100% |
+
+Residents counted are those timed in both scenarios. Rio is itself mixed:
+Ilha do Governador's mean saving is about 20 minutes. Splitting Rio by its
+planning areas needs their official boundaries, a new source.
+
+| Sensitivity | Within 45 min, today → restored | Newly within 45 | Mean minutes saved |
+| --- | --- | ---: | ---: |
+| Free-flow (headline) | 11,117,710 → 11,722,525 | 604,815 | 8.3 |
+| Congestion, speeds × 0.6 | 6,806,614 → 9,932,591 | 3,125,977 | 13.2 |
+| Unknown bay beaches excluded | 11,117,710 → 11,585,518 | 467,808 | |
+| Unknown bay beaches eligible in both | 11,678,824 → 11,722,525 | 43,701 | |
+
+The count of residents newly within 45 minutes depends heavily on speed:
+with congestion, most of the Baixada crosses the threshold. The minutes
+saved are the more stable measure. By case unit, the mean saving is about
+20 minutes on Ilha do Governador and in São Gonçalo's seat district,
+13 in Niterói's Praias da Baía, 11–12 in Maré, Ramos, Duque de Caxias and
+São João de Meriti, and 48 in Magé's Guia de Pacobaíba.
+
+19,507 residents (0.2%) have no drivable road within 300 m.
 
 ## Routing on the regional network · 2026-12-25
 
