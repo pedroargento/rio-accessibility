@@ -17,7 +17,6 @@ A reproducible accessibility study for metropolitan Rio de Janeiro. The first st
 | [Pilot results](docs/pilot.md) | Commands and verified results of every pilot |
 | [Essay plan](docs/essay-plan.md) and [section 1 draft](docs/flamengo-essay.md) | Essay structure, figure system and the Flamengo–Botafogo opening |
 | [Roadmap](docs/roadmap.md) | Current status, next tasks, pipeline architecture and milestones |
-| [Editorial guide](docs/GUIA_EDITORIAL.md) | Voice and conventions for the essay, in Portuguese |
 
 ## Setup
 

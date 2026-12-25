@@ -8,3 +8,6 @@ __pycache__/
 /data/
 /docs/*.pdf
 /docs/*.csv
+
+# Personal working notes kept outside the published repository.
+/docs/GUIA_EDITORIAL.md
