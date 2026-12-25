@@ -1,7 +1,8 @@
 # Deliberate origin sample spanning the corridor, selected before routing.
-walking_speed_kmh = 4.5
 threshold_minutes = [15, 30, 45, 60]
 horizon_minutes = 60
+botafogo_proxy_node = "3766700745"
+botafogo_proxy_way = "385763103"
 flamengo_node = "335714421"
 vermelha_node = "6142911327"
 vermelha_beach_way = "15059191"

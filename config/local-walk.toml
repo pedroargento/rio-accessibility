@@ -1,0 +1,9 @@
+# Local windows, west/south/east/north. Reuse the essay and entrance pilot windows.
+year = 2025
+[windows]
+flamengo = [-43.179, -22.940, -43.171, -22.925]
+botafogo-urca = [-43.179, -22.956, -43.162, -22.940]
+icarai = [-43.122, -22.914, -43.105, -22.894]
+boa-viagem = [-43.142, -22.914, -43.122, -22.894]
+piratininga = [-43.115, -22.960, -43.075, -22.937]
+paqueta = [-43.117, -22.774, -43.101, -22.748]

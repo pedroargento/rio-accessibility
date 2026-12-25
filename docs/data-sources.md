@@ -1,6 +1,34 @@
 # Data sources
 
-Status on 2026-12-24. **Pinned** sources have a local snapshot in `data/raw/` with its SHA-256 in the [source manifest](../config/sources.toml) and an acquisition receipt. **Pending** sources are listed in the manifest or below without a snapshot yet. Intake checks for pinned files are in [pilot results](pilot.md#acquisition). Redistribution terms are unverified for every source unless stated, so raw files and derived tables stay out of version control.
+Status on 2026-12-25. **Pinned** sources have a local snapshot in `data/raw/` with its SHA-256 in the [source manifest](../config/sources.toml) and an acquisition receipt. **Pending** sources are listed in the manifest or below without a snapshot yet. Intake checks for pinned files are in [pilot results](pilot.md#acquisition). Redistribution terms are unverified for every source unless stated, so raw files and derived tables stay out of version control.
+
+## Inputs for the six-window run
+
+The local audit found 18 of 24 manifest entries on disk. All 18 passed
+the pinned checksum and file structure checks. The [walking analysis](local-walk.md)
+uses 15 of those snapshots, including the sources read while rebuilding
+the inventory and checking station histories. It routes over the three
+street extracts. The three shore extracts only support inventory review.
+
+To import exact copies with their manifest filenames, replace the directory
+below with the folder containing the snapshots. A new Overpass export can
+differ from the pinned snapshot. Record and review any replacement separately.
+
+```sh
+uv run python -m rio_accessibility.acquire --from-dir /path/to/snapshots \
+  ibge-grid-26 relevos-bathing-campaigns \
+  inea-west-atlantic-2023 inea-west-atlantic-2024 inea-west-atlantic-2025 \
+  inea-mage-sao-goncalo-2023 inea-niteroi-2025-december \
+  inea-paqueta-2024-december inea-paqueta-2025-december \
+  osm-flamengo-vermelha-corridor osm-bay-ferry-walk-links osm-niteroi-piratininga-walk \
+  osm-shore-ilha-ramos osm-shore-mage-paqueta osm-shore-sao-goncalo
+```
+
+Municipal boundaries, grid tile 27 and the Magé transcription are pinned
+for other checks. Pending manifest entries cover the tract polygons, income
+table and dictionary, INEA raw workbook, SMTR timetable and OSM ferry query.
+Running acquisition without IDs requests every entry. Regional street coverage
+and missing years of official histories remain separate acquisition needs.
 
 ## Population and boundaries
 
@@ -19,8 +47,8 @@ Status on 2026-12-24. **Pinned** sources have a local snapshot in `data/raw/` wi
 | Secondary transcriptions: [Relevos](https://relevos.com.br/wp-content/uploads/2026/12/relevos-balneabilidade-dados.csv) and [PraiasHoje](https://praiashoje.com.br/relatorios/balneabilidade-mage-e-itaguai) (CC BY 4.0) | Pinned | Used only where reconciled with official histories, or where no official file was obtained (Magé 2024–2025). Known errors are listed in [pilot results](pilot.md). |
 | INEA raw bacteriology workbook and annual PBP | Pending | The [raw workbook](https://www.inea.rj.gov.br/wp-content/uploads/2026/10/Dados-brutos_Praias_Portal-atualiz.-22-10-26.xlsx) holds assay values from 2005. The [PBP report](https://www.inea.rj.gov.br/wp-content/uploads/2026/03/Percentual-de-Boletins-Pr%C3%B3prios-ERJ-2025.final_-1.pdf) gives annual shares with at least 10 bulletins. Use for cross-checks only. The study uses official classifications. |
 | INEA station coordinates, [January 2019 list](https://www.inea.rj.gov.br/wp-content/uploads/2019/01/Esta%C3%A7%C3%B5es-de-Monitoramento-Atualiza%C3%A7%C3%A3o-JAN2019-Praias.pdf#page=5) | Transcribed to [`config/bay-stations.csv`](../config/bay-stations.csv) | Decimal coordinates given as latitude then longitude. Check moves and code changes against bulletin text. Niterói also publishes an [INEA bulletin point layer](https://geo.niteroi.rj.gov.br/arcgis/rest/services/Aplicacoes/AplicacaoINEA/FeatureServer/layers) in EPSG:31983. |
-| Beaches and entrances | To build | No public registry of bay beach geometry and entrances was found. Use OSM beach and footpath topology, station maps and municipal evidence, and record each entrance with evidence. The [OSM beach tag](https://wiki.openstreetmap.org/wiki/Tag%3Anatural%3Dbeach) describes a landform. Federal law sets public beach access with exceptions ([Law 7,661, Article 10](https://planalto.gov.br/ccivil_03/leis/l7661.htm)). A [historical bay beach inventory](https://www.unirio.br/reitoria-2/ccbs/ecoturismo/produtos-dissertacoes-e-producao-tecnica/dissertacoes/2016/analise-do-historico-de-balneabilidade-das-praias-da-baia-de-guanabara-rio-de-janeiro-brasil-de-2000-a-2017-luiz-affonso-de-paula-junior-rio-de-janeiro-2018#page=20) gives leads. |
-| OpenStreetMap | Three pilot extracts pinned | Small Overpass exports from the saved queries in `config/`. The metropolitan network needs a pinned regional extract, such as the [Geofabrik Sudeste](https://download.geofabrik.de/south-america/brazil/sudeste.html) `.osm.pbf` with its MD5, clipped with a routing buffer. ODbL: credit OpenStreetMap contributors and assess share-alike obligations for published derived databases ([license](https://www.openstreetmap.org/copyright)). |
+| Beaches and entrances | [Candidate register](../config/beaches.csv) and [review evidence](bay-analysis.md#destination-inventory) | No public registry of bay beach geometry and entrances was found. Use OSM beach and footpath topology, station maps and municipal evidence, and record each entrance with evidence. The [OSM beach tag](https://wiki.openstreetmap.org/wiki/Tag%3Anatural%3Dbeach) describes a landform. Federal law sets public beach access with exceptions ([Law 7,661, Article 10](https://planalto.gov.br/ccivil_03/leis/l7661.htm)). A [historical bay beach inventory](https://www.unirio.br/reitoria-2/ccbs/ecoturismo/produtos-dissertacoes-e-producao-tecnica/dissertacoes/2016/analise-do-historico-de-balneabilidade-das-praias-da-baia-de-guanabara-rio-de-janeiro-brasil-de-2000-a-2017-luiz-affonso-de-paula-junior-rio-de-janeiro-2018#page=20) gives leads. |
+| OpenStreetMap | Three pilot and three [shoreline extracts](bay-analysis.md#destination-inventory) pinned | Small Overpass exports from the saved queries in `config/`. The metropolitan network needs a pinned regional extract, such as the [Geofabrik Sudeste](https://download.geofabrik.de/south-america/brazil/sudeste.html) `.osm.pbf` with its MD5, clipped with a routing buffer. ODbL: credit OpenStreetMap contributors and assess share-alike obligations for published derived databases ([license](https://www.openstreetmap.org/copyright)). |
 
 ## Public transport
 

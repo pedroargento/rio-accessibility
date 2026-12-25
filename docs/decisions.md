@@ -28,6 +28,11 @@ Decisions and checks outside the frozen table, newest first. Superseded proposal
 
 | Date | Status | Decision or check | Evidence |
 | --- | --- | --- | --- |
+| 2026-12-25 | Operationalized public access | Require documentary evidence and a continuous mapped approach to shore. Apply unknown, closed or verified consistently across the register. | [Entrance review](bay-analysis.md#niterói-and-public-access--2026-12-25) identifies four desktop-verified approaches. Niterói station conflicts and controlled sites remain under review. Existing pilot proxies apply only to the published pilot comparisons. |
+| 2026-12-25 | Inventory review | Hold Piedade, Luz and Capanema station assignments pending local verification. Record Bananal and five additional Itaoca names as leads. | [Review evidence](bay-analysis.md#numbered-shoreline-review) includes the 2016 survey, INEA station records and street names. Update maps and the register without inferring public access. |
+| 2026-12-25 | Corrected station and expanded inventory | Praia da Luz LZ0000 longitude corrected from −43.16438056 to −43.06790833 using INEA page 5. Added six Paquetá coordinates from pages 4–5 and reviewed the shoreline crosswalk. | The earlier longitude repeated Praia Vermelha. Regenerate the station layer, polygon checks, sheets and overlay. The [review](bay-analysis.md#magé-and-paquetá-review--2026-12-25) documents provisional matches and open public access checks. |
+| 2026-12-25 | Walking restriction correction | Retain the frozen OSMnx filter and pedestrian override. Apply an additional veto for access=no unless explicit pedestrian permission exists. | Four corridor routes crossed bus turnaround way 1229759507. The original profile yielded 37,242 newly covered residents at 30 minutes in Flamengo, 2,815 in the corridor and 104 newly covered Rio Centro ferry starts at 90 minutes. Report both profiles for the metropolitan run. Affects all walking legs. |
+| 2026-12-25 | Pilot only | Probe the Botafogo path at node 3766700745 separately from the two-destination comparison. Test combined station histories as a sensitivity. | The pinned corridor shows foot permission on way 385763103 near BT001. Public access to sand and stretch boundaries still need review. |
 | 2026-12-24 | Open, freeze before the metropolitan estimate | Rule for choosing the essay's neighborhood cases. Proposed: largest weighted gain, a zero or near-zero case, a ferry-dependent island, a sparsely monitored inner-bay case and an inland case. | Choosing cases after seeing results would let the essay pick its conclusions. [Essay plan](essay-plan.md#2-neighborhoods) |
 | 2026-12-24 | Agreed | Essay structure: Flamengo and Botafogo open the essay and teach the method and figures, then neighborhood cases, then the metropolitan picture. Figures show travel time to the nearest suitable beach (before, after, change), residents by time band, and the closest beach before and after. | Botafogo stayed at 6–23% suitable in every year from 2023 to 2025, next to an improved Flamengo. [Essay plan](essay-plan.md) |
 | 2026-12-24 | Added to reporting | Split every headline gain into already realized (gain against the 2023–2025 baseline minus gain against 2024–2025) and still to come (gain against 2024–2025). | Flamengo's water improved between 2023 and 2024. This adds a reporting line without changing the frozen baseline. Attributing the change to specific works needs a dated source. |
@@ -40,3 +45,59 @@ Decisions and checks outside the frozen table, newest first. Superseded proposal
 | Project scope | Set | Study existing public beaches and keep the direction and size of the finding open. Report small and zero gains. | Project brief. |
 
 Source evidence and licensing gaps are in [data sources](data-sources.md). A change to a frozen value needs a dated row in the log with evidence, rationale and affected outputs.
+
+### 2026-12-25 · Entrance sensitivity pilot
+
+Before routing, fixed two local IBGE windows and pedestrian junctions in
+[the pilot settings](../config/entrance-pilot.toml). Compare a registered entrance
+where available, one proxy, and three distributed proxies at each beach. Check
+Vermelha against mapped stairways as well. At Icaraí compare the three assumed
+transitions with five additional hypothetical ones under the same assumed
+suitable water conditions. Report weighted paired minutes and threshold counts
+with missing routes explicit. This exploratory infrastructure scenario leaves
+the frozen water-only comparison and the entrance register unchanged.
+
+After observing the first Icaraí comparison, added a placement check using the
+middle of the three selected junctions in promenade order (6446434157).
+The ferry proxy lies toward the southeast end. Keep both single-point results.
+
+### 2026-12-25 · Six local walking windows
+
+Before the joint run, selected [six windows](../config/local-walk.toml) inside
+the full street extracts. Use the common 2025 annual screen for this pilot
+only. Keep the three-year essay comparison separate. Include the four
+registered paths, the Flamengo and Botafogo probes, Boa Viagem, Moreninha,
+Piratininga and the three Icaraí proxies from the entrance test. Use the pilot
+stations including FL004, BT001 and IC001. Test water restoration alone,
+then add the five hypothetical Icaraí links. Repeat with registered entrances
+only and separately omit the Botafogo probe. Count occupied cell centers once
+and compare the same origins within each run. Report finite routes separately
+from disconnected origins and areas lacking an eligible destination.
+No metropolitan extrapolation or changes to frozen settings.
+
+After the first run, screened all registered Niterói and Paquetá codes in
+the same 2025 PDFs. DM0000 passes at Prainha on Paquetá but has no reviewed
+entrance or station location in the local register. Keep the original six-window
+diagnostic for audit and separate the five mainland windows for reporting.
+Treat Paquetá as a restoration reach test only. Itaipu and Itacoatiara are
+additional qualifying ocean alternatives outside the eastern street extract.
+
+### 2026-12-25 · Interpreting the walking results
+
+After the initial [local comparison](local-walk.md), removed Icaraí and
+Boa Viagem separately in two sensitivity runs. The mainland 30-minute gain
+fell from 83,886 residents to 46,243 without Icaraí and 82,779 without Boa
+Viagem. These checks overlap. They show where to verify the route to the sand
+first. They do not determine which neighborhoods the essay will feature.
+
+Retain four desktop-verified entrances in the strict check. It shows no
+30-minute gain and removes several baseline alternatives too. Keep the
+promenade points flagged as pilot assumptions. Do not promote them to the
+regional register based on modeled gains. Keep improvements separate from
+water restoration, even where a new connection looks plausible.
+
+Re-imported the [15 required snapshots](data-sources.md#inputs-for-the-six-window-run)
+in an isolated directory. The entrance report, inventory, shoreline layer,
+walking summary, cell layer and SVG matched the local outputs byte for byte.
+This checks the local pipeline. Public access to the exact snapshots and
+a fresh-clone test remain open.

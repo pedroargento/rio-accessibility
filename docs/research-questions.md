@@ -4,6 +4,12 @@
 
 The study will estimate how many residents gain a nearby bathing option, how travel times to the closest suitable beach change, and where those gains occur. A zero or small gain is plausible, for example when residents already reach a suitable alternative, the restored beach has few usable entrances, or the transport network makes it difficult to reach.
 
+A secondary question asks how much more access residents could gain if
+restoration were accompanied by new pedestrian connections to existing
+public beaches. Compare that investment with restored water alone. The
+[Icaraí pilot](local-walk.md) tests five hypothetical connections. Their
+current existence and construction feasibility still need verification.
+
 ## Scope of the first study
 
 The choices below were frozen for the metropolitan estimate on 2026-12-24 in [`config/study.toml`](../config/study.toml). The [decision log](decisions.md) gives the reasons.

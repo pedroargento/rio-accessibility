@@ -9,7 +9,7 @@ from xml.etree import ElementTree
 
 from rio_accessibility.acquire import inspect_snapshot
 from rio_accessibility.corridor import coordinates, grid_polygons, refs, ring_contains, tags
-from rio_accessibility.network import walk_edges
+from rio_accessibility.network import load_walking_settings, walk_edges
 from rio_accessibility.flamengo import distance_m, station_screens
 from rio_accessibility.flamengo_figures import render
 from rio_accessibility.walking import compare, nearest
@@ -56,21 +56,7 @@ def category(route, threshold):
     return "outside"
 
 
-def build(raw, output):
-    config = tomllib.loads(Path("config/flamengo-essay.toml").read_text())
-    corridor = tomllib.loads(Path("config/flamengo-vermelha.toml").read_text())
-    manifest = tomllib.loads(Path("config/sources.toml").read_text())["source"]
-    sources = {source["id"]: source for source in manifest}
-    grid, osm = [sources[key] for key in ("ibge-grid-26", "osm-flamengo-vermelha-corridor")]
-    for source in (grid, osm):
-        inspect_snapshot(raw / source["filename"], source)
-    fl, vr = station_screens(raw)
-    root = ElementTree.parse(raw / osm["filename"]).getroot()
-    nodes = {node.attrib["id"]: node for node in root.findall("node")}
-    ways = {way.attrib["id"]: way for way in root.findall("way")}
-    speed = config["walking_speed_kmh"] * 1000 / 60
-    edges = walk_edges(ways, nodes, speed)
-    active = {node for pair in edges for node in pair}
+def local_origins(grid_path, config, edges, ways, nodes):
     # Use street or footpath nodes as within-cell origin proxies. Avoid choosing
     # a node that participates only in a major-road centerline.
     local_types = {"residential", "unclassified", "living_street", "footway", "pedestrian", "path"}
@@ -86,9 +72,29 @@ def build(raw, output):
         lon, lat = point = coordinates(nodes[key])
         if west - 0.003 <= lon <= east + 0.003 and south - 0.003 <= lat <= north + 0.003:
             street_points[key] = point
-    origins, shapes = make_origins(
-        raw / grid["filename"], config["origin_bounds"], street_points, config["max_origin_displacement_m"]
+    return make_origins(
+        grid_path, config["origin_bounds"], street_points, config["max_origin_displacement_m"]
     )
+
+
+def build(raw, output):
+    config = tomllib.loads(Path("config/flamengo-essay.toml").read_text())
+    corridor = tomllib.loads(Path("config/flamengo-vermelha.toml").read_text())
+    walking = load_walking_settings()
+    config["walking_speed_kmh"] = walking["speed_kmh"]
+    manifest = tomllib.loads(Path("config/sources.toml").read_text())["source"]
+    sources = {source["id"]: source for source in manifest}
+    grid, osm = [sources[key] for key in ("ibge-grid-26", "osm-flamengo-vermelha-corridor")]
+    for source in (grid, osm):
+        inspect_snapshot(raw / source["filename"], source)
+    fl, vr = station_screens(raw)
+    root = ElementTree.parse(raw / osm["filename"]).getroot()
+    nodes = {node.attrib["id"]: node for node in root.findall("node")}
+    ways = {way.attrib["id"]: way for way in root.findall("way")}
+    speed = config["walking_speed_kmh"] * 1000 / 60
+    edges = walk_edges(ways, nodes, speed, walking)
+    active = {node for pair in edges for node in pair}
+    origins, shapes = local_origins(raw / grid["filename"], config, edges, ways, nodes)
     entrance_points = {
         "flamengo": corridor["flamengo_node"],
         "vermelha": corridor["vermelha_node"],
@@ -130,14 +136,21 @@ def build(raw, output):
         ],
     }
     result = compare(dataset)
-    alternate_segments = []
-    for segment, screen in zip(segments, screens):
-        rules = {screen["years"][year]["qualifies"] for year in ("2024", "2025")}
-        status = "unreliable" if False in rules else "unknown" if None in rules else "reliable"
-        alternate_segments.append({**segment, "baseline_status": status})
-    alternate = compare({**dataset, "segments": alternate_segments})
+    periods = {"records_2023": ("2023",), "records_2024_2025": ("2024", "2025")}
+    historical = {}
+    for period, years in periods.items():
+        screened_segments = []
+        for segment, screen in zip(segments, screens):
+            rules = {screen["years"][year]["qualifies"] for year in years}
+            status = "unreliable" if False in rules else "unknown" if None in rules else "reliable"
+            screened_segments.append({**segment, "baseline_status": status})
+        historical[period] = compare({**dataset, "segments": screened_segments})
+    historical_routes = {
+        period: {route["origin_id"]: route["baseline"] for route in comparison["routes"]}
+        for period, comparison in historical.items()
+    }
     speed_checks = []
-    for alternate_speed in (3.5, 5.0):
+    for alternate_speed in walking["sensitivity_speeds_kmh"]:
         multiplier = config["walking_speed_kmh"] / alternate_speed
         scaled_edges = [{**edge, "minutes": edge["minutes"] * multiplier} for edge in dataset["edges"]]
         speed_checks.append({
@@ -148,7 +161,18 @@ def build(raw, output):
         "origin_bounds": config["origin_bounds"], "walking_speed_kmh": config["walking_speed_kmh"],
         "cells": len(origins), "unresolved_cells": sum(origin["node"] is None for origin in origins),
         "baseline_years": [2023, 2024, 2025],
-        "shorter_baseline": {"years": [2024, 2025], "coverage": alternate["coverage"]},
+        "shorter_baseline": {"years": [2024, 2025], "coverage": historical["records_2024_2025"]["coverage"]},
+        "historical_comparison": {
+            period: {
+                "years": list(periods[period]),
+                "eligible_entrance_ids": comparison["eligible_entrance_ids"]["baseline"],
+                "coverage": [
+                    {"threshold_minutes": row["threshold_minutes"], "residents": row["baseline_residents"]}
+                    for row in comparison["coverage"]
+                ],
+            }
+            for period, comparison in historical.items()
+        },
         "walking_speed_sensitivity": speed_checks,
         "station_years": {screen["station_code"]: screen["years"] for screen in screens},
         "source_sha256": {source["id"]: source["sha256"] for source in (grid, osm)} | fl["source_sha256"],
@@ -158,10 +182,13 @@ def build(raw, output):
         route["category_30min"] = category(route, 30)
         route["displacement_m"] = origin["displacement_m"]
         route["network_status"] = origin["network_status"]
+        for period, routes_by_origin in historical_routes.items():
+            route[period] = routes_by_origin[route["origin_id"]]
         features.append({
             "type": "Feature", "properties": route,
             "geometry": {"type": "Polygon", "coordinates": shapes[route["origin_id"]]},
         })
+    result["walking_settings"] = walking
     output.mkdir(parents=True, exist_ok=True)
     for filename, content in (
         ("flamengo-area-results.json", result),

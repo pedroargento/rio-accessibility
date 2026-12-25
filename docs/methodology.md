@@ -2,11 +2,32 @@
 
 The choices for the metropolitan estimate were frozen on 2026-12-24 in [`config/study.toml`](../config/study.toml). The [decision log](decisions.md) lists them with their reasons. Where this page says "proposed" or "candidate", the frozen value applies.
 
+## Which comparison answers which question?
+
+| Comparison | Water records | Access assumption |
+| --- | --- | --- |
+| [Flamengo opening](flamengo-essay.md) | 2023 and 2024–2025, plus the three-year baseline | Fixed FL004 proxy and Praia Vermelha path. Check the undivided Flamengo sensitivity. |
+| [Entrance placement](pilot.md#entrance-sensitivity--2026-12-25) | Assume the selected beach qualifies | Vary approach locations to the same beach. |
+| [Local walking](local-walk.md) | 2025 annual screen | Hold pilot approaches fixed during restoration. Add five hypothetical Icaraí connections only in the third scenario. Repeat with verified approaches only. |
+| Metropolitan estimate, pending | 2023–2025 baseline and 2024–2025 reference | Use audited public approaches and hold them fixed across the paired water scenarios. |
+
+The local pilots share residents and geography. Never add their counts
+together. In the six-window output, use `mainland` for the five-window
+comparison. The `combined` diagnostic includes Paquetá with a missing
+baseline alternative. Keep times beyond the horizon separate from missing
+paths and unsnapped cells. Include every sampled resident in coverage shares.
+
 ## Population and destinations
 
 Use the 2022 native-resolution grid and `TOTAL` as the resident weights. Build origins from a land-side representative point within each occupied cell. Where a cell crosses the study boundary, use a documented land-overlap allocation for metro totals and municipality summaries, with whole-cell point assignment as a sensitivity check. Where tract-only attributes are needed, overlay cells with inhabited tract land to allocate cell weights for contextual summaries and preserve the metro denominator. Compare with tract population-weighted summaries and alternative allocations. Area allocation assumes uniform population within the allocated portion and is vulnerable on shorelines and in coarse rural cells. Reconcile with published municipality totals and report residuals and unsnapped population. Preserve 2022 as the population reference even when quality or mobility inputs are newer.
 
 Use a reviewed inventory with three keys. A named **beach** can contain several **segments** served by one or more **entrances**. Keep a versioned station-to-segment crosswalk with aliases, coordinates, effective dates, evidence and review status. Delineate segments along continuous shoreline using station descriptions, discharge points or physical breaks where supported. Check public access and path to the sand or shore from each entrance, including stairs, crossings, fencing, protected areas and limited opening hours. Count distinct beaches in choice metrics even when several entrances serve one beach. Include documented comparison beaches within a buffered coastal corridor and test a wider search domain. The bay-mouth transect runs from Forte São José, part of the Fortaleza de São João complex, to Fortaleza de Santa Cruz da Barra. Its coordinates are frozen in the study configuration. Assign near-mouth segments by that line before routing.
+
+### Public access for regional walking
+
+Start each candidate at `unknown`. Record `closed` for a documented restriction on ordinary public use. Use `verified` only after reviewing public-use evidence and a specific pedestrian approach to shore. Check the mapped path from a junction with another walkable way to a node on or inside the beach polygon. Require every intervening edge to survive the walking filter. Reject unresolved barriers, restricted tags and conditional hours on the terminal path. Check bridges and crossings manually. A nearby road, sampling point or shared promenade node alone leaves access unknown.
+
+The first [entrance register](../config/beach-entrances.csv) uses existing graph nodes with zero additional connector time. All approach edges contribute to the route. The 75 m maximum remains applicable to future reviewed connectors. Desktop review is subject to field confirmation. Only verified approaches can enter either scenario. Resolve geographic or station conflicts before admitting segments. Screen water quality separately, retaining the same access restrictions in both scenarios. Report excluded and unresolved coverage alongside estimates. The local pilots retain their explicitly documented proxies.
 
 ## Paired scenarios
 
@@ -32,7 +53,7 @@ For places with inadequate observations and little direct evidence, retain unkno
 
 ## Travel times and estimands
 
-For each origin and mode, measure one-way door-to-entrance travel time. Build an OSM foot graph within a routing buffer with the frozen standard pedestrian profile: the OSMnx 2.2.0 walk filter applied to the way tags, plus ways with explicit `foot=yes`, `designated` or `permissive`, walked in both directions. Record any manual exception with OSM IDs, evidence and a review date. Compare network results with straight-line distance × 1.3 and review areas where they disagree at a threshold. Measure distances locally in SIRGAS 2000 / UTM 23S (EPSG:31983) and use 4.5 km/h as the walking speed. Retain edge grades, steps and surface for inspection or penalties where supported. Respect explicit pedestrian restrictions, grade-separated links and disconnected shorelines. Include initial and final access distances using same-side, barrier-checked connectors, with snap caps of 150 m at origins and 75 m at entrances. Record unsnapped, topologically unreachable and horizon-censored cases separately. Walking treats islands as separate components where no legal foot link exists. If transit is viable, use a representative nonholiday Saturday morning in a verified feed period, testing varied departure times, Sundays, service calendars and headways. Include walk legs, waits, transfers and arrival walk. Audit weekday alternatives, fares and late return service as context.
+For each origin and mode, measure one-way door-to-entrance travel time. Build an OSM foot graph within a routing buffer with the frozen standard pedestrian profile: the OSMnx 2.2.0 walk filter applied to the way tags, plus ways with explicit `foot=yes`, `designated` or `permissive`, walked in both directions. The 2026-12-25 correction excludes ways marked `access=no` unless explicit pedestrian permission exists. Retain the frozen profile as a comparison by disabling `respect_access_no`. Record any manual exception with OSM IDs, evidence and a review date. Compare network results with straight-line distance × 1.3 and review areas where they disagree at a threshold. Measure distances locally in SIRGAS 2000 / UTM 23S (EPSG:31983) and use 4.5 km/h as the walking speed. Retain edge grades, steps and surface for inspection or penalties where supported. Respect explicit pedestrian restrictions, grade-separated links and disconnected shorelines. Include initial and final access distances using same-side, barrier-checked connectors, with snap caps of 150 m at origins and 75 m at entrances. Record unsnapped, topologically unreachable and horizon-censored cases separately. Walking treats islands as separate components where no legal foot link exists. If transit is viable, use a representative nonholiday Saturday morning in a verified feed period, testing varied departure times, Sundays, service calendars and headways. Include walk legs, waits, transfers and arrival walk. Audit weekday alternatives, fares and late return service as context.
 
 For cars, use driving time to a legal road approach near each beach and report round-trip road costs where supported, such as tolls and fuel. Parking search, parking charges and the walk from parking are outside this measure. Label the result driving time to a beach approach.
 
@@ -62,3 +83,15 @@ For a sizing example, 100,000 origins × 200 entrances gives 20 million pairs or
 - **Routes.** Hand-check representative trips on both shores and the islands. Include a ferry-dependent journey, a bridge crossing with a pedestrian restriction, a divided road, a steep approach, a rural cell and a disconnected origin. Inspect snapped locations and actual crossings against mapping and local evidence. For transit, compare stop sequence, service date and plausible waits with publisher schedules.
 - **Invariants.** Test a tiny graph with multiple entrances and known connector costs, including directed edges, missing statuses and a disconnected origin. With identical input geometries and eligible sets that only expand, restoration cannot worsen nearest time or reduce threshold coverage or distinct beach counts. Baseline compared with itself must yield zero change.
 - **Sensitivity.** Vary years and seasons, the reliability threshold (e.g. 70%, 90% and 100%), minimum observations, treatment of gaps, mixed-station rules and partial restoration. Compare alternative bay-mouth and beach definitions, Atlantic comparison coverage, verified entrances versus a stricter subset, routing buffer and snap caps, 3.5–5 km/h walking, grid versus tract origins, and alternative tract allocations. For transit, vary departure windows, frequency assumptions and validated mode coverage. Display changes in both gain and eligible population and prioritize risks that shift the headline conclusion.
+
+### Exploratory pedestrian improvements
+
+Keep physical access fixed for the primary cleanup comparison. Separately
+compare restored water with existing access to the same restored water with
+specified new pedestrian links. The difference measures the incremental
+effect of the modeled links. Keep origins, other beaches and all unrelated
+network edges fixed. Distinguish uncertain existing access from proposed
+construction and preserve documented closures. The [entrance pilot](pilot.md#entrance-sensitivity--2026-12-25)
+tests this approach locally with assumed promenade transitions. Before applying
+it regionally, check legal access, physical feasibility and which links already
+exist.

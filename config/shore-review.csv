@@ -1,0 +1,75 @@
+number,sheet,osm_id,decision,evidence,review_date
+1,mage,way/326236333,check_extent,IN0000 is 186 m east. OSM path 1175153723 extends from near the station into the outline without a shared boundary node. Confirm continuity.,2026-12-25
+2,mage,way/525640314,name_conflict,PI0001 is 7 m away but the 2016 survey row 14 places Mauá/Anil within 5 m. Retain the INEA reference for review only.,2026-12-25
+3,paqueta-north,way/424547396,separate_island,OSM coastline encloses Batata and Cidade separately from Paquetá. Verify independent access.,2026-12-25
+4,paqueta-north,way/424547397,separate_island,Same island as 3. Check boat access before considering for routing.,2026-12-25
+5,paqueta-north,way/436875877,retain_link,MR0000 is 26 m away. Moreninha also called Comprida in CBH-BG table 67.,2026-12-25
+6,paqueta-north,way/436875274,add_candidate,São Roque in CBH-BG entry 66 and OSM. No paired station.,2026-12-25
+7,paqueta-north,relation/13704877,retain_link,CS0000 within 23 m. Coqueiros also called Pintor Castagneto in CBH-BG entry 65.,2026-12-25
+8,paqueta-north,relation/13704876,add_candidate,Lameirão in CBH-BG entry 64 and OSM. No paired station.,2026-12-25
+9,paqueta-north,way/70856250,add_candidate,Buraco in CBH-BG entry 62 and OSM. No paired station.,2026-12-25
+10,paqueta-north,way/144836032,retain_link,CT0000 within 5 m. Catimbau in CBH-BG entry 63.,2026-12-25
+11,paqueta-south,way/144832896,group_for_review,Frades appears as one named beach in CBH-BG entry 70. Keep separate outline from 13. Both carry OSM resurvey marks.,2026-12-25
+12,paqueta-south,way/144837926,alias_link,Guarda is José Bonifácio in CBH-BG entry 68 and Paquetaense. JB0000 is 10 m away.,2026-12-25
+13,paqueta-south,way/211145515,group_for_review,Same provisional beach as 11. Praia Manuel Luiz way 211844571 within 2 m. Resurvey before segment assignment.,2026-12-25
+14,paqueta-south,way/144835840,retain_link,TM0000 within 21 m. Tamoios in CBH-BG entry 61.,2026-12-25
+15,paqueta-south,way/436872408,check_split,CBH-BG entry 71 describes two beaches. One group pending delineation. Do not assign IU0000 by proximity.,2026-12-25
+16,paqueta-south,way/144832893,check_station,Grossa identified by name. GS0000 lies 183 m away and closer to Tamoios. Check ferry pier and station history.,2026-12-25
+17,paqueta-south,way/436872954,retain_link,IU0000 lies 69 m from the Imbuca outline. Check station location near Rua Frei Leopoldo before assigning a stretch.,2026-12-25
+18,paqueta-south,way/436873502,alias_link,INEA Ribeira RR0000 overlaps Gaivotas. Lighthouse in INEA 2025 and Paquetaense. Footway 810522948 shares node 7578301004.,2026-12-25
+19,ilha,way/256226884,retain_link,BC0003 is 8.8 m away. BC0001 is 147.3 m away. Two footway contacts. Check western extent before grouping.,2026-12-25
+20,ilha,way/1202988925,provisional_link,PL0000 lies 11.8 m away. Review the 36.3 m gap from Avenida Ilha do Fundão and public access.,2026-12-25
+21,ilha,way/1202006159,provisional_link,BN0000 lies 6 m away. Road 997049118 bears the Bandeira name. Check the seawall.,2026-12-25
+22,ilha,way/1202006158,provisional_link,PT0000 lies 14.2 m away. Road 987513675 bears the Pitangueiras name. Check the seawall and tides.,2026-12-25
+23,ilha,way/1202006160,name_conflict,BP0000 overlaps this outline near Rua Sebastião de Sampaio. Road 1075962621 is named Praia de Cocotá. Verify limits.,2026-12-25
+24,ilha,way/147484958,retain_link,EN0000 lies 12.9 m away. Rua Pojuca comes within 3.3 m. Verify approach.,2026-12-25
+25,ilha,way/1202006161,retain_link,GB0001 lies 17.4 m away. Guanabara also called Freguesia in CBH-BG entry 52.,2026-12-25
+26,ilha,way/1124163568,add_candidate,OSM identifies Bananal separately from Guanabara. Review beach identity and public approach before counting.,2026-12-25
+27,ramos,way/335271415,exclude_inland,74 square metres by Praça Marechal Maurício Cardoso. Nearest mapped coastline 1504 m away. Exclude from shoreline sites.,2026-12-25
+28,ramos,relation/11005551,retain_link,RM0000 lies 7.9 m away. Check the two cycleway contacts on the outer beach independently of the artificial basin.,2026-12-25
+29,ramos,way/542360687,check_extent,Fundão coastline. Large outline touches a footway. Review distinct sand stretches and university access.,2026-12-25
+30,ramos,way/256227099,alias_link,SB0000 lies 5.4 m from Belo Jardim. Rio council São Bento proposal includes Rua Praia do Belo Jardim.,2026-12-25
+31,ramos,way/41100966,check_extent,Fundão coast near 32 and 33. Verify access from footway 41100997.,2026-12-25
+32,ramos,way/41100952,check_extent,Fundão coast. Footway 41101015 lies 41.2 m away. Check continuity with 33.,2026-12-25
+33,ramos,way/41100959,check_extent,Fundão coast. Same nearest footway as 32. Keep the separate outline pending review.,2026-12-25
+34,sao-goncalo,way/291338812,check_access,São Gonçalo near Ilha Ananaz. Nearest footway 291338788 is 21.9 m away. Verify island connection.,2026-12-25
+35,sao-goncalo,way/291338811,check_access,São Gonçalo near Neves. Service road 291338782 lies 9.4 m away. Verify public passage.,2026-12-25
+36,sao-goncalo,way/205621628,check_extent,Avenida Praia da Luz is 6.3 m away but LZ0000 is about 2 km away. Check Itaoca place names.,2026-12-25
+37,sao-goncalo,way/206188701,check_extent,Rua Doutor Sílvio Vieira is 46.7 m away. Verify local name and connection independently of adjacent outlines.,2026-12-25
+38,sao-goncalo,way/206188704,name_conflict,The 2016 Luz point falls inside this outline. INEA LZ0000 is 726 m away by 40. Hold station assignment.,2026-12-25
+39,sao-goncalo,way/201015939,retain_link,The 2016 Pedrinhas point overlaps this outline. Check the two street contacts after waterfront works.,2026-12-25
+40,sao-goncalo,way/206189111,name_conflict,LZ0000 is 0.4 m away but the 2016 survey locates Beira here. Hold station assignment pending local evidence.,2026-12-25
+41,sao-goncalo,way/422317252,check_extent,Rua João Rojas Torrico intersects the outline without a shared boundary node. Check names independently of 40.,2026-12-25
+42,urca,way/15059191,verified_path,Riotur describes public use. Way 655676263 reaches the beach at node 6142911327. See beach-entrances.csv.,2026-12-25
+43,urca,way/94039531,check_extent,Way 37319469 comes within 3.6 m without a shared node. Verify access and UR000 coordinates before assignment.,2026-12-25
+44,niteroi,way/182887395,check_same_name,Praia Grande also labels 46 across an 872 m gap. Check port access and shoreline identity.,2026-12-25
+45,niteroi,way/29181147,check_approach,BV001 10 m away. Ferry extract reaches the promenade. Confirm access from the promenade to sand.,2026-12-25
+46,niteroi,way/171111582,check_same_name,Praia Grande also labels 44. Audit ferry infrastructure and public access separately.,2026-12-25
+47,niteroi,way/29146976,check_approach,Icaraí has mapped crossings and public sand access. Confirm the precise sand transition from the promenade and the four station stretches.,2026-12-25
+48,niteroi,way/183876446,check_extent,Unnamed polygon by Estrada Leopoldo Fróes. Check shoreline continuity beyond Icaraí.,2026-12-25
+49,niteroi,way/29339743,check_approach,São Francisco has marked crossings to the promenade. Verify descent to sand and the SF000 to SF002 station limits.,2026-12-25
+50,jurujuba,way/291328853,check_access,Service road 29339415 has permissive access near the fortress. Check the shore and opening conditions.,2026-12-25
+51,jurujuba,way/29156843,verified_path,AD000 overlaps the outline. Foot-permitted track 181629896 connects the road to sand. Municipal bay guide.,2026-12-25
+52,jurujuba,way/29156853,check_approach,EA000 overlaps the outline. Estrada General Eurico Gaspar Dutra is 7.3 m away. Verify final connection.,2026-12-25
+53,jurujuba,way/29156812,check_extent,Unnamed outline near Curvo. Bridleway 238275203 alone does not establish foot access.,2026-12-25
+54,jurujuba,way/29156826,check_access,Curvo shares a bridleway node. Confirm public pedestrian approach.,2026-12-25
+55,jurujuba,way/182451403,check_access,Footway 1360122614 comes within 8.5 m of Canto. Verify connection.,2026-12-25
+56,jurujuba,way/1584780624,check_access,Check permission on the bridleway and the final slope to Secreta.,2026-12-25
+57,jurujuba,way/29156864,name_conflict,JR000 falls on 62 and JR001 is 8.6 m from 59. Neither supports automatically assigning the history to 57.,2026-12-25
+58,jurujuba,way/29156759,check_access,Fora lies near Estrada do Forte do Pico. Check controlled access and side of the bay mouth.,2026-12-25
+59,jurujuba,way/29156757,name_conflict,Cais lies 8.6 m from Jurujuba JR001. Confirm the sampled stretch and public use of the landing.,2026-12-25
+60,charitas,way/284296161,check_same_name,Group Várzea with 62 for review. Keep the two geometries and check the 94 m gap.,2026-12-25
+61,charitas,way/284296175,check_extent,Unnamed outline near the Várzea group. Verify continuity and approach from footway 373354090.,2026-12-25
+62,charitas,way/183036323,name_conflict,Várzea overlaps Jurujuba JR000 and crosses the extended fort line. Review station limits and treatment side.,2026-12-25
+63,charitas,way/237236288,check_access,Ponta da Ilha lies near Cozinha Mexilhões. Verify unrestricted foot access.,2026-12-25
+64,charitas,way/1493939899,check_access,Samangu lies beside service way 969696047. Verify public passage.,2026-12-25
+65,charitas,way/184241882,check_extent,Unnamed outline near service way 857046163. Check naval facilities and separation from 66.,2026-12-25
+66,charitas,way/184241881,check_extent,CH000 is 165 m away. Confirm limits near 65 and the naval club.,2026-12-25
+67,charitas,node/12521529238,missing_outline,Beach point only. Verify the sand extent and approaches before spatial assignment.,2026-12-25
+68,charitas,way/29339767,check_approach,Charitas crosses the extended fort line. Bridge and crossing contacts require a check for an actual descent.,2026-12-25
+69,ocean,way/29156899,restricted,Imbuí way 29156899 has access=private. Military access controls reported by O Dia. Exclude from both public scenarios.,2026-12-25
+70,ocean,way/1493989231,check_access,Havaizinho intersects path 830139086. Verify descent and relationship to the adjoining beach.,2026-12-25
+71,ocean,way/1493989232,name_conflict,PR000 is 11.8 m from Barra de Piratininga. Check boundaries with 72 before assigning campaigns.,2026-12-25
+72,ocean,way/29149342,name_conflict,PR001 to PR003 are nearest this polygon. PR000 is closer to 71. Verify stretch boundaries and the last connection from the pilot proxy.,2026-12-25
+73,ocean,way/29149244,verified_path,SG000 is within 5 m. Named trail 181646919 reaches inside the outline. Municipal access works documented.,2026-12-25
+74,ocean,way/29149225,verified_path,Footway 29151144 reaches the western boundary near CM000. Verify CM001 separately before extending coverage.,2026-12-25

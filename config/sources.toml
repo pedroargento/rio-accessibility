@@ -203,3 +203,33 @@ format = "osm"
 reference = "OSM Overpass walking connector snapshot. OSM base timestamp 2026-12-24T23:05:20Z."
 coverage = "Overlapping Niterói east-shore paths from Icaraí via São Francisco and Charitas toward Piratininga"
 terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "osm-shore-ilha-ramos"
+url = "https://overpass-api.de/api/interpreter?data=%2F%2F+Ilha+do+Governador+and+Ramos%0A%2F%2F+Beach+and+public+access+review.+Keep+all+access+tags%2C+including+restrictions.%0A%5Bout%3Axml%5D%5Btimeout%3A120%5D%5Bbbox%3A-22.875%2C-43.275%2C-22.780%2C-43.145%5D%3B%0A%28%0A++nwr%5B%22natural%22%3D%22beach%22%5D%3B%0A++nwr%5B%22leisure%22%3D%22beach_resort%22%5D%3B%0A++nwr%5B%22leisure%22%3D%22swimming_area%22%5D%3B%0A++way%5B%22natural%22%3D%22coastline%22%5D%3B%0A%29-%3E.shore%3B%0A%28%0A++.shore%3B%0A++way%5B%22highway%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22barrier%22%5D%28around.shore%3A200%29%3B%0A++way%5B%22barrier%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22entrance%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22highway%22%3D%22crossing%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22access%22%5D%28around.shore%3A200%29%3B%0A%29%3B%0A%28._%3B%3E%3E%3B%29%3B%0Aout+meta%3B%0A"
+filename = "shore-ilha-ramos.osm"
+sha256 = "79ec0c2d8c69143d92164a8fbc3737889335cff834902a7b60d7b7ffa7dd32ea"
+format = "osm"
+reference = "Overpass Turbo XML imported 2026-12-25. OSM base 2026-12-25T13:11:21Z. Query config/shore-ilha-ramos.overpassql."
+coverage = "Ilha do Governador and Ramos bounding box, beaches, coastline and nearby access features. Overlaps adjacent extracts."
+terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "osm-shore-mage-paqueta"
+url = "https://overpass-api.de/api/interpreter?data=%2F%2F+Mag%C3%A9+and+Paquet%C3%A1%0A%2F%2F+Beach+and+public+access+review.+Keep+all+access+tags%2C+including+restrictions.%0A%5Bout%3Axml%5D%5Btimeout%3A120%5D%5Bbbox%3A-22.780%2C-43.225%2C-22.665%2C-43.015%5D%3B%0A%28%0A++nwr%5B%22natural%22%3D%22beach%22%5D%3B%0A++nwr%5B%22leisure%22%3D%22beach_resort%22%5D%3B%0A++nwr%5B%22leisure%22%3D%22swimming_area%22%5D%3B%0A++way%5B%22natural%22%3D%22coastline%22%5D%3B%0A%29-%3E.shore%3B%0A%28%0A++.shore%3B%0A++way%5B%22highway%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22barrier%22%5D%28around.shore%3A200%29%3B%0A++way%5B%22barrier%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22entrance%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22highway%22%3D%22crossing%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22access%22%5D%28around.shore%3A200%29%3B%0A%29%3B%0A%28._%3B%3E%3E%3B%29%3B%0Aout+meta%3B%0A"
+filename = "shore-mage-paqueta.osm"
+sha256 = "9277952efce3b38369cca4c5f7e29647e78396c036b71b15f0df950e4da28ff2"
+format = "osm"
+reference = "Overpass Turbo XML imported 2026-12-25. OSM base 2026-12-25T13:08:19Z. Query config/shore-mage-paqueta.overpassql."
+coverage = "Magé and Paquetá bounding box, beaches, coastline and nearby access features. Overlaps adjacent extracts."
+terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "osm-shore-sao-goncalo"
+url = "https://overpass-api.de/api/interpreter?data=%2F%2F+S%C3%A3o+Gon%C3%A7alo+including+Itaoca+and+Pedrinhas%0A%2F%2F+Beach+and+public+access+review.+Keep+all+access+tags%2C+including+restrictions.%0A%5Bout%3Axml%5D%5Btimeout%3A120%5D%5Bbbox%3A-22.896%2C-43.170%2C-22.725%2C-42.965%5D%3B%0A%28%0A++nwr%5B%22natural%22%3D%22beach%22%5D%3B%0A++nwr%5B%22leisure%22%3D%22beach_resort%22%5D%3B%0A++nwr%5B%22leisure%22%3D%22swimming_area%22%5D%3B%0A++way%5B%22natural%22%3D%22coastline%22%5D%3B%0A%29-%3E.shore%3B%0A%28%0A++.shore%3B%0A++way%5B%22highway%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22barrier%22%5D%28around.shore%3A200%29%3B%0A++way%5B%22barrier%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22entrance%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22highway%22%3D%22crossing%22%5D%28around.shore%3A200%29%3B%0A++node%5B%22access%22%5D%28around.shore%3A200%29%3B%0A%29%3B%0A%28._%3B%3E%3E%3B%29%3B%0Aout+meta%3B%0A"
+filename = "shore-sao-goncalo.osm"
+sha256 = "f0c85a06f224eb8521ef86a01d83fbf66dd655c50213ed558c81a7df6f0ef23a"
+format = "osm"
+reference = "Overpass Turbo XML imported 2026-12-25. OSM base 2026-12-25T13:09:15Z. Query config/shore-sao-goncalo.overpassql."
+coverage = "São Gonçalo including Itaoca and Pedrinhas bounding box, beaches, coastline and nearby access features. Overlaps adjacent extracts."
+terms = "ODbL. Credit OpenStreetMap contributors."

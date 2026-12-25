@@ -28,7 +28,7 @@ def export_stations(rows):
         properties = {k: v for k, v in row.items() if k not in {"longitude", "latitude"}}
         properties.update({
             "coordinate_source": f"{INEA_COORDINATES}#page={int(row['coordinate_source_page'])}",
-            "review_date": "2026-12-24",
+            "review_date": "2026-12-25",
             "geometry_role": "historical_water_sampling_point",
         })
         features.append({

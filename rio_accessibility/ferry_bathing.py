@@ -58,7 +58,7 @@ def campaigns(text, year, stations, widths, header_offset):
             yield from ((station, day.isoformat(), status.casefold()) for day, status in zip(dates, statuses))
 
 
-def station_audit(raw):
+def station_audit(raw, additional=None):
     manifest = tomllib.loads(Path("config/sources.toml").read_text(encoding="utf-8"))["source"]
     sources = {row["id"]: row for row in manifest}
     version = subprocess.run(["pdftotext", "-v"], check=True, capture_output=True, text=True)
@@ -66,6 +66,8 @@ def station_audit(raw):
         raise ValueError("expected Poppler pdftotext 24.02.0 for the reviewed layouts")
     summaries, records, checksums = [], [], {}
     for key, (year, stations, widths, offset) in HISTORIES.items():
+        names = NAMES | (additional or {}).get(key, {})
+        stations = tuple(dict.fromkeys((*stations, *(additional or {}).get(key, {}))))
         source = sources[key]
         path = raw / source["filename"]
         checksums[key] = inspect_snapshot(path, source)["sha256"]
@@ -80,7 +82,7 @@ def station_audit(raw):
                                for day, status in station_rows if status in {"própria", "imprópria"}})
             fraction = counts["própria"] / classified if classified else None
             summaries.append({
-                "station": station, "beach": NAMES[station], "year": year,
+                "station": station, "beach": names[station], "year": year,
                 "suitable": counts["própria"], "unsuitable": counts["imprópria"],
                 "unclassified": len(station_rows) - classified, "classified_quarters": quarters,
                 "last_campaign": station_rows[-1][0],

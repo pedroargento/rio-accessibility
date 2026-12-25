@@ -10,9 +10,10 @@ from xml.etree import ElementTree
 from rio_accessibility.acquire import acquire, inspect_file
 from rio_accessibility.corridor import ring_contains
 from rio_accessibility.ferry import departures, next_departure
-from rio_accessibility.ferry_beaches import earliest_arrivals, paired_thresholds
-from rio_accessibility.flamengo import station_counts
+from rio_accessibility.ferry_beaches import baseline_beaches, earliest_arrivals, paired_thresholds
+from rio_accessibility.flamengo import combine_campaigns, station_counts
 from rio_accessibility.flamengo_essay import category
+from rio_accessibility.flamengo_figures import BEYOND_HORIZON, PALETTE, TIME_BANDS, travel_time_color
 from rio_accessibility.mage import audit
 from rio_accessibility.walking import compare
 
@@ -109,6 +110,13 @@ class WalkingTest(unittest.TestCase):
 
 
 class BulletinTest(unittest.TestCase):
+    def test_combined_campaigns_keep_gaps_and_negative_evidence(self):
+        first = {1: "Própria", 2: "Própria", 3: "Imprópria", 4: "Própria"}
+        second = {1: "Própria", 2: "Imprópria", 5: "Própria"}
+        self.assertEqual(combine_campaigns(first, second), {
+            1: "Própria", 2: "Imprópria", 3: "Imprópria", 4: None, 5: None,
+        })
+
     def test_counts_preserve_missing_samples(self):
         pages = "FL004 Localização Própria Não Realizada\fFL004 Localização Imprópria"
         self.assertEqual(station_counts(pages, "FL004", [2, 1]), {
@@ -163,6 +171,11 @@ class FerryTest(unittest.TestCase):
             departures({"departures": ["08:30", "08:30"]})
 
 class FerryBeachTest(unittest.TestCase):
+    def test_restoration_cannot_add_an_atlantic_beach(self):
+        beaches = [{"station": "A", "in_bay": False}, {"station": "B", "in_bay": True}]
+        with self.assertRaisesRegex(ValueError, "Atlantic"):
+            baseline_beaches(beaches, {"A": False, "B": True})
+
     def test_first_access_distinguishes_missing_and_timed_baselines(self):
         counts = paired_thresholds([float("inf"), 45, 25, 20], [20, 29, 15, 20], [30])["30"]
         self.assertEqual(counts["restored_within"], 4)
@@ -182,3 +195,10 @@ class FerryBeachTest(unittest.TestCase):
         self.assertEqual(with_ferry["beach"], 70)
         self.assertEqual(route["other-dock"]["depart_minute"], 40)
         self.assertNotIn("beach", without_ferry)
+
+class TravelTimeFigureTest(unittest.TestCase):
+    def test_horizon_and_unresolved_are_distinct_from_finite_times(self):
+        self.assertEqual(travel_time_color({"status": "reached", "minutes": 15}), TIME_BANDS[0][2])
+        self.assertEqual(travel_time_color({"status": "reached", "minutes": 15.01}), TIME_BANDS[1][2])
+        self.assertEqual(travel_time_color({"status": "beyond_horizon", "minutes": None}), BEYOND_HORIZON)
+        self.assertEqual(travel_time_color({"status": "unsnapped", "minutes": None}), PALETTE["unresolved"])

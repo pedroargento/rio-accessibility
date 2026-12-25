@@ -14,7 +14,7 @@ from rio_accessibility.acquire import inspect_snapshot
 from rio_accessibility.corridor import coordinates, refs, tags
 from rio_accessibility.ferry import clock_minutes, departures, next_departure
 from rio_accessibility.ferry_bathing import station_audit
-from rio_accessibility.network import walk_edges
+from rio_accessibility.network import load_walking_settings, walk_edges
 from rio_accessibility.flamengo import distance_m
 from rio_accessibility.walking import nearest
 
@@ -114,9 +114,19 @@ def paired_thresholds(baseline_times, restored_times, thresholds):
     }
 
 
+def baseline_beaches(beaches, outcomes):
+    if any(outcomes[beach["station"]] is None for beach in beaches):
+        raise ValueError("the paired pilot requires an annual determination for every beach")
+    alternatives = [beach for beach in beaches if not beach["in_bay"]]
+    if not alternatives or any(outcomes[beach["station"]] is not True for beach in alternatives):
+        raise ValueError("the ferry pilot requires qualifying Atlantic alternatives in both scenarios")
+    return [beach for beach in beaches if outcomes[beach["station"]] is True]
+
+
 def build(raw, output):
     settings = tomllib.loads(Path("config/ferry-beach-pilot.toml").read_text(encoding="utf-8"))
     timetable = tomllib.loads(Path("config/ferry-saturday.toml").read_text(encoding="utf-8"))
+    walking = load_walking_settings()
     manifest = tomllib.loads(Path("config/sources.toml").read_text(encoding="utf-8"))["source"]
     sources = settings["osm_sources"]
     bathing, _ = station_audit(raw)
@@ -125,14 +135,10 @@ def build(raw, output):
         if row["year"] == settings["baseline_year"]
     }
     nodes, ways, checksums = load_walking_network(raw, manifest, sources)
-    edges = walk_edges(ways, nodes, settings["walking_speed_kmh"] * 1000 / 60)
+    edges = walk_edges(ways, nodes, walking["speed_kmh"] * 1000 / 60, walking)
     terminals = settings["terminal"]
     origins, beaches = settings["origin"], settings["beach"]
-    if any(outcomes[beach["station"]] is None for beach in beaches):
-        raise ValueError("the paired pilot requires an annual determination for every beach")
-    baseline = [beach for beach in beaches if outcomes[beach["station"]] is True]
-    if not baseline:
-        raise ValueError("expected a baseline alternative in the paired beach inventory")
+    baseline = baseline_beaches(beaches, outcomes)
     for name, terminal in terminals.items():
         building = ways[terminal["building_way"]]
         if tags(building).get("amenity") != "ferry_terminal" or not {
@@ -216,7 +222,7 @@ def build(raw, output):
             last_walk_starts = {origin["node"]}
             if ferry_connections:
                 last_walk_starts.update(terminal["alight"] for terminal in terminals.values())
-            walk_m_per_minute = settings["walking_speed_kmh"] * 1000 / 60
+            walk_m_per_minute = walking["speed_kmh"] * 1000 / 60
             lower_bound = min(
                 distance_m(coordinates(nodes[start]), coordinates(nodes[beach["node"]]))
                 / walk_m_per_minute
@@ -243,6 +249,7 @@ def build(raw, output):
         "osm_snapshots_sha256": checksums,
         "bathing_sources_sha256": bathing["source_sha256"],
     }
+    result["walking_settings"] = walking
     output.mkdir(parents=True, exist_ok=True)
     for filename, content in (
         ("ferry-beach-comparison.json", result),

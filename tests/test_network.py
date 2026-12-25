@@ -60,6 +60,15 @@ class NetworkProfileTest(unittest.TestCase):
         self.assertIn(("b", "a"), edges)
         self.assertAlmostEqual(edges["a", "b"][0], 111.195 / 75, places=3)
 
+    def test_restricted_way_requires_explicit_foot_permission(self):
+        way = self.ways["2"]
+        ElementTree.SubElement(way, "tag", k="access", v="no")
+        self.assertNotIn(("b", "c"), walk_edges(self.ways, self.nodes, 75))
+        original = {**self.settings, "respect_access_no": False}
+        self.assertIn(("b", "c"), walk_edges(self.ways, self.nodes, 75, original))
+        ElementTree.SubElement(way, "tag", k="foot", v="yes")
+        self.assertIn(("b", "c"), walk_edges(self.ways, self.nodes, 75))
+
     def test_manual_blocks(self):
         settings = {
             **self.settings,

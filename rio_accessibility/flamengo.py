@@ -47,9 +47,8 @@ def station_counts(text, station_code, page_columns):
             "not_sampled": counts["Não Realizada"]}
 
 
-def baseline_screen(csv_path, station, threshold, official_counts, correction):
-    """Compare the secondary CSV against the checked official station rows."""
-    years = {"2023", "2024", "2025"}
+def read_campaigns(csv_path, station, years, correction):
+    years = {str(year) for year in years}
     dates = {}
     with csv_path.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
@@ -67,38 +66,56 @@ def baseline_screen(csv_path, station, threshold, official_counts, correction):
         raise ValueError(f"expected the audited {omitted} classification to be absent from this CSV")
     dates[omitted] = correction["status"]
 
+    return dates
+
+
+def combine_campaigns(first, second):
+    """Apply the all-stations rule to the union of observed dates."""
+    combined = {}
+    for day in sorted(first.keys() | second.keys()):
+        statuses = {first.get(day), second.get(day)}
+        if "Imprópria" in statuses:
+            combined[day] = "Imprópria"
+        elif statuses == {"Própria"}:
+            combined[day] = "Própria"
+        else:
+            combined[day] = None
+    return combined
+
+
+def annual_screen(dates, study, official_counts=None):
     summaries = {}
-    for year in sorted(map(int, years)):
+    for year in study["baseline_years"]:
         rows = {day: status for day, status in dates.items() if day.year == year}
         counts = Counter(rows.values())
         suitable, unsuitable = counts["Própria"], counts["Imprópria"]
-        if year in official_counts:
+        if official_counts is not None:
             expected = official_counts[year]
             if (suitable, unsuitable) != (expected["suitable"], expected["unsuitable"]):
                 raise ValueError(f"CSV reconciliation does not match the official {year} counts")
-        quarters = sorted({(day.month - 1) // 3 + 1 for day in rows})
-        valid = len(rows)
+        quarters = sorted({(day.month - 1) // 3 + 1 for day in rows if rows[day] is not None})
+        valid = suitable + unsuitable
         fraction = suitable / valid if valid else None
-        covered = valid >= 10 and quarters == [1, 2, 3, 4]
+        covered = valid >= study["min_classified_campaigns_per_year"] and (
+            not study["require_all_quarters"] or quarters == [1, 2, 3, 4]
+        )
         summaries[str(year)] = {
-            "classified": valid, "suitable": suitable, "unsuitable": unsuitable,
+            "classified": valid, "unknown": counts[None], "suitable": suitable, "unsuitable": unsuitable,
             "quarters": quarters, "suitable_fraction": fraction,
-            "qualifies": fraction >= threshold if covered else None,
-            "evidence": "official_counts_reconciled" if year in official_counts else "secondary_csv",
+            "qualifies": fraction >= study["reliability_threshold"] if covered else None,
+            "evidence": "official_counts_reconciled" if official_counts is not None else "combined_by_date",
         }
     rules = {row["qualifies"] for row in summaries.values()}
     status = "unreliable" if False in rules else "unknown" if None in rules else "reliable"
     return {
-        "station_code": station,
         "provisional_station_baseline": status,
-        "fraction_threshold": threshold,
-        "csv_correction": correction,
+        "fraction_threshold": study["reliability_threshold"],
         "years": summaries,
     }
 
 
-def station_screens(raw):
-    """Screen Flamengo (FL004) and Praia Vermelha (VR000) against the frozen annual rule."""
+def south_zone_screens(raw):
+    """Check five station histories and two undivided beach sensitivities."""
     settings = tomllib.loads(Path("config/flamengo.toml").read_text())
     study = tomllib.loads(Path("config/study.toml").read_text())["water_quality"]
     sources = {row["id"]: row for row in tomllib.loads(Path("config/sources.toml").read_text())["source"]}
@@ -106,28 +123,35 @@ def station_screens(raw):
     if version.stderr.splitlines()[0] != f"pdftotext version {settings['pdftotext_version']}":
         raise ValueError(f"expected pdftotext {settings['pdftotext_version']}")
     checksums, texts = {}, {}
-    for year in ("2023", "2024", "2025"):
+    for year in map(str, study["baseline_years"]):
         source = sources[f"inea-west-atlantic-{year}"]
         path = raw / source["filename"]
         checksums[source["id"]] = inspect_snapshot(path, source)["sha256"]
         texts[year] = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], encoding="utf-8")
     csv_source = sources["relevos-bathing-campaigns"]
     checksums[csv_source["id"]] = inspect_snapshot(raw / csv_source["filename"], csv_source)["sha256"]
-    # Both pilot station rows show a suitable January 2 classification
-    # omitted from the transcription. January 30 is blank in both rows.
+    # All five station rows show a suitable January 2 classification
+    # omitted from the transcription. January 30 is blank in the pilot rows.
     correction = {"date": "2024-01-02", "status": "Própria", "source": "INEA 2024 PDF"}
-    screens = []
-    for station in (settings["station_code"], settings["comparison"]["station_code"]):
+    screens = {}
+    campaigns = {}
+    for station in (settings["station_code"], settings["comparison"]["station_code"], "FL000", "BT000", "BT001"):
         official = {
             int(year): station_counts(texts[year], station, settings["pdf_page_columns"][year])
             for year in texts
         }
-        screen = baseline_screen(
-            raw / csv_source["filename"], station, study["reliability_threshold"], official, correction,
+        campaigns[station] = read_campaigns(
+            raw / csv_source["filename"], station, study["baseline_years"], correction,
         )
-        screen["source_sha256"] = checksums
-        screens.append(screen)
-    flamengo, vermelha = screens
+        screens[station] = {
+            **annual_screen(campaigns[station], study, official),
+            "station_code": station, "csv_correction": correction, "source_sha256": checksums,
+        }
+    combined = {}
+    for beach, pair in {"flamengo": ("FL000", "FL004"), "botafogo": ("BT000", "BT001")}.items():
+        dates = combine_campaigns(campaigns[pair[0]], campaigns[pair[1]])
+        combined[beach] = {"stations": pair, **annual_screen(dates, study)}
+    vermelha = screens[settings["comparison"]["station_code"]]
     candidate = settings["comparison"]
     vermelha.update({
         "beach_id": candidate["beach_id"],
@@ -136,7 +160,12 @@ def station_screens(raw):
         "public_approach": candidate["public_approach"],
         "in_bay": candidate["in_bay"],
     })
-    return flamengo, vermelha
+    return {"stations": screens, "undivided_beach_sensitivity": combined}
+
+
+def station_screens(raw):
+    screens = south_zone_screens(raw)["stations"]
+    return screens["FL004"], screens["VR000"]
 
 
 def main():
@@ -145,12 +174,14 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("data/derived"))
     args = parser.parse_args()
     try:
-        flamengo, vermelha = station_screens(args.raw)
+        audit = south_zone_screens(args.raw)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     args.output.mkdir(parents=True, exist_ok=True)
     for name, result in (
-        ("flamengo-baseline-screen.json", flamengo), ("praia-vermelha-baseline-screen.json", vermelha),
+        ("south-zone-stations.json", audit),
+        ("flamengo-baseline-screen.json", audit["stations"]["FL004"]),
+        ("praia-vermelha-baseline-screen.json", audit["stations"]["VR000"]),
     ):
         (args.output / name).write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
 

@@ -7,6 +7,13 @@ import math
 INK = "#142d34"
 MUTED = "#4a6470"
 PALETTE = {"within": "#087f78", "outside": "#ced8db", "unresolved": "#b77f37"}
+TIME_BANDS = (
+    (15, "15 min or less", "#146861"),
+    (30, ">15 to 30 min", "#42a89e"),
+    (45, ">30 to 45 min", "#99cfc6"),
+    (60, ">45 to 60 min", "#cce5e0"),
+)
+BEYOND_HORIZON = "#9caeb6"
 SOURCE = "Sources  IBGE Census 2022 · INEA bathing histories 2023–2025 · © OpenStreetMap contributors"
 
 
@@ -26,7 +33,16 @@ def svg_document(width, height, contents):
     )
 
 
-def map_panel(x, y, width, height, bounds, roads, features, scenario=None):
+def travel_time_color(route):
+    if route["status"] == "beyond_horizon":
+        return BEYOND_HORIZON
+    minutes = route["minutes"]
+    if minutes is None:
+        return PALETTE["unresolved"]
+    return next(color for ceiling, _, color in TIME_BANDS if minutes <= ceiling)
+
+
+def map_panel(x, y, width, height, bounds, roads, features, scenario=None, color_for_route=None, clip_id=None):
     west, south, east, north = bounds
     cos_lat = math.cos(math.radians((south + north) / 2))
     scale = min(width / ((east - west) * cos_lat), height / (north - south))
@@ -40,7 +56,7 @@ def map_panel(x, y, width, height, bounds, roads, features, scenario=None):
     def line(coords):
         return " ".join(f"{px:.1f},{py:.1f}" for px, py in map(project, coords))
 
-    clip_id = f"panel-{x}"
+    clip_id = clip_id or f"panel-{x}"
     panel = [
         f'<clipPath id="{clip_id}"><rect x="{x}" y="{y}" width="{width}" height="{height}"/></clipPath>',
         f'<rect x="{x}" y="{y}" width="{width}" height="{height}" fill="#f5f8f7"/>',
@@ -51,11 +67,15 @@ def map_panel(x, y, width, height, bounds, roads, features, scenario=None):
         color = "#beced2"
         opacity = 0.55
         if scenario:
-            time = props[scenario]["minutes"]
-            status = "unresolved" if props[scenario]["status"] == "unsnapped" else (
-                "within" if time is not None and time <= 30 else "outside"
-            )
-            color = PALETTE[status]
+            route = props[scenario]
+            if color_for_route is None:
+                time = route["minutes"]
+                status = "unresolved" if route["status"] == "unsnapped" else (
+                    "within" if time is not None and time <= 30 else "outside"
+                )
+                color = PALETTE[status]
+            else:
+                color = color_for_route(route)
             opacity = 0.9
         rings = feature["geometry"]["coordinates"]
         path = " ".join("M " + line(ring) + " Z" for ring in rings)
@@ -75,9 +95,69 @@ def map_panel(x, y, width, height, bounds, roads, features, scenario=None):
     return panel, project
 
 
+def render_travel_time(path, extent, roads, features, entrances, panels, caption):
+    items = [
+        f"<title>{escape(caption)}</title>",
+        label(38, 52, "How long is the walk to a bathing beach?", 35, weight=700),
+        label(38, 83, caption, 17, MUTED),
+    ]
+    for x, (scenario, title, subtitle, flamengo_eligible) in zip((38, 524), panels):
+        items.extend([label(x, 135, title, 24, weight=700), label(x, 161, subtitle, 15, MUTED)])
+        panel, project = map_panel(
+            x, 181, 450, 530, extent, roads, features, scenario, travel_time_color
+        )
+        items.extend(panel)
+        beach_x, beach_y = project(entrances["flamengo"])
+        scale_x, scale_y = project((-43.1804, -22.9408))
+        scale_end, _ = project((-43.1804 + 0.25 / (111.195 * math.cos(math.radians(22.9408))), -22.9408))
+        fill = TIME_BANDS[0][2] if flamengo_eligible else "#ffffff"
+        items.extend([
+            f'<circle cx="{beach_x:.1f}" cy="{beach_y:.1f}" r="6" fill="{fill}" stroke="{INK}" stroke-width="2"/>',
+            label(round(beach_x + 11), round(beach_y - 8), "Flamengo", 14, weight=700),
+            label(x + 428, 208, "N", 13, weight=700, anchor="middle"),
+            f'<path d="M {x+428},216 l -4,10 l 4,-3 l 4,3 Z" fill="{INK}"/>',
+            f'<path d="M {scale_x:.1f},{scale_y:.1f} H {scale_end:.1f}" stroke="{INK}" stroke-width="2"/>',
+            label(round(scale_x), round(scale_y - 6), "250 m", 12),
+        ])
+    items.append(label(38, 752, "Walking time", 16, weight=700))
+    legend = [(name, color) for _, name, color in TIME_BANDS] + [
+        ("Over 60 min", BEYOND_HORIZON), ("Route unresolved", PALETTE["unresolved"]),
+    ]
+    for i, (name, color) in enumerate(legend):
+        x = 38 + i * 157
+        items.extend([
+            f'<rect x="{x}" y="766" width="18" height="14" fill="{color}"/>',
+            label(x + 26, 779, name, 14),
+        ])
+    items.extend([
+        label(38, 816, "Each colored area is one inhabited 2022 census cell. Praia Vermelha is south of this map.", 14, MUTED),
+        label(38, 845, SOURCE, 13, MUTED),
+    ])
+    path.write_text(svg_document(1012, 869, items), encoding="utf-8")
+
+
 def render(output, config, result, features, roads, entrances):
     bounds = config["origin_bounds"]
     panel_extent = [bounds[0] - 0.002, bounds[1] - 0.001, bounds[2] + 0.003, bounds[3] + 0.001]
+    render_travel_time(
+        output / "flamengo-travel-time-map.svg", panel_extent, roads, features, entrances,
+        (
+            ("baseline", "Before restoration", "2023–2025 baseline · Praia Vermelha qualifies", False),
+            ("restoration", "After restoration", "Scenario · Flamengo and Praia Vermelha qualify", True),
+        ),
+        "Flamengo waterfront pilot · Time to the closest suitable stretch in the model",
+    )
+    historical = result["historical_comparison"]
+    render_travel_time(
+        output / "flamengo-historical-travel-time-map.svg", panel_extent, roads, features, entrances,
+        (
+            ("records_2023", "2023 bathing records", "Praia Vermelha qualifies",
+             "flamengo" in historical["records_2023"]["eligible_entrance_ids"]),
+            ("records_2024_2025", "2024–2025 bathing records", "Flamengo (FL004) and Praia Vermelha qualify",
+             "flamengo" in historical["records_2024_2025"]["eligible_entrance_ids"]),
+        ),
+        "Flamengo waterfront pilot · Walks modeled with the same streets and 2022 population",
+    )
     coverage = next(row for row in result["coverage"] if row["threshold_minutes"] == 30)
     items = [
         label(35, 51, "A shorter walk to a bathing beach?", 36, weight=700),

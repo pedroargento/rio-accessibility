@@ -15,6 +15,7 @@ walkable unless it is an area or a way that does not exist on the ground. This
 keeps shared waterfront paths tagged ``highway=cycleway`` + ``foot=designated``
 and roads with ``foot=yes`` whose sidewalk is separate on one side only.
 
+The access correction excludes access=no without explicit foot permission.
 Walking edges run in both directions, as in OSMnx walk graphs. Barrier nodes
 are not modeled. Documented exceptions come from the manual block lists.
 """
@@ -97,7 +98,10 @@ def walk_edges(ways, nodes, speed_m_per_minute, settings=None):
     blocked_ways = {str(row["id"]) for row in settings.get("manual_blocked_ways", [])}
     edges = {}
     for way_id, way in ways.items():
-        if way_id in blocked_ways or not admits(_tags(way), clauses, explicit):
+        tags = _tags(way)
+        if settings.get("respect_access_no") and tags.get("access") == "no" and tags.get("foot") not in explicit:
+            continue
+        if way_id in blocked_ways or not admits(tags, clauses, explicit):
             continue
         line = [node.attrib["ref"] for node in way.findall("nd")]
         for start, end in zip(line, line[1:]):

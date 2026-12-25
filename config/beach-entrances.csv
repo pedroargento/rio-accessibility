@@ -1,0 +1,5 @@
+entrance_id,beach_id,segment_id,outline_id,source_id,way_id,start_node,node,review_date,public_evidence
+vermelha-beach-path,praia-vermelha-urca,VR000,way/15059191,osm-flamengo-vermelha-corridor,655676263,6142911329,6142911327,2026-12-25,https://www.riotur.rio/o-que-fazer/praia-vermelha
+adao-track,adao,AD000,way/29156843,osm-niteroi-piratininga-walk,181629896,1920404428,1920404432,2026-12-25,https://niteroi.rj.gov.br/praias-da-baia/
+sossego-trail,sossego,SG000,way/29149244,osm-niteroi-piratininga-walk,181646919,320650228,1941594705,2026-12-25,https://niteroi.rj.gov.br/praia-do-sossego-tera-nova-etapa-de-melhorias-e-concorre-a-sexta-bandeira-azul/
+camboinhas-west,camboinhas,CM000,way/29149225,osm-niteroi-piratininga-walk,29151144,320651418,320651251,2026-12-25,https://niteroi.rj.gov.br/praias-oceanicas/

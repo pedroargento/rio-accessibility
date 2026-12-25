@@ -1,0 +1,27 @@
+# Desktop review 2026-12-25. IDs are promenade nodes at mapped junctions.
+# The first node is the single proxy. The set includes that same node.
+grid = "ibge-grid-26"
+max_gap_m = 10
+
+[[site]]
+id = "praia-vermelha-urca"
+sources = ["osm-flamengo-vermelha-corridor"]
+bounds = [-43.179, -22.956, -43.162, -22.940]
+outline = "15059191"
+promenade = "39508256"
+# Junctions with the mapped beach path and two flights of steps.
+proxies = ["6142911329", "6142911332", "13387608527"]
+# Additional mapped stairways for a separate check of the single reference.
+steps = ["655676261", "655676262", "655676264", "655676265", "1459684718", "1459684719"]
+
+[[site]]
+id = "icarai"
+sources = ["osm-bay-ferry-walk-links", "osm-niteroi-piratininga-walk"]
+bounds = [-43.122, -22.914, -43.105, -22.894]
+outline = "29146976"
+promenade = "182095506"
+# The existing ferry pilot proxy and two other crossing approaches.
+proxies = ["320621241", "6446434157", "6446228544"]
+central_check = "6446434157"
+# Hypothetical sand transitions at remaining mapped crossing junctions.
+new_links = ["1924376867", "6446434149", "6446434152", "6446434160", "8025686199"]

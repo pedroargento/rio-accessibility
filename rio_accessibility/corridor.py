@@ -12,7 +12,7 @@ from zipfile import ZipFile
 
 from rio_accessibility.acquire import inspect_snapshot
 from rio_accessibility.flamengo import distance_m, station_screens
-from rio_accessibility.network import walk_edges
+from rio_accessibility.network import load_walking_settings, walk_edges
 from rio_accessibility.walking import compare, nearest
 
 
@@ -95,6 +95,7 @@ def origin_cells(path, points):
 
 def run(raw, output):
     settings = tomllib.loads(Path("config/flamengo-vermelha.toml").read_text())
+    walking = load_walking_settings()
     manifest = tomllib.loads(Path("config/sources.toml").read_text())["source"]
     sources = {row["id"]: row for row in manifest}
     grid, osm = [sources[key] for key in ("ibge-grid-26", "osm-flamengo-vermelha-corridor")]
@@ -114,8 +115,8 @@ def run(raw, output):
     if tags(beach).get("natural") != "beach" or endpoint not in set(refs(beach)) & set(refs(access)):
         raise ValueError("Praia Vermelha endpoint must join the beach outline and access path")
 
-    speed = settings["walking_speed_kmh"] * 1000 / 60
-    edges = walk_edges(ways, nodes, speed)
+    speed = walking["speed_kmh"] * 1000 / 60
+    edges = walk_edges(ways, nodes, speed, walking)
     used_nodes = {node for pair in edges for node in pair}
     sample = settings["origin"]
     cells = origin_cells(raw / grid["filename"], {row["node"]: coordinates(nodes[row["node"]]) for row in sample})
@@ -161,7 +162,16 @@ def run(raw, output):
     for (a, b), (cost, _) in edges.items():
         reverse[b].append((a, cost))
     features = []
-    for entrance in entrances:
+    proxy = {"entrance_id": "botafogo-path-probe", "node": settings["botafogo_proxy_node"],
+             "connector_minutes": 0}
+    path_way = ways[settings["botafogo_proxy_way"]]
+    if proxy["node"] not in used_nodes or proxy["node"] not in refs(path_way) or tags(path_way).get("foot") != "yes":
+        raise ValueError("Botafogo probe must lie on the reviewed pedestrian path")
+    result["provisional_probe"] = {
+        **proxy, "station": "BT001", "access": "sand_access_unverified",
+        "included_in_coverage": False,
+    }
+    for entrance in [*entrances, proxy]:
         next_nodes = {}
         times = nearest(reverse, [entrance], next_nodes)
         for row, origin in zip(sample, result["routes"]):
@@ -197,6 +207,7 @@ def run(raw, output):
         "osm_attribution": "© OpenStreetMap contributors",
         "sample_only": True,
     })
+    result["walking_settings"] = walking
     output.mkdir(parents=True, exist_ok=True)
     for filename, content in (
         ("flamengo-vermelha-comparison.json", result),

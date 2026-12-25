@@ -95,6 +95,8 @@ explicit_foot_values = ["yes", "designated", "permissive"]
 # evidence and a review date. Empty at freeze.
 manual_blocked_nodes = []
 manual_blocked_ways = []
+# 2026-12-25 correction. Set false to reproduce the 2026-12-24 profile.
+respect_access_no = true
 # Straight-line distance at walking speed is a lower bound on time. Flag any
 # area where network and straight-line x 1.3 results disagree at a threshold.
 straight_line_check_detour = 1.3

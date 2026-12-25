@@ -5,7 +5,6 @@ osm_sources = ["osm-bay-ferry-walk-links", "osm-niteroi-piratininga-walk"]
 ready_from = "08:00"
 ready_until = "10:00"
 boarding_buffer_minutes = 5
-walking_speed_kmh = 4.5
 threshold_minutes = [30, 45, 60, 90, 120, 150]
 
 [terminal."Praça XV"]
@@ -45,24 +44,28 @@ node = "9844447190"
 
 [[beach]]
 id = "boa-viagem"
+in_bay = true
 name = "Boa Viagem"
 station = "BV001"
 node = "1924376943"
 
 [[beach]]
 id = "icarai"
+in_bay = true
 name = "Icaraí"
 station = "IC001"
 node = "320621241"
 
 [[beach]]
 id = "moreninha"
+in_bay = true
 name = "Moreninha"
 station = "MR0000"
 node = "2217837848"
 
 [[beach]]
 id = "piratininga"
+in_bay = false
 name = "Piratininga"
 station = "PR003"
 node = "4974475564"

@@ -4,14 +4,18 @@ Milestone 1 pilots on small, deliberately chosen footprints. None of these runs 
 
 ## Commands
 
-Setup is in the [README](../README.md#setup). Every command reads pinned snapshots from `data/raw/` and writes to `data/derived/`. Add `--offline` to `uv run` when the registry is unreachable.
+Setup is in the [README](../README.md#setup). Analysis commands use local snapshots in `data/raw/` and write to `data/derived/`. Acquisition populates the raw directory. The routing fixture needs no downloads. Add `--offline` to `uv run` when the registry is unreachable.
 
 | Command | Output | Section |
 | --- | --- | --- |
 | `uv run python -m rio_accessibility.acquire [source-id ...]` | Snapshots and receipts in `data/raw/` | [Acquisition](#acquisition) |
-| `uv run python -m rio_accessibility.flamengo` | `flamengo-baseline-screen.json`, `praia-vermelha-baseline-screen.json` | [South Zone stations](#south-zone-stations) |
+| `uv run python -m rio_accessibility.entrance_pilot` | `entrance-pilot.json` | [Entrance sensitivity](#entrance-sensitivity--2026-12-25) |
+| `uv run python -m rio_accessibility.local_walk` | Rebuilt inventory and `local-walk.svg`, `local-walk.json`, `local-walk.geojson` | [Six-window comparison](local-walk.md) |
+| `uv run python -m rio_accessibility.flamengo` | `south-zone-stations.json`, `flamengo-baseline-screen.json`, `praia-vermelha-baseline-screen.json` | [South Zone stations](#south-zone-stations) |
 | `uv run python -m rio_accessibility.flamengo_essay` | Essay figures, `flamengo-area-cells.geojson`, `flamengo-area-results.json` | [Flamengo window](#flamengo-window) |
 | `uv run python -m rio_accessibility.corridor` | `flamengo-vermelha-comparison.json`, `flamengo-vermelha-routes.geojson` | [Four-origin corridor](#four-origin-corridor) |
+| `uv run python -m rio_accessibility.shore_review` | `shore-review/` maps, table and KMZ | [Numbered review](bay-analysis.md#numbered-shoreline-review) |
+| `uv run python -m rio_accessibility.destinations` | `beach-inventory.json`, `beach-shoreline-review.geojson` | [Destination inventory](bay-analysis.md#destination-inventory) |
 | `uv run python -m rio_accessibility.bay_inventory` | `bay-candidate-stations.geojson` | [Bay stations](#bay-stations) |
 | `uv run python -m rio_accessibility.mage` | `mage-station-audit.json` | [Inner bay](#inner-bay-stations) |
 | `uv run python -m rio_accessibility.ferry` | `ferry-saturday-audit.json` | [Ferry timetable](#saturday-ferry-timetable) |
@@ -42,10 +46,10 @@ Suitable over classified campaigns in the official INEA histories ([2023](https:
 | Botafogo | BT001 | 11 / 93 (11.8%) | 22 / 96 (22.9%) | 13 / 63 (20.6%) | Fails every year |
 | Praia Vermelha | VR000 | 93 / 93 (100%) | 88 / 96 (91.7%) | 59 / 63 (93.7%) | Passes |
 
-- The [Relevos transcription](https://relevos.com.br/wp-content/uploads/2026/12/relevos-balneabilidade-dados.csv) agrees with the official totals for FL004 and VR000 except for 2 January 2024, a suitable result missing from the CSV at both stations. 30 January 2024 is blank in the PDF. The CSV also has an impossible FL004 date, 31 April 2021, outside the window. The code applies the 2 January correction and fails if official and corrected counts disagree.
+- The [Relevos transcription](https://relevos.com.br/wp-content/uploads/2026/12/relevos-balneabilidade-dados.csv) agrees with the official totals for all five stations except for 2 January 2024, a suitable result missing from the CSV at all five stations. 30 January 2024 is blank in the PDF. The CSV also has an impossible FL004 date, 31 April 2021, outside the window. The code applies the 2 January correction and fails if official and corrected counts disagree.
 - Earlier uploads of the 2023 history end on 21 December or before and give FL004 33 / 92.
 - FL004 passes 2024 by one campaign. FL000 misses it by one. The pilots use FL004 alone. Under the frozen multi-station rule, if both stations describe one stretch, Flamengo also fails 2024. Stretch delineation decides this.
-- Botafogo is the essay's contrast case and is not yet a routed destination. It needs a reviewed entrance and a stretch definition.
+- The undivided-beach sensitivity pairs stations by campaign date. The same 252 dates appear at all five stations after the January correction. Both Flamengo stations were suitable on 30/93, 71/96 and 53/63 dates in 2023–2025 respectively. Both Botafogo stations were suitable on 6/93, 9/96 and 4/63. These joint counts agree with an independent comparison by PDF column. Stretch boundaries remain open.
 - Praia Vermelha lies outside the frozen bay-mouth transect and is an alternative in both scenarios. Its endpoint is OSM node `6142911327`, where footway `655676263` meets the mapped beach, on the approach from Praça General Tibúrcio via Avenida Pasteur. [Riotur](https://www.riotur.rio/o-que-fazer/praia-vermelha) · [INEA station coordinates](https://www.inea.rj.gov.br/wp-content/uploads/2018/12/Coordenadas-Geogr%C3%A1ficas-das-Esta%C3%A7%C3%B5es-de-Amostragem-Praias.pdf#page=5)
 
 ## Flamengo window
@@ -67,16 +71,29 @@ Four representative street points, each weighted by the population of the IBGE c
 
 | Representative origin | Cell residents | To Flamengo | To Praia Vermelha | Within 30 minutes after restoration |
 | --- | ---: | ---: | ---: | --- |
-| Rua Corrêa Dutra, Flamengo | 1,749 | 8.6 min | 62.3 min | Newly covered |
-| Rua Barão de Itambi, Botafogo | 1,066 | 26.8 min | 38.4 min | Newly covered |
-| Rua General Severiano, Botafogo | 302 | 45.9 min | 16.7 min | Already covered |
-| Rua Urbano Santos, Urca | 125 | 58.5 min | 8.5 min | Already covered |
+| Rua Corrêa Dutra, Flamengo | 1,749 | 8.6 min | 62.4 min | Newly covered |
+| Rua Barão de Itambi, Botafogo | 1,066 | 26.8 min | 38.5 min | Newly covered |
+| Rua General Severiano, Botafogo | 302 | 46.6 min | 16.7 min | Already covered |
+| Rua Urbano Santos, Urca | 125 | 59.2 min | 8.5 min | Already covered |
 
 At 30 minutes the weighted count rises from 427 to 3,242 under the 2023–2025 baseline and does not change under 2024–2025. The Corrêa Dutra walk (643 m) passes under the two Avenida Infante Dom Henrique carriageways, which are mapped as bridges.
 
+### Botafogo path probe
+
+Reviewed on 2026-12-25 in the pinned corridor extract. Node `3766700745` on Ciclovia Mané Garrincha (way `385763103`, `foot=yes`) is about 51 m from BT001. The extract lacks the beach outline here. The probe ends on the path and is excluded from coverage until the public connection to the sand is verified. The corridor output records the route to each endpoint and the ways used. [OSM path](https://www.openstreetmap.org/way/385763103)
+
+| Origin | Closest qualifying walk under 2024–2025 FL004 and VR000 | Walk to Botafogo path | Potential minutes saved if added |
+| --- | ---: | ---: | ---: |
+| Corrêa Dutra | 8.6 | 37.7 | 0 |
+| Barão de Itambi | 26.8 | 13.8 | 13.0 |
+| General Severiano | 16.7 | 8.4 | 8.3 |
+| Urbano Santos | 8.5 | 21.0 | 0 |
+
+All four points already have a qualifying option within 30 minutes in this comparison. These probes support no neighborhood-wide population inference.
+
 ## Bay stations
 
-The [station inventory](../config/bay-stations.csv) records 18 INEA sampling points for 17 named beaches in Rio de Janeiro, Magé, São Gonçalo and Niterói, including two island areas and two outside-bay alternatives. Coordinates locate water sampling from the [January 2019 INEA list](https://www.inea.rj.gov.br/wp-content/uploads/2019/01/Esta%C3%A7%C3%B5es-de-Monitoramento-Atualiza%C3%A7%C3%A3o-JAN2019-Praias.pdf). The access field records leads, such as [Niterói's bay waterfront](https://niteroi.rj.gov.br/praias-da-baia/) and the [Magé bulletin on Anil](https://mage.rj.gov.br/wp-content/uploads/BIO/2020/BIO620.pdf#page=1). None is yet a snapped, reviewed entrance.
+The [station inventory](../config/bay-stations.csv) records 58 INEA sampling points for 42 named beaches in Rio de Janeiro, Magé, São Gonçalo and Niterói, including two island areas and six outside-bay alternatives. Coordinates locate water sampling from the [January 2019 INEA list](https://www.inea.rj.gov.br/wp-content/uploads/2019/01/Esta%C3%A7%C3%B5es-de-Monitoramento-Atualiza%C3%A7%C3%A3o-JAN2019-Praias.pdf). The access field records leads, such as [Niterói's bay waterfront](https://niteroi.rj.gov.br/praias-da-baia/) and the [Magé bulletin on Anil](https://mage.rj.gov.br/wp-content/uploads/BIO/2020/BIO620.pdf#page=1). The [entrance register](../config/beach-entrances.csv) records actual walking endpoints separately.
 
 ## Inner-bay stations
 
@@ -138,4 +155,53 @@ Start minutes, out of 120, with a suitable beach within each threshold, as basel
 | Rua Furquim Werneck, Paquetá | Either | 0 → 120 | 0 → 120 | 0 → 120 | 0 → 120 |
 | Via Chico Xavier, Piratininga | Either | 120 → 120 | 120 → 120 | 120 → 120 | 120 → 120 |
 
-Arariboia reaches Piratininga on foot in about 180 minutes. A straight-line last walk from any modeled terminal takes at least 114 minutes, so no 90-minute trip to that approach exists through these terminals. The counts are shares of start times with no population weights. Bus and car networks could change the comparison.
+Arariboia reaches Piratininga on foot in about 187 minutes. A straight-line last walk from any modeled terminal takes at least 114 minutes, so no 90-minute trip to that approach exists through these terminals. The counts are shares of start times with no population weights. Bus and car networks could change the comparison.
+
+## Entrance sensitivity · 2026-12-25
+
+Run `uv run python -m rio_accessibility.entrance_pilot` with the pinned local
+IBGE tile 26 and OSM extracts listed in the [pilot configuration](../config/entrance-pilot.toml).
+The [local JSON](../data/derived/entrance-pilot.json) records source hashes,
+endpoints, gaps, cell times and population counts. Sources include IBGE 2022
+and © OpenStreetMap contributors, ODbL. See [source inventory](data-sources.md).
+
+Compare walking to each beach individually, assuming the whole beach is
+suitable. This isolates entrance choice without competition or a water-quality
+change. The rectangular windows are local demonstrations. They do not follow
+neighborhood limits. Use the Flamengo pilot origin rule with the same occupied
+cells in each comparison, a 150 m maximum displacement and 4.5 km/h walking.
+For each cell minimize network minutes plus the promenade gap to the beach
+polygon in EPSG:31983 divided by 75 m/min. Gaps inside the polygon count as
+zero. The desktop screen accepts selected pedestrian junctions within 10 m
+and checks tags. A gap can conceal a wall, change of level or other obstruction.
+Mapped paths use the actual network edges. Count residents at or below each
+threshold before rounding. Average time differences over residents with both
+routes, including zero differences.
+
+| Beach and assumed approaches | Within 15 min | Within 30 min |
+| --- | ---: | ---: |
+| Vermelha, each of the four variants | 1,660 | 7,811 |
+| Icaraí, ferry pilot point | 32,297 | 53,620 |
+| Icaraí, central point | 41,215 | 59,461 |
+| Icaraí, three distributed points | 48,201 | 62,961 |
+| Icaraí, three plus five hypothetical links | 52,097 | 62,961 |
+
+- **Vermelha** has routes for 16,676 of 17,473 residents. One registered
+  path, its promenade proxy, three proxies and the path plus six mapped
+  stairways give identical counts at all four thresholds. The three proxies
+  differ from the seven mapped paths by 0.20 minutes on average in absolute
+  terms. Steps assume an ambulatory traveler.
+- **Icaraí** has routes for 62,961 of 64,049 residents. There is no verified
+  terminal path in the register, so that comparison is unavailable. Three
+  proxies reduce mean time by 7.57 minutes versus the ferry point or 3.86
+  versus the central point selected in a follow-up check. The hypothetical
+  links reduce it a further 0.97 minutes. All routed residents fall within
+  45 minutes under every variant.
+
+The Icaraí exercise assumes five extra promenade-to-sand transitions at
+existing crossings. Some may already exist. Construction feasibility, cost
+and rights of way remain unassessed. No routes cross newly built roads or
+bridges. Limited extracts can truncate paths. Keep the 797 and 1,088
+unresolved residents visible in their respective denominators.
+
+See the [six-window walking analysis](local-walk.md) for the common 2025 comparison and access sensitivity.
