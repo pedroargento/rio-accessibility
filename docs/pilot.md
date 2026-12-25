@@ -97,17 +97,17 @@ The [station inventory](../config/bay-stations.csv) records 58 INEA sampling poi
 
 ## Inner-bay stations
 
-From the [official 2023 Magé–São Gonçalo history](https://www.inea.rj.gov.br/wp-content/uploads/2023/11/mage_-sao_goncalo_historico.pdf) and the [PraiasHoje campaign dataset](https://praiashoje.com.br/relatorios/balneabilidade-mage-e-itaguai) (CC BY 4.0). The PDF agrees with the CSV on 28 overlapping records and adds two dates, 28 June and 9 November 2023, unsuitable at all four Magé stations. 2024 and 2025 rely on the CSV. Its 2024 snapshot has ten classified dates per station, while the publisher's summary reports nine.
+From the official Magé–São Gonçalo histories for [2023](https://www.inea.rj.gov.br/wp-content/uploads/2023/11/mage_-sao_goncalo_historico.pdf) and [2025](https://www.inea.rj.gov.br/wp-content/uploads/2025/12/mage_e_sao_gon%C3%A7alo_historico-1.pdf), and the [PraiasHoje campaign dataset](https://praiashoje.com.br/relatorios/balneabilidade-mage-e-itaguai) (CC BY 4.0). The PDFs agree with the CSV on all 64 overlapping records. They add four dates the CSV omits, all unsuitable at the four Magé stations: 28 June and 9 November 2023, and 8 January and 25 February 2025. 2024 relies on the CSV, whose snapshot has ten classified dates per station while the publisher's summary reports nine.
 
 | Beach | Station | 2023 | 2024 | 2025 | Sparse adverse screen |
 | --- | --- | ---: | ---: | ---: | --- |
-| Anil | AL0001 | 0 / 9 | 0 / 10 | 0 / 9 | Met |
-| Ipiranga | IN0000 | 0 / 9 | 0 / 10 | 0 / 9 | Met |
-| Mauá | MA0000 | 0 / 9 | 0 / 10 | 0 / 9 | Met |
-| Piedade | PI0001 | 1 / 9 | 0 / 10 | 0 / 9 | Met |
-| Luz, São Gonçalo | LZ0000 | Not sampled | No records | No records | Unknown water quality |
+| Anil | AL0001 | 0 / 9 | 0 / 10 | 0 / 11 | Met |
+| Ipiranga | IN0000 | 0 / 9 | 0 / 10 | 0 / 11 | Met |
+| Mauá | MA0000 | 0 / 9 | 0 / 10 | 0 / 11 | Met |
+| Piedade | PI0001 | 1 / 9 | 0 / 10 | 0 / 11 | Met |
+| Luz, São Gonçalo | LZ0000 | Not sampled | No records | Not sampled | Unknown water quality |
 
-No station meets the strict coverage rule in every year. All four Magé stations meet the frozen sparse adverse rule and can enter that restoration scenario once public access and station-to-stretch matches are confirmed. Praia da Luz needs its own source review.
+With the official 2025 file, all four Magé stations have full coverage in 2024 and 2025 and fail both years, so they fail the baseline on measured records. They also meet the frozen sparse adverse rule. Praia da Luz was not sampled in any 2025 campaign. It counts as unsafe at baseline by assumption, under the frozen restore policy.
 
 ## Saturday ferry timetable
 
@@ -132,7 +132,13 @@ Four representative origins and four beaches, set in [`config/ferry-beach-pilot.
 | Moreninha | MR0000 | 2025 | 37 / 50 | 74.0% |
 | Piratininga | PR003 | 2025 | 82 / 82 | 100.0% |
 
-Official histories: [Niterói 2025](https://www.inea.rj.gov.br/wp-content/uploads/2025/12/niteroi_historico-4.pdf) (82 campaigns through 29 December), [Paquetá 2024](https://www.inea.rj.gov.br/wp-content/uploads/2024/12/paqueta_historico-1.pdf) and [2025](https://www.inea.rj.gov.br/wp-content/uploads/2025/12/paqueta_historico-5.pdf), which agree with the transcription on all 99 Moreninha dates. Every station-year has all four quarters. Piratininga still needs 2023 and 2024 checks for the full baseline.
+Official histories: [Niterói 2023](https://www.inea.rj.gov.br/wp-content/uploads/2023/12/niteroi_historico-6.pdf), [2024](https://www.inea.rj.gov.br/wp-content/uploads/2024/12/niteroi_historico-4.pdf) and [2025](https://www.inea.rj.gov.br/wp-content/uploads/2025/12/niteroi_historico-4.pdf) (82 campaigns through 29 December), [Paquetá 2024](https://www.inea.rj.gov.br/wp-content/uploads/2024/12/paqueta_historico-1.pdf) and [2025](https://www.inea.rj.gov.br/wp-content/uploads/2025/12/paqueta_historico-5.pdf), which agree with the transcription on all 99 Moreninha dates. Every Niterói station-year has all four quarters.
+
+### Niterói and Paquetá across the baseline · 2026-12-25
+
+All 29 Niterói stations now have 2023, 2024 and 2025. The ocean beaches (Piratininga, Camboinhas, Sossego, Itaipu and Itacoatiara) pass every year at every station, with at least 86 of 92 campaigns suitable. Every bay station fails every year. The closest is Eva, at 70 / 93 in 2023. On Paquetá every station fails 2025 except Prainha (DM0000, 44 / 50). Prainha's station began in the second quarter of 2024, at 19 / 34. Even if all 15 blank 2024 campaigns had been suitable, it would reach 34 / 49 (69%). It fails the baseline without Paquetá 2023.
+
+Two reader changes made this possible. Rows with blank cells (a station added mid-year) are placed by column against a complete row, accepting only exact, distinct columns. A not-sampled cell that pdftotext splits as "n ão realizada" (2023, second half) is recognized.
 
 Median door-to-beach times when every beach is reachable:
 

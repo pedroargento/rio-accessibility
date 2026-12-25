@@ -56,11 +56,11 @@ number,sheet,osm_id,decision,evidence,review_date
 55,jurujuba,way/182451403,check_access,Footway 1360122614 comes within 8.5 m of Canto. Verify connection.,2026-12-25
 56,jurujuba,way/1584780624,check_access,Check permission on the bridleway and the final slope to Secreta.,2026-12-25
 57,jurujuba,way/29156864,name_conflict,JR000 falls on 62 and JR001 is 8.6 m from 59. Neither supports automatically assigning the history to 57.,2026-12-25
-58,jurujuba,way/29156759,check_access,Fora lies near Estrada do Forte do Pico. Check controlled access and side of the bay mouth.,2026-12-25
+58,jurujuba,way/29156759,check_access,Fora lies near Estrada do Forte do Pico. Check controlled access. Outside the closed bay (2026-12-25).,2026-12-25
 59,jurujuba,way/29156757,name_conflict,Cais lies 8.6 m from Jurujuba JR001. Confirm the sampled stretch and public use of the landing.,2026-12-25
 60,charitas,way/284296161,check_same_name,Group Várzea with 62 for review. Keep the two geometries and check the 94 m gap.,2026-12-25
 61,charitas,way/284296175,check_extent,Unnamed outline near the Várzea group. Verify continuity and approach from footway 373354090.,2026-12-25
-62,charitas,way/183036323,name_conflict,Várzea overlaps Jurujuba JR000 and crosses the extended fort line. Review station limits and treatment side.,2026-12-25
+62,charitas,way/183036323,name_conflict,Várzea overlaps Jurujuba JR000 and crosses the extended fort line. Review station limits. Bay side of the closed bay (2026-12-25).,2026-12-25
 63,charitas,way/237236288,check_access,Ponta da Ilha lies near Cozinha Mexilhões. Verify unrestricted foot access.,2026-12-25
 64,charitas,way/1493939899,check_access,Samangu lies beside service way 969696047. Verify public passage.,2026-12-25
 65,charitas,way/184241882,check_extent,Unnamed outline near service way 857046163. Check naval facilities and separation from 66.,2026-12-25
@@ -73,3 +73,21 @@ number,sheet,osm_id,decision,evidence,review_date
 72,ocean,way/29149342,name_conflict,PR001 to PR003 are nearest this polygon. PR000 is closer to 71. Verify stretch boundaries and the last connection from the pilot proxy.,2026-12-25
 73,ocean,way/29149244,verified_path,SG000 is within 5 m. Named trail 181646919 reaches inside the outline. Municipal access works documented.,2026-12-25
 74,ocean,way/29149225,verified_path,Footway 29151144 reaches the western boundary near CM000. Verify CM001 separately before extending coverage.,2026-12-25
+75,urca,relation/5548033,retain_link,Praia do Flamengo multipolygon. FL004 is 111 m from its interior point. Added with osm-beaches-south. Stretch limits between FL000 and FL004 remain open.,2026-12-25
+76,urca,relation/5548032,retain_link,Praia de Botafogo multipolygon. BT001 is near its eastern end. Added with osm-beaches-south. Public approach to the sand still needs review.,2026-12-25
+77,urca,node/8837172254,check_extent,Unnamed beach node inside the Flamengo outline area. Treat as part of Flamengo unless a separate stretch is documented.,2026-12-25
+78,urca,node/13191270747,check_extent,Node named praia on the Flamengo shore. Treat as part of Flamengo unless a separate stretch is documented.,2026-12-25
+79,urca,node/13546510760,check_extent,Prainha da Glória node at the Aterro. No INEA station. Not a monitored bathing beach.,2026-12-25
+80,urca,way/662141386,check_extent,Praia da Esplanada Verde near Glória. No INEA station. Check whether it is a separate bathing beach.,2026-12-25
+81,urca,way/15058328,restricted,Praia de Dentro lies inside the Fortaleza de São João military area at Urca. Bay side. No public access assumed.,2026-12-25
+82,urca,way/15058581,restricted,Praia de Fora at the Fortaleza de São João. Outside the closed bay. Military area. No public access assumed.,2026-12-25
+83,urca,way/14585813,add_candidate,Praia do Leme is an Atlantic alternative about 1.2 km from VR000. Add its INEA station and 2023-2025 history before routing the Botafogo and Urca windows.,2026-12-25
+84,niteroi,way/130927594,retain_link,Praia do Gragoatá outline. GR000 is 60 m away. Added with osm-beaches-south.,2026-12-25
+85,niteroi,way/1515028042,group_for_review,Unnamed fragment next to Gragoatá. GR000 is 66 m away. Group with 84 unless separately documented.,2026-12-25
+86,niteroi,way/1515028045,group_for_review,Unnamed fragment next to Gragoatá. Group with 84 unless separately documented.,2026-12-25
+87,niteroi,way/182890642,group_for_review,Unnamed fragment west of Boa Viagem. Group with the Boa Viagem outline for review.,2026-12-25
+88,niteroi,way/182890644,group_for_review,Unnamed fragment west of Boa Viagem. Group with 87.,2026-12-25
+89,niteroi,way/182890645,group_for_review,Unnamed fragment west of Boa Viagem. Group with 87.,2026-12-25
+90,niteroi,way/182890646,group_for_review,Unnamed fragment west of Boa Viagem. Group with 87.,2026-12-25
+91,niteroi,way/182890647,group_for_review,Unnamed fragment west of Boa Viagem. Group with 87.,2026-12-25
+92,niteroi,way/1078836269,retain_link,Praia das Flechas outline at the north end of Icaraí. FC000 is 45 m away. Added with osm-beaches-south.,2026-12-25

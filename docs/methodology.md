@@ -8,13 +8,13 @@ The choices for the metropolitan estimate were frozen on 2026-12-24 in [`config/
 | --- | --- | --- |
 | [Flamengo opening](flamengo-essay.md) | 2023 and 2024–2025, plus the three-year baseline | Fixed FL004 proxy and Praia Vermelha path. Check the undivided Flamengo sensitivity. |
 | [Entrance placement](pilot.md#entrance-sensitivity--2026-12-25) | Assume the selected beach qualifies | Vary approach locations to the same beach. |
-| [Local walking](local-walk.md) | 2025 annual screen | Hold pilot approaches fixed during restoration. Add five hypothetical Icaraí connections only in the third scenario. Repeat with verified approaches only. |
+| [Local walking](local-walk.md) | 2025 joint-station screen by beach | Hold verified entrances and provisional promenade approaches fixed during restoration. Repeat with verified entrances only and with the pre-correction walking profile. |
 | Metropolitan estimate, pending | 2023–2025 baseline and 2024–2025 reference | Use audited public approaches and hold them fixed across the paired water scenarios. |
 
 The local pilots share residents and geography. Never add their counts
 together. In the six-window output, use `mainland` for the five-window
-comparison. The `combined` diagnostic includes Paquetá with a missing
-baseline alternative. Keep times beyond the horizon separate from missing
+comparison and report Paquetá separately, since its baseline lacks
+Prainha. Keep times beyond the horizon separate from missing
 paths and unsnapped cells. Include every sampled resident in coverage shares.
 
 ## Population and destinations

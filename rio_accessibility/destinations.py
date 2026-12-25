@@ -11,10 +11,11 @@ import tomllib
 from xml.etree import ElementTree
 
 import geopandas as gpd
-from shapely import polygonize_full, union_all
-from shapely.geometry import LineString, Point, Polygon, mapping
+from pyproj import Transformer
+from shapely import polygonize_full, transform, union_all
+from shapely.geometry import LineString, Point, Polygon, box, mapping
 
-from rio_accessibility.access import apply_access
+from rio_accessibility.access import apply_access, promenade_approaches
 from rio_accessibility.acquire import inspect_snapshot
 from rio_accessibility.bay_inventory import export_stations
 from rio_accessibility.corridor import coordinates, refs, tags
@@ -30,6 +31,7 @@ WEB_LEADS = {
 OSM_SOURCES = (
     "osm-flamengo-vermelha-corridor", "osm-niteroi-piratininga-walk",
     "osm-shore-ilha-ramos", "osm-shore-mage-paqueta", "osm-shore-sao-goncalo",
+    "osm-beaches-south",
 )
 
 
@@ -63,16 +65,32 @@ def register(rows, stations):
     return beaches, ways
 
 
-def transect_side(points, settings):
-    """Screen all vertices against the oriented line through the two forts."""
+def bay_polygon(path, settings):
+    """Close Guanabara Bay with the OSM coastline and the bay-mouth segment.
+
+    Only the segment between the two forts separates the bay from the ocean.
+    Islands are filled in, so island beaches count as bay side. Returns the
+    polygon in EPSG:4674 longitude/latitude order.
+    """
+    root = ElementTree.parse(path).getroot()
+    nodes = {node.get("id"): (float(node.get("lon")), float(node.get("lat")))
+             for node in root.findall("node")}
+    coast = union_all([LineString([nodes[ref.get("ref")] for ref in way.findall("nd")])
+                       for way in root.findall("way") if tags(way).get("natural") == "coastline"])
     west, east = settings["bay_mouth_west"], settings["bay_mouth_east"]
-    dx, dy = east["lon"] - west["lon"], east["lat"] - west["lat"]
-    offsets = [dx * (lat - west["lat"]) - dy * (lon - west["lon"]) for lon, lat in points]
-    if min(offsets) > 0:
-        return "north"
-    if max(offsets) < 0:
-        return "south"
-    return "crosses_or_touches"
+    frame = box(*settings["bay_frame"])
+    mouth = LineString([(west["lon"], west["lat"]), (east["lon"], east["lat"])])
+    faces, *_ = polygonize_full([union_all([coast.intersection(frame), frame.exterior, mouth])])
+    probe = Point(settings["bay_probe"]["lon"], settings["bay_probe"]["lat"])
+    found = [face for face in faces.geoms if face.contains(probe)]
+    if len(found) != 1:
+        raise ValueError("the coastline and bay mouth do not close one bay face")
+    return Polygon(found[0].exterior)
+
+
+def bay_side(geometry, bay, tolerance_m):
+    """Classify a beach in a metric CRS by its distance to the closed bay."""
+    return "bay" if geometry.distance(bay) <= tolerance_m else "outside"
 
 
 def relation_outline(item, ways, nodes):
@@ -116,7 +134,7 @@ def merge_feature(index, feature):
     stored["shared_walk_nodes"] = sorted(set(stored["shared_walk_nodes"]).union(props["shared_walk_nodes"]))
 
 
-def shoreline(path, source_id, study, links):
+def shoreline(path, source_id, study, links, classify):
     root = ElementTree.parse(path).getroot()
     if root.find("remark") is not None:
         raise ValueError(f"Overpass returned a remark for {source_id}")
@@ -156,7 +174,7 @@ def shoreline(path, source_id, study, links):
             "type": "Feature", "id": f"{item.tag}/{key}", "geometry": mapping(geometry),
             "properties": {
                 "source_id": source_id, "beach_id": beach, "name": tags(item).get("name"),
-                "transect_side": transect_side(points, study["destinations"]),
+                "bay_side": classify(geometry),
                 "shared_walk_nodes": shared, "access_status": "unverified",
             },
         }
@@ -198,6 +216,19 @@ def build(raw, output):
         expected[beach["source_id"]].update(beach["station_codes"])
     evidence = {}
     by_id = {}
+    settings = study["destinations"]
+    coast = sources[settings["bay_coastline_source"]]
+    coast_path = raw / coast["filename"]
+    evidence[coast["id"]] = {"url": coast["url"], "sha256": inspect_snapshot(coast_path, coast)["sha256"]}
+    project = Transformer.from_crs(4326, study["study"]["local_metric_crs"], always_xy=True).transform
+    bay = transform(bay_polygon(coast_path, settings), project, interleaved=False)
+    area_km2 = bay.area / 1e6
+    if not 350 <= area_km2 <= 450:
+        raise ValueError(f"closed bay area {area_km2:.0f} km2 is implausible")
+
+    def classify(geometry):
+        return bay_side(transform(geometry, project, interleaved=False), bay, settings["bay_side_tolerance_m"])
+
     for key in sorted(set(expected) | set(OSM_SOURCES)):
         if key in WEB_LEADS:
             evidence[key] = {"url": WEB_LEADS[key], "verification": "manual_web_review"}
@@ -207,7 +238,7 @@ def build(raw, output):
         checked = inspect_snapshot(path, source)
         evidence[key] = {"url": source["url"], "sha256": checked["sha256"]}
         if key in OSM_SOURCES:
-            for feature in shoreline(path, key, study, links):
+            for feature in shoreline(path, key, study, links, classify):
                 merge_feature(by_id, feature)
         else:
             text = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], encoding="utf-8")
@@ -221,6 +252,8 @@ def build(raw, output):
             props["review_decision"] = row["decision"]
             if row["decision"] == "name_conflict" and props["beach_id"]:
                 beaches[props["beach_id"]]["station_assignment_hold"] = row["evidence"]
+    for feature in by_id.values():
+        feature["properties"].setdefault("review_decision", "unreviewed")
     features = list(by_id.values())
     missing = set(links) - {key.removeprefix("way/") for key in by_id}
     if missing:
@@ -229,17 +262,21 @@ def build(raw, output):
         props = feature["properties"]
         if props["beach_id"]:
             beach = beaches[props["beach_id"]]
-            beach.setdefault("transect_sides", []).append(props["transect_side"])
+            beach.setdefault("bay_sides", []).append(props["bay_side"])
     for beach in beaches.values():
-        sides = set(beach.get("transect_sides", []))
-        expected_side = {"bay": "north", "alternative": "south"}.get(beach["area"])
+        sides = set(beach.get("bay_sides", []))
+        expected_side = {"bay": "bay", "alternative": "outside"}.get(beach["area"])
         beach["shoreline_check"] = "missing_outline"
         if sides:
             beach["shoreline_check"] = "consistent" if sides == {expected_side} else "review"
     entrances = apply_access(beaches, by_id, raw, sources, study["walking"])
+    promenades = promenade_approaches(beaches, by_id, raw, manifest["source"], study["walking"],
+                                      study["study"]["local_metric_crs"])
     report = {
         "entrances": entrances,
+        "promenade_approaches": promenades,
         "review_date": "2026-12-25", "scope": "candidate inventory only",
+        "closed_bay_area_km2": round(area_km2, 1),
         "station_outline_checks": station_checks(stations, features, study["study"]["local_metric_crs"]),
         "sources": evidence, "beaches": list(beaches.values()),
         "unlinked_osm_features": [item["id"] for item in features if not item["properties"]["beach_id"]],

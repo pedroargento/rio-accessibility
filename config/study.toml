@@ -25,6 +25,14 @@ id_columns_as_strings = true
 # the Fortaleza de São João complex in Urca. Inside = the bay side (north).
 bay_mouth_west = { lon = -43.1515, lat = -22.9406, osm = "way/42291492", name = "Forte São José (Fortaleza de São João)" }
 bay_mouth_east = { lon = -43.13349, lat = -22.93802, osm = "way/203261900", name = "Fortaleza de Santa Cruz da Barra" }
+# 2026-12-25 implementation: the bay side is the water closed by the OSM
+# coastline and the segment between the forts, not the infinite line through
+# them. A beach is bay side if its outline lies within the tolerance of that
+# closed bay, islands included. Frame is west, south, east, north.
+bay_coastline_source = "osm-bay-coastline"
+bay_frame = [-43.32, -23.00, -42.95, -22.60]
+bay_probe = { lon = -43.13, lat = -22.85 }
+bay_side_tolerance_m = 100
 treatment = "existing public bathing beaches on the bay side of the transect, mainland and islands, with an audited public approach"
 # Lagoons and artificial bathing basins (for example Piscinão de Ramos) are
 # recorded in the inventory but are neither treatment destinations nor
@@ -97,6 +105,9 @@ manual_blocked_nodes = []
 manual_blocked_ways = []
 # 2026-12-25 correction. Set false to reproduce the 2026-12-24 profile.
 respect_access_no = true
+# 2026-12-25 pilot tier: beaches whose public promenade runs along the sand
+# without a wall take every walkable node within this gap as an approach.
+promenade_gap_cap_m = 25
 # Straight-line distance at walking speed is a lower bound on time. Flag any
 # area where network and straight-line x 1.3 results disagree at a threshold.
 straight_line_check_detour = 1.3
@@ -125,6 +136,12 @@ decompose_gain = ["realized", "remaining"]
 # Essay figure conventions are in docs/essay-plan.md. Access maps use these
 # bands, and catchment maps use "none within horizon" beyond the horizon.
 figure_time_bands_minutes = [15, 30, 45, 60]
+# Added 2026-12-25. Report the headline walking result under both profiles:
+# the frozen 2026-12-24 profile (respect_access_no = false) and the
+# corrected one. Report access tiers separately: verified entrances only,
+# and verified plus provisional promenade approaches.
+walking_profile_sensitivity = ["frozen_2026_12_24", "access_no_corrected"]
+access_tier_sensitivity = ["verified_only", "verified_and_promenade"]
 
 [open]
 # Not frozen. Decide before the step that needs them.

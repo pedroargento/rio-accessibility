@@ -138,9 +138,9 @@ Maré is within Rio de Janeiro, as are Ilha do Governador and Paquetá. Itabora�
 
 ### Pilot evidence so far
 
-The [six-window walking comparison](local-walk.md) uses a shared 2025
-screen and separates the effect of five possible new pedestrian links from
-the water-only scenario. Use the five mainland windows for comparisons.
+The [six-window walking comparison](local-walk.md) screens beaches with the
+joint station rule for 2025 and routes to verified entrances and provisional
+promenade approaches. Use the five mainland windows for comparisons.
 Paquetá lacks a mapped baseline alternative at Prainha. The shoreline-only
 exports for other areas support destination checks but leave inland routes incomplete.
 
@@ -180,6 +180,6 @@ Ferries use the Barcas Rio timetables and mapped access points at Praça XV, Ara
 
 ## Analysis sequence
 
-1. Apply the frozen bay-mouth transect between Forte São José and Fortaleza de Santa Cruz ([study choices](../config/study.toml)), confirm the shoreline, then catalog candidate beaches, water quality stations and access points around every shore.
+1. Apply the frozen bay-mouth transect between Forte São José and Fortaleza de Santa Cruz, closed with the OSM coastline ([study choices](../config/study.toml)), confirm the shoreline, then catalog candidate beaches, water quality stations and access points around every shore.
 2. Extend the first inner-bay and Niterói reviews, verify competing ocean destinations and resolve the Paquetá baseline. Use a region-wide network snapshot with municipal and mode coverage checks before attempting region-wide routing.
 3. Run walking and other modes where source coverage supports them, compare common time thresholds and baseline periods, then add validated cost comparisons and contextual recovery cases.

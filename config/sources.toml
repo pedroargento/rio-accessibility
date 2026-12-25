@@ -233,3 +233,73 @@ format = "osm"
 reference = "Overpass Turbo XML imported 2026-12-25. OSM base 2026-12-25T13:09:15Z. Query config/shore-sao-goncalo.overpassql."
 coverage = "São Gonçalo including Itaoca and Pedrinhas bounding box, beaches, coastline and nearby access features. Overlaps adjacent extracts."
 terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "osm-bay-coastline"
+url = "https://overpass-api.de/api/interpreter?data=%2F%2F+Guanabara+Bay+coastline+for+closing+the+bay+with+the+bay-mouth+transect.%0A%5Bout%3Axml%5D%5Btimeout%3A180%5D%5Bbbox%3A-23.00%2C-43.32%2C-22.60%2C-42.95%5D%3B%0Away%5B%22natural%22%3D%22coastline%22%5D%3B%0A%28._%3B%3E%3B%29%3B%0Aout+meta%3B%0A"
+filename = "bay-coastline.osm"
+sha256 = "48930bb78341aff8d7da888722e4ff4579af16e9628397125ebb589e8e94edbf"
+format = "osm"
+reference = "Overpass API XML retrieved 2026-12-25. OSM base 2026-12-25T14:00:05Z. Query config/bay-coastline.overpassql."
+coverage = "All natural=coastline ways in the Guanabara Bay bounding box, used to close the bay with the bay-mouth transect."
+terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "osm-beaches-south"
+url = "https://overpass-api.de/api/interpreter?data=%2F%2F+Beach+outlines+along+the+Rio+South+Zone+and+Niter%C3%B3i+bay+waterfronts.%0A%5Bout%3Axml%5D%5Btimeout%3A120%5D%5Bbbox%3A-22.965%2C-43.190%2C-22.880%2C-43.090%5D%3B%0Anwr%5B%22natural%22%3D%22beach%22%5D%3B%0A%28._%3B%3E%3B%29%3B%0Aout+meta%3B%0A"
+filename = "beaches-south.osm"
+sha256 = "d9086981489cf06783b019a2ac92237de10b406f7834da43f2f384df0815aaa2"
+format = "osm"
+reference = "Overpass API XML retrieved 2026-12-25. OSM base 2026-12-25T14:02:06Z. Query config/beaches-south.overpassql."
+coverage = "natural=beach outlines along the Rio South Zone and Niterói bay waterfronts, including Flamengo, Botafogo, Flechas and Gragoatá."
+terms = "ODbL. Credit OpenStreetMap contributors."
+
+[[source]]
+id = "inea-niteroi-2023-december"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2023/12/niteroi_historico-6.pdf"
+filename = "niteroi_historico-2023-6.pdf"
+sha256 = "af4b84b3741269e2079d5fbd602a00e716f6b0d7ae2491c98adf8558bf00be73"
+format = "pdf"
+reference = "December 2023 history release, January to December 2023. Supplied by the user 2026-12-25 and byte-identical to the INEA URL. Renamed locally because INEA reuses filenames across years."
+coverage = "Niterói municipal bathing stations, bay and ocean shores, 29 stations"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "inea-niteroi-2024-december"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2024/12/niteroi_historico-4.pdf"
+filename = "niteroi_historico-2024-4.pdf"
+sha256 = "a704b0d93f92e966fe6498a79939629c1697294169e2ec0e253386d69fdcaecd"
+format = "pdf"
+reference = "December 2024 history release, January to December 2024. Supplied by the user 2026-12-25 and byte-identical to the INEA URL. Renamed locally: the 2025 release uses the same filename."
+coverage = "Niterói municipal bathing stations, bay and ocean shores, 29 stations"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "inea-mage-sao-goncalo-2025-december"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2025/12/mage_e_sao_gon%C3%A7alo_historico-1.pdf"
+filename = "mage_sao_goncalo_historico-2025-1.pdf"
+sha256 = "14f684855280c57c4078422472e8d6309920197dcad41ce93636aac93afeafa6"
+format = "pdf"
+reference = "December 2025 history release, January to December 2025. Supplied by the user 2026-12-25 and byte-identical to the INEA URL. Replaces the PraiasHoje transcription for Magé 2025, which omits 8 January and 25 February."
+coverage = "Magé (IN0000, MA0000, AL0001, PI0001) and São Gonçalo (LZ0000), 13 campaigns, 11 classified for Magé, none for LZ0000"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "inea-west-atlantic-2026"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/barra_e_zona_sul_historico-5.pdf"
+filename = "barra_e_zona_sul_historico-2026-5.pdf"
+sha256 = "ef7b6a6bf4cbeaadf45d9a2aac32bdcbe0f304110df2f505701c7cc60b9e53eb"
+format = "pdf"
+reference = "December 2026 history release, January to December 2026. Supplied by the user 2026-12-25 and byte-identical to the INEA URL. Outside the frozen 2023-2025 window: not read by any pipeline and not screened."
+coverage = "Barra, Southwest and South Zone stations, 39 codes including UR000 and LM002"
+terms = "Public access. Redistribution terms pending."
+
+[[source]]
+id = "inea-niteroi-2026-december"
+url = "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/niteroi_historico-5.pdf"
+filename = "niteroi_historico-2026-5.pdf"
+sha256 = "6536ef76c4172c47721520f50b0bd5e3a652c7ce4cb69c0ed583343c2b89f77b"
+format = "pdf"
+reference = "December 2026 history release, January to December 2026. Supplied by the user 2026-12-25 and byte-identical to the INEA URL. Outside the frozen 2023-2025 window: not read by any pipeline and not screened."
+coverage = "Niterói municipal bathing stations, bay and ocean shores, 29 stations"
+terms = "Public access. Redistribution terms pending."

@@ -1,6 +1,8 @@
 import pytest
 
-from rio_accessibility.destinations import register, transect_side
+from shapely.geometry import Point
+
+from rio_accessibility.destinations import bay_polygon, bay_side, register
 
 
 def test_beach_crosswalk_preserves_unlocated_and_unmonitored_sites():
@@ -21,11 +23,22 @@ def test_beach_crosswalk_preserves_unlocated_and_unmonitored_sites():
         register([{**row, "area": "alternative"}], [point])
 
 
-def test_transect_checks_whole_outline():
-    line = {"bay_mouth_west": {"lon": 0, "lat": 0}, "bay_mouth_east": {"lon": 1, "lat": 1}}
-    assert transect_side([(0, 1)], line) == "north"
-    assert transect_side([(1, 0)], line) == "south"
-    assert transect_side([(0, 1), (1, 0)], line) == "crosses_or_touches"
+def test_only_the_mouth_segment_separates_bay_from_ocean(tmp_path):
+    # A bay whose slanted mouth runs from a west fort at (4, 1) to an east
+    # fort at (6, 0). Extended west, the line through the forts passes north
+    # of the bay shore at (1.5, 1.2), as it does at Praia da Urca.
+    coast = [(4, 1), (1, 1), (1, 9), (9, 9), (9, 0), (6, 0)]
+    nodes = "".join(f'<node id="{i}" lon="{x}" lat="{y}"/>' for i, (x, y) in enumerate(coast))
+    refs = "".join(f'<nd ref="{i}"/>' for i in range(len(coast)))
+    path = tmp_path / "coast.osm"
+    path.write_text(f'<osm>{nodes}<way id="1">{refs}<tag k="natural" v="coastline"/></way></osm>')
+    settings = {"bay_mouth_west": {"lon": 4, "lat": 1}, "bay_mouth_east": {"lon": 6, "lat": 0},
+                "bay_frame": [0, -5, 10, 10], "bay_probe": {"lon": 5, "lat": 5}}
+    bay = bay_polygon(path, settings)
+    assert bay.contains(Point(5, 0.6)) and not bay.contains(Point(5, -0.5))
+    assert bay_side(Point(1.5, 1.2), bay, 0.1) == "bay"
+    assert bay_side(Point(2, 0.5), bay, 0.1) == "outside"
+    assert bay_side(Point(8, -1), bay, 0.1) == "outside"
 
 
 def test_overlap_unions_walk_contacts_and_rejects_geometry_changes():

@@ -92,3 +92,70 @@ def apply_access(beaches, features, raw, sources, walking):
             beach["access"] = "verified"
             beach["entrance_ids"].append(row["entrance_id"])
     return list(entries.values())
+
+
+RESTRICTED = {"no", "private", "customers", "permit", "destination", "military"}
+PEDESTRIAN = {"footway", "pedestrian", "path", "steps", "cycleway", "living_street", "track"}
+
+
+def promenade_approaches(beaches, features, raw, manifest, walking, metric_crs):
+    """Treat walkable nodes beside the sand of a reviewed promenade beach as approaches.
+
+    The register lists beaches whose public promenade runs along the sand
+    without a wall or drop. Every node of a walkable pedestrian way within the
+    row's gap of the
+    outline becomes an approach, with the gap walked at the study speed. Rows
+    without an imagery check stay provisional. Beaches behind seawalls with
+    a few stairways need explicit entrances instead.
+    """
+    from pyproj import Transformer
+    from shapely import transform
+
+    from rio_accessibility.ferry_beaches import load_walking_network
+
+    project = Transformer.from_crs(4326, metric_crs, always_xy=True).transform
+    speed = walking["speed_kmh"] * 1000 / 60
+    approaches = []
+    with Path("config/promenade-access.csv").open(encoding="utf-8") as stream:
+        rows = unique_records(csv.DictReader(stream), "beach_id")
+    for row in rows.values():
+        beach = beaches[row["beach_id"]]
+        props = features[row["outline_id"]]["properties"]
+        date.fromisoformat(row["review_date"])
+        gap_cap = float(row["max_gap_m"])
+        if (props["beach_id"] != row["beach_id"] or beach["access"] == "closed"
+                or beach["shoreline_check"] != "consistent" or "station_assignment_hold" in beach
+                or not row["public_evidence"].startswith("https://")
+                or gap_cap > walking.get("promenade_gap_cap_m", 25)):
+            raise ValueError(f"review promenade evidence for {row['beach_id']}")
+        imagery = row["imagery_check"]
+        if imagery != "pending":
+            date.fromisoformat(imagery)
+        outline = transform(shape(features[row["outline_id"]]["geometry"]), project, interleaved=False)
+        nodes, ways, _ = load_walking_network(raw, manifest, row["walk_source_ids"].split())
+        edges = walk_edges(ways, nodes, speed, walking)
+        # Approaches sit on a pedestrian way. A carriageway node beside the
+        # sand is not a way onto the beach.
+        active = {node for pair, (_, way) in edges.items()
+                  if tags(ways[way]).get("highway") in PEDESTRIAN for node in pair}
+        found = []
+        for key in sorted(active):
+            info = tags(nodes[key])
+            if info.get("barrier") or {info.get("foot"), info.get("access")} & RESTRICTED:
+                continue
+            lon, lat = coordinates(nodes[key])
+            gap = outline.distance(Point(*project(lon, lat)))
+            if gap <= gap_cap:
+                found.append({
+                    "entrance_id": f"promenade-{row['beach_id']}-{key}", "beach_id": row["beach_id"],
+                    "node": key, "source_ids": row["walk_source_ids"].split(),
+                    "gap_m": round(gap, 2), "connector_minutes": gap / speed,
+                    "longitude": lon, "latitude": lat,
+                })
+        if not found:
+            raise ValueError(f"no walkable node beside {row['beach_id']}")
+        approaches.extend(found)
+        beach["access"] = "promenade" if imagery != "pending" else "promenade_provisional"
+        beach["promenade_approaches"] = len(found)
+        props["access_status"] = beach["access"]
+    return approaches

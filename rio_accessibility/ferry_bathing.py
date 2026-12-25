@@ -16,12 +16,23 @@ from rio_accessibility.acquire import inspect_snapshot
 # Page widths and header offsets were checked against the three pinned PDFs.
 # Both half-year panels are printed on one page in the Paquetá histories.
 HISTORIES = {
+    "inea-niteroi-2023-december": (2023, ("BV001", "IC001", "PR003"), (47, 47), 1),
+    "inea-niteroi-2024-december": (2024, ("BV001", "IC001", "PR003"), (43, 49), 1),
     "inea-niteroi-2025-december": (2025, ("BV001", "IC001", "PR003"), (40, 42), 1),
     "inea-paqueta-2024-december": (2024, ("MR0000",), (23, 26), 0),
     "inea-paqueta-2025-december": (2025, ("MR0000",), (23, 27), 0),
 }
+# The beach register names one release per series. Other years of the same
+# series read the same additional stations.
+SERIES = {
+    "inea-niteroi-2023-december": "inea-niteroi-2025-december",
+    "inea-niteroi-2024-december": "inea-niteroi-2025-december",
+    "inea-paqueta-2024-december": "inea-paqueta-2025-december",
+}
 NAMES = {"BV001": "Boa Viagem", "IC001": "Icaraí", "PR003": "Piratininga", "MR0000": "Moreninha"}
-STATUS = re.compile(r"(?<!\w)(Própria|Imprópria|Não Realizada|Amostragem não realizada)(?!\w)", re.I)
+# pdftotext sometimes splits "não" in a not-sampled cell ("n ão realizada"),
+# as in the second half of the 2023 Niterói history.
+STATUS = re.compile(r"(?<!\w)(Própria|Imprópria|(?:Amostragem\s+)?N\s?ão\s+Realizada)(?!\w)", re.I)
 
 
 def campaigns(text, year, stations, widths, header_offset):
@@ -42,6 +53,17 @@ def campaigns(text, year, stations, widths, header_offset):
         if len(dates) != width or month != 6 + 6 * half or len(set(dates)) != width:
             raise ValueError(f"unexpected date header for {year} half {half + 1}")
 
+        # Column centres from a complete row in this half, used to place the
+        # classifications of rows with blank cells (a station added mid-year).
+        reference = None
+        for i in range(start, stop):
+            code = re.search(r"\b[A-Z]{2}\d{3,4}\b", lines[i])
+            if code:
+                found = list(STATUS.finditer(lines[i], code.end()))
+                if len(found) == width:
+                    reference = [(m.start() + m.end()) / 2 for m in found]
+                    break
+
         for station in stations:
             identifier = re.compile(rf"\b{re.escape(station)}\b")
             matches = [i for i in range(start, stop) if identifier.search(lines[i])]
@@ -53,6 +75,15 @@ def campaigns(text, year, stations, widths, header_offset):
             # continue to its right on the following extracted text line.
             if len(statuses) < width and i + 1 < stop and re.match(r"^\s{90,}\S", lines[i + 1]):
                 statuses.extend(STATUS.findall(lines[i + 1]))
+            if len(statuses) < width and reference and not re.match(r"^\s{90,}\S", lines[i + 1] if i + 1 < stop else ""):
+                found = list(STATUS.finditer(lines[i], identifier.search(lines[i]).end()))
+                columns = [min(range(width), key=lambda k: abs(reference[k] - (m.start() + m.end()) / 2))
+                           for m in found]
+                if (len(set(columns)) != len(columns) or any(
+                        abs(reference[k] - (m.start() + m.end()) / 2) > 3 for k, m in zip(columns, found))):
+                    raise ValueError(f"cannot place partial row for {station}")
+                placed = dict(zip(columns, (m.group(0) for m in found)))
+                statuses = [placed.get(k, "blank") for k in range(width)]
             if len(statuses) != width:
                 raise ValueError(f"campaign and classification counts differ for {station}")
             yield from ((station, day.isoformat(), status.casefold()) for day, status in zip(dates, statuses))
@@ -66,8 +97,9 @@ def station_audit(raw, additional=None):
         raise ValueError("expected Poppler pdftotext 24.02.0 for the reviewed layouts")
     summaries, records, checksums = [], [], {}
     for key, (year, stations, widths, offset) in HISTORIES.items():
-        names = NAMES | (additional or {}).get(key, {})
-        stations = tuple(dict.fromkeys((*stations, *(additional or {}).get(key, {}))))
+        extra = (additional or {}).get(SERIES.get(key, key), {})
+        names = NAMES | extra
+        stations = tuple(dict.fromkeys((*stations, *extra)))
         source = sources[key]
         path = raw / source["filename"]
         checksums[key] = inspect_snapshot(path, source)["sha256"]

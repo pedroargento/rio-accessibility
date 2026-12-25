@@ -22,25 +22,34 @@ STATIONS = {
 YEARS = (2023, 2024, 2025)
 VALID = {"Própria", "Imprópria"}
 STATUS = re.compile(r"(?<!\w)(Amostragem não realizada|Imprópria|Própria)(?!\w)")
-# The first two printed columns have no campaign day. December is empty.
-PDF_DATES = (None, None, *(date(2023, month, day) for month, day in (
-    (3, 7), (4, 26), (5, 24), (6, 28), (7, 10), (8, 14), (9, 25), (10, 16), (11, 9),
-)))
+# Printed columns without a campaign day are None.
+PDF_DATES = {
+    # 2023: the first two columns have no day. December is empty.
+    "inea-mage-sao-goncalo-2023": (None, None, *(date(2023, month, day) for month, day in (
+        (3, 7), (4, 26), (5, 24), (6, 28), (7, 10), (8, 14), (9, 25), (10, 16), (11, 9),
+    ))),
+    # 2025: April and May were not sampled and carry no day.
+    "inea-mage-sao-goncalo-2025-december": tuple(
+        None if month is None else date(2025, month, day) for month, day in (
+            (1, 8), (2, 25), (3, 11), (3, 31), (None, None), (None, None), (6, 9), (7, 14),
+            (8, 12), (9, 8), (10, 9), (11, 3), (12, 8),
+        )),
+}
 
 
-def pdf_campaigns(text):
+def pdf_campaigns(text, dates):
     header = next((line for line in text.splitlines() if "COLETA" in line), "")
-    if [int(day) for day in re.findall(r"\d+", header)] != [d.day for d in PDF_DATES if d]:
-        raise ValueError("2023 PDF campaign header differs from the reviewed layout")
+    if [int(day) for day in re.findall(r"\d+", header)] != [d.day for d in dates if d]:
+        raise ValueError("PDF campaign header differs from the reviewed layout")
     rows = {}
     for station in STATIONS:
         lines = [line for line in text.splitlines() if re.search(rf"\b{station}\b", line)]
         if len(lines) != 1:
             raise ValueError(f"expected one INEA PDF row for {station}")
         cells = STATUS.findall(lines[0])
-        if len(cells) != len(PDF_DATES):
+        if len(cells) != len(dates):
             raise ValueError(f"unexpected INEA PDF classification count for {station}")
-        for day, status in zip(PDF_DATES, cells):
+        for day, status in zip(dates, cells):
             if day is not None:
                 rows[station, day] = status
             elif status in VALID:
@@ -109,7 +118,7 @@ def main():
         manifest = tomllib.loads(Path("config/sources.toml").read_text())["source"]
         sources = {source["id"]: source for source in manifest}
         paths, checksums = {}, {}
-        for key in ("inea-mage-sao-goncalo-2023", "praiashoje-mage-campaigns"):
+        for key in (*PDF_DATES, "praiashoje-mage-campaigns"):
             source = sources[key]
             path = args.raw / source["filename"]
             checksums[key] = inspect_snapshot(path, source)["sha256"]
@@ -117,11 +126,12 @@ def main():
         version = subprocess.run(["pdftotext", "-v"], check=True, capture_output=True, text=True)
         if version.stderr.splitlines()[0] != "pdftotext version 24.02.0":
             raise ValueError("expected pdftotext 24.02.0 for the reviewed PDF layout")
-        pdf = subprocess.check_output(
-            ["pdftotext", "-layout", str(paths["inea-mage-sao-goncalo-2023"]), "-"], encoding="utf-8"
-        )
+        official = {}
+        for key, dates in PDF_DATES.items():
+            text = subprocess.check_output(["pdftotext", "-layout", str(paths[key]), "-"], encoding="utf-8")
+            official.update(pdf_campaigns(text, dates))
         with paths["praiashoje-mage-campaigns"].open(encoding="utf-8-sig", newline="") as stream:
-            result = audit(pdf_campaigns(pdf), csv_campaigns(stream))
+            result = audit(official, csv_campaigns(stream))
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     result["source_sha256"] = checksums

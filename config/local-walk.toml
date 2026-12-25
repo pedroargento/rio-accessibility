@@ -1,5 +1,16 @@
-# Local windows, west/south/east/north. Reuse the essay and entrance pilot windows.
+# Six local windows, west/south/east/north, fixed before the first joint run.
+# Approaches come from the beach inventory (verified entrances and the
+# provisional promenade tier). Proxies below cover beaches with neither.
 year = 2025
+grid = "ibge-grid-26"
+walk_sources = ["osm-flamengo-vermelha-corridor", "osm-bay-ferry-walk-links", "osm-niteroi-piratininga-walk"]
+# Beaches the windows could reach that have no history or approach yet.
+known_missing_alternatives = [
+  "Leme (Atlantic, about 1.2 km from Praia Vermelha): no station screened yet",
+  "Itaipu and Itacoatiara (Atlantic, Niterói): outside the eastern street extract",
+  "Prainha, Paquetá (DM0000): suitable in 2025 but not located",
+]
+
 [windows]
 flamengo = [-43.179, -22.940, -43.171, -22.925]
 botafogo-urca = [-43.179, -22.956, -43.162, -22.940]
@@ -7,3 +18,14 @@ icarai = [-43.122, -22.914, -43.105, -22.894]
 boa-viagem = [-43.142, -22.914, -43.122, -22.894]
 piratininga = [-43.115, -22.960, -43.075, -22.937]
 paqueta = [-43.117, -22.774, -43.101, -22.748]
+
+# Piratininga sits behind a retaining wall with five stairways (Niterói,
+# calçadão works); its ferry-pilot endpoint stays until the stairways are
+# registered. Moreninha's endpoint comes from the ferry pilot.
+[[proxy]]
+beach_id = "piratininga"
+node = "4974475564"
+
+[[proxy]]
+beach_id = "moreninha-paqueta"
+node = "2217837848"

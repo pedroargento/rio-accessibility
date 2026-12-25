@@ -2,22 +2,7 @@
 
 A reproducible accessibility study for metropolitan Rio de Janeiro. The first study asks how access to public beaches would change if the existing beaches of Guanabara Bay became consistently suitable for bathing: how many residents would gain a suitable beach within reach, how much shorter their trips would be, and where. The result will be a general-audience essay with maps, quantitative results, methods and the code to reproduce them. The same workflow can later support studies of subway expansion and cycling infrastructure.
 
-**Milestone 1 · Local pilots · 25 December 2026**
-
-The [latest walking analysis](docs/local-walk.md) compares the 2025 bathing
-records, restored bay water and five hypothetical pedestrian links at Icaraí.
-It covers five mainland windows with 149,837 residents and a separate Paquetá
-test with 3,486 residents.
-
-In the mainland windows, the number within a 30-minute walk rises from
-58,624 to 142,510 **when the assumed entrances are usable**. With only the
-four verified entrances, the count stays at 10,407. The two runs cover
-different beaches. Verifying access at Icaraí and Boa Viagem is the next
-priority. These local results cannot be extrapolated to metropolitan Rio.
-
-The metropolitan study retains the 2023–2025 baseline, a fixed network for
-the water-only comparison and all 22 municipalities. Regional walking data,
-additional bathing histories and a more complete beach inventory are still needed.
+**Status, 25 December 2026: Milestone 1, local pilots.** Study choices for the metropolitan estimate are frozen. The destination inventory lists 85 candidate beaches with bay-side labels checked against the closed bay. Beach approaches come from four verified entrances and a provisional promenade tier. Local pilots have tested the data, routing, reporting and figures on the Flamengo waterfront, six walking windows, the Niterói–Paquetá ferries and the inner bay. Their counts illustrate the method and are not estimates for metropolitan Rio. Next come imagery checks of the promenade approaches, the missing 2023–2024 histories and a regional street network.
 
 ## Documents
 
@@ -43,7 +28,7 @@ uv sync
 uv run pytest
 ```
 
-Raw snapshots in `data/raw/` and outputs in `data/derived/` stay local and out of version control. See the [required snapshots](docs/data-sources.md#inputs-for-the-six-window-run) before importing data. With those files in place, run the following from the repository root.
+Raw snapshots in `data/raw/` and outputs in `data/derived/` stay local and out of version control. The [data folder layout](docs/data-sources.md#local-data-folder) explains where new downloads, archives and logs go. See the [required snapshots](docs/data-sources.md#inputs-for-the-six-window-run) before importing data. With those files in place, run the following from the repository root.
 
 ```sh
 uv run python -m rio_accessibility.entrance_pilot

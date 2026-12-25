@@ -2,13 +2,25 @@
 
 Status on 2026-12-25. **Pinned** sources have a local snapshot in `data/raw/` with its SHA-256 in the [source manifest](../config/sources.toml) and an acquisition receipt. **Pending** sources are listed in the manifest or below without a snapshot yet. Intake checks for pinned files are in [pilot results](pilot.md#acquisition). Redistribution terms are unverified for every source unless stated, so raw files and derived tables stay out of version control.
 
+## Local data folder
+
+`data/` stays out of version control. Its layout:
+
+| Folder | Contents |
+| --- | --- |
+| `data/raw/` | Pinned snapshots named in the [manifest](../config/sources.toml), each with a `.receipt.json`. Nothing else. |
+| `data/incoming/` | New downloads waiting for review. Pin with `uv run python -m rio_accessibility.acquire --from-dir data/incoming <source-id>` after adding a manifest entry, then delete the download. Rename files locally when INEA reuses a filename across years. |
+| `data/archive/` | Retired or superseded snapshots: the original Flamengo scout extract, and an earlier export of the Ilha do Governador and Ramos extract that differs from the pinned one only in its timestamp. |
+| `data/logs/acquisition/` | Saved acquisition reports. Redirect the acquisition command's output here. |
+| `data/derived/` | Pipeline outputs. Safe to delete and regenerate. |
+
 ## Inputs for the six-window run
 
-The local audit found 18 of 24 manifest entries on disk. All 18 passed
-the pinned checksum and file structure checks. The [walking analysis](local-walk.md)
-uses 15 of those snapshots, including the sources read while rebuilding
-the inventory and checking station histories. It routes over the three
-street extracts. The three shore extracts only support inventory review.
+The [walking analysis](local-walk.md) uses the 17 snapshots below,
+including the sources read while rebuilding the inventory and checking
+station histories. It routes over the three street extracts. The shore
+extracts and the South Zone and Niterói beach outlines support the
+inventory. The coastline closes the bay for the bay-side test.
 
 To import exact copies with their manifest filenames, replace the directory
 below with the folder containing the snapshots. A new Overpass export can
@@ -21,7 +33,9 @@ uv run python -m rio_accessibility.acquire --from-dir /path/to/snapshots \
   inea-mage-sao-goncalo-2023 inea-niteroi-2025-december \
   inea-paqueta-2024-december inea-paqueta-2025-december \
   osm-flamengo-vermelha-corridor osm-bay-ferry-walk-links osm-niteroi-piratininga-walk \
-  osm-shore-ilha-ramos osm-shore-mage-paqueta osm-shore-sao-goncalo
+  osm-shore-ilha-ramos osm-shore-mage-paqueta osm-shore-sao-goncalo \
+  osm-beaches-south osm-bay-coastline \
+  inea-niteroi-2023-december inea-niteroi-2024-december
 ```
 
 Municipal boundaries, grid tile 27 and the Magé transcription are pinned
@@ -43,8 +57,8 @@ and missing years of official histories remain separate acquisition needs.
 
 | Source | Status | Notes and open checks |
 | --- | --- | --- |
-| INEA bathing histories, [publication page](https://www.inea.rj.gov.br/ar-agua-e-solo/balneabilidade-das-praias/) | South Zone 2023–2025, Magé–São Gonçalo 2023, Niterói 2025, Paquetá 2024–2025 pinned | Official bulletin classifications by station and campaign, published as PDFs that INEA re-uploads during each year. Pin the final upload of each year. The 2025 South Zone file is INEA's history as mirrored by Relevos. Missing: 2023–2025 for most other bay regions. A dataset reuse license was not located. |
-| Secondary transcriptions: [Relevos](https://relevos.com.br/wp-content/uploads/2026/12/relevos-balneabilidade-dados.csv) and [PraiasHoje](https://praiashoje.com.br/relatorios/balneabilidade-mage-e-itaguai) (CC BY 4.0) | Pinned | Used only where reconciled with official histories, or where no official file was obtained (Magé 2024–2025). Known errors are listed in [pilot results](pilot.md). |
+| INEA bathing histories, [publication page](https://www.inea.rj.gov.br/ar-agua-e-solo/balneabilidade-das-praias/) | South Zone 2023–2025, Niterói 2023–2025, Magé–São Gonçalo 2023 and 2025, Paquetá 2024–2025 pinned | Official bulletin classifications by station and campaign, published as PDFs that INEA re-uploads during each year. Pin the final upload of each year, and rename locally when INEA reuses a filename across years. The 2025 South Zone file is INEA's history as mirrored by Relevos. Missing: Ilha do Governador and Ramos, 2023–2025. Other gaps do not affect any beach's baseline status ([pilot results](pilot.md#niterói-and-paquetá-across-the-baseline--2026-12-25)). The 2026 South Zone and Niterói histories are pinned but outside the frozen window, so no pipeline reads them. A dataset reuse license was not located. |
+| Secondary transcriptions: [Relevos](https://relevos.com.br/wp-content/uploads/2026/12/relevos-balneabilidade-dados.csv) and [PraiasHoje](https://praiashoje.com.br/relatorios/balneabilidade-mage-e-itaguai) (CC BY 4.0) | Pinned | Used only where reconciled with official histories, or where no official file was obtained (Magé 2024). Known errors are listed in [pilot results](pilot.md). |
 | INEA raw bacteriology workbook and annual PBP | Pending | The [raw workbook](https://www.inea.rj.gov.br/wp-content/uploads/2026/10/Dados-brutos_Praias_Portal-atualiz.-22-10-26.xlsx) holds assay values from 2005. The [PBP report](https://www.inea.rj.gov.br/wp-content/uploads/2026/03/Percentual-de-Boletins-Pr%C3%B3prios-ERJ-2025.final_-1.pdf) gives annual shares with at least 10 bulletins. Use for cross-checks only. The study uses official classifications. |
 | INEA station coordinates, [January 2019 list](https://www.inea.rj.gov.br/wp-content/uploads/2019/01/Esta%C3%A7%C3%B5es-de-Monitoramento-Atualiza%C3%A7%C3%A3o-JAN2019-Praias.pdf#page=5) | Transcribed to [`config/bay-stations.csv`](../config/bay-stations.csv) | Decimal coordinates given as latitude then longitude. Check moves and code changes against bulletin text. Niterói also publishes an [INEA bulletin point layer](https://geo.niteroi.rj.gov.br/arcgis/rest/services/Aplicacoes/AplicacaoINEA/FeatureServer/layers) in EPSG:31983. |
 | Beaches and entrances | [Candidate register](../config/beaches.csv) and [review evidence](bay-analysis.md#destination-inventory) | No public registry of bay beach geometry and entrances was found. Use OSM beach and footpath topology, station maps and municipal evidence, and record each entrance with evidence. The [OSM beach tag](https://wiki.openstreetmap.org/wiki/Tag%3Anatural%3Dbeach) describes a landform. Federal law sets public beach access with exceptions ([Law 7,661, Article 10](https://planalto.gov.br/ccivil_03/leis/l7661.htm)). A [historical bay beach inventory](https://www.unirio.br/reitoria-2/ccbs/ecoturismo/produtos-dissertacoes-e-producao-tecnica/dissertacoes/2016/analise-do-historico-de-balneabilidade-das-praias-da-baia-de-guanabara-rio-de-janeiro-brasil-de-2000-a-2017-luiz-affonso-de-paula-junior-rio-de-janeiro-2018#page=20) gives leads. |

@@ -7,8 +7,9 @@ The study will estimate how many residents gain a nearby bathing option, how tra
 A secondary question asks how much more access residents could gain if
 restoration were accompanied by new pedestrian connections to existing
 public beaches. Compare that investment with restored water alone. The
-[Icaraí pilot](local-walk.md) tests five hypothetical connections. Their
-current existence and construction feasibility still need verification.
+[Icaraí entrance test](pilot.md#entrance-sensitivity--2026-12-25) tries five
+hypothetical connections. Their current existence and construction
+feasibility still need verification.
 
 ## Scope of the first study
 
