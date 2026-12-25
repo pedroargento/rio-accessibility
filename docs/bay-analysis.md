@@ -122,6 +122,8 @@ The [entrance register](../config/beach-entrances.csv) gives the exact terminal 
 
 ### Proposed neighborhood cases for maps and reporting
 
+*Frozen on 2026-12-25 as official units in [`config/study.toml`](../config/study.toml) `[cases]`. The table records the original proposal.*
+
 The metropolitan calculation uses all occupied origin cells in scope. The cases below are proposed places to show in detail. They mix bairros, island areas and waterfront localities. Reporting polygons and names still need to be matched to official local boundaries where available. The cases shown in the essay are chosen from these candidates by the rule in the [essay plan](essay-plan.md#2-neighborhoods), which includes a zero or near-zero gain case and is frozen before the metropolitan estimate is inspected.
 
 | Case | Places to start | Question to test |

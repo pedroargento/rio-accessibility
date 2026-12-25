@@ -30,6 +30,12 @@ def inspect_file(path, format):
             if stream.read(5) != b"%PDF-":
                 raise ValueError("expected a PDF signature")
         return []
+    if format == "json":
+        with path.open(encoding="utf-8") as stream:
+            document = json.load(stream)
+        if not isinstance(document, list) or len(document) < 2:
+            raise ValueError("expected a JSON array with a header and data rows")
+        return []
     if format == "osm":
         root = ElementTree.parse(path).getroot()
         if root.tag != "osm" or root.find("way") is None:

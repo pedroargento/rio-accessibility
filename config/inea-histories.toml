@@ -1,0 +1,78 @@
+# INEA bathing histories read by the destination screen, 2023-2025.
+# `widths` are the campaign counts printed in each half-year header and act as
+# a layout check. `header_offset` is the line of the day numbers relative to
+# the line containing COLETA. Layout "halves" uses inea.campaigns;
+# layout "mage" uses the one-panel reader in mage.py.
+
+[[history]]
+source = "inea-west-atlantic-2023"
+year = 2023
+layout = "halves"
+widths = [47, 47]
+header_offset = 0
+
+[[history]]
+source = "inea-west-atlantic-2024"
+year = 2024
+layout = "halves"
+widths = [48, 49]
+header_offset = 0
+
+[[history]]
+source = "inea-west-atlantic-2025"
+year = 2025
+layout = "halves"
+widths = [36, 27]
+header_offset = 0
+
+[[history]]
+source = "inea-niteroi-2023-december"
+year = 2023
+layout = "halves"
+widths = [47, 47]
+header_offset = 1
+
+[[history]]
+source = "inea-niteroi-2024-december"
+year = 2024
+layout = "halves"
+widths = [43, 49]
+header_offset = 1
+
+[[history]]
+source = "inea-niteroi-2025-december"
+year = 2025
+layout = "halves"
+widths = [40, 42]
+header_offset = 1
+
+[[history]]
+source = "inea-paqueta-2024-december"
+year = 2024
+layout = "halves"
+widths = [23, 26]
+header_offset = 0
+
+[[history]]
+source = "inea-paqueta-2025-december"
+year = 2025
+layout = "halves"
+widths = [23, 27]
+header_offset = 0
+
+[[history]]
+source = "inea-mage-sao-goncalo-2023"
+year = 2023
+layout = "mage"
+
+[[history]]
+source = "inea-mage-sao-goncalo-2025-december"
+year = 2025
+layout = "mage"
+
+# No official 2024 Magé history was obtained. The PraiasHoje transcription
+# agrees with the official files on every shared 2023 and 2025 record.
+[[transcription]]
+source = "praiashoje-mage-campaigns"
+year = 2024
+municipality = "Magé"

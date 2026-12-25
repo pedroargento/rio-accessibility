@@ -1,4 +1,7 @@
-"""Read the audited INEA histories for the ferry pilot and ocean alternative."""
+"""Read the pinned INEA bathing histories: the PDF reader and the station audit.
+
+The reader is shared by the destination screen and the walking pilots.
+"""
 
 import argparse
 from collections import Counter
@@ -35,8 +38,13 @@ NAMES = {"BV001": "Boa Viagem", "IC001": "Icaraí", "PR003": "Piratininga", "MR0
 STATUS = re.compile(r"(?<!\w)(Própria|Imprópria|(?:Amostragem\s+)?N\s?ão\s+Realizada)(?!\w)", re.I)
 
 
+# pdftotext splits "Própria" as "P rópria" throughout the 2023 and 2024
+# South Zone histories.
+SPLIT_SUITABLE = re.compile(r"(?<!\w)P rópria(?!\w)")
+
+
 def campaigns(text, year, stations, widths, header_offset):
-    lines = text.splitlines()
+    lines = SPLIT_SUITABLE.sub("Própria ", text).splitlines()  # keep column widths
     headers = [i for i, line in enumerate(lines) if "COLETA" in line]
     if len(headers) != 2:
         raise ValueError("expected one campaign header per half-year")
@@ -73,9 +81,13 @@ def campaigns(text, year, stations, widths, header_offset):
             statuses = STATUS.findall(identifier.split(lines[i], maxsplit=1)[1])
             # Some first-half Niterói rows begin on the station line and
             # continue to its right on the following extracted text line.
+            # Only a following line that completes the row counts as a
+            # continuation. Otherwise it is a wrapped label or the next row.
             if len(statuses) < width and i + 1 < stop and re.match(r"^\s{90,}\S", lines[i + 1]):
-                statuses.extend(STATUS.findall(lines[i + 1]))
-            if len(statuses) < width and reference and not re.match(r"^\s{90,}\S", lines[i + 1] if i + 1 < stop else ""):
+                extra = STATUS.findall(lines[i + 1])
+                if len(statuses) + len(extra) == width:
+                    statuses.extend(extra)
+            if len(statuses) < width and reference:
                 found = list(STATUS.finditer(lines[i], identifier.search(lines[i]).end()))
                 columns = [min(range(width), key=lambda k: abs(reference[k] - (m.start() + m.end()) / 2))
                            for m in found]
@@ -144,10 +156,10 @@ def station_audit(raw, additional=None):
 def audit(raw, output):
     result, records = station_audit(raw)
     output.mkdir(parents=True, exist_ok=True)
-    (output / "ferry-bathing-audit.json").write_text(
+    (output / "inea-station-audit.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    with (output / "ferry-bathing-campaigns.csv").open("w", encoding="utf-8", newline="") as stream:
+    with (output / "inea-station-campaigns.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(("station_code", "date", "classification", "source_id"))
         writer.writerows(records)

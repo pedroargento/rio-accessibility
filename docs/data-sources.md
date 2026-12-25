@@ -39,7 +39,8 @@ uv run python -m rio_accessibility.acquire --from-dir /path/to/snapshots \
 ```
 
 Municipal boundaries, grid tile 27 and the Magé transcription are pinned
-for other checks. Pending manifest entries cover the tract polygons, income
+for other checks. The tract polygons, census totals and Niterói Plano Diretor are pinned for
+the population and case units. Pending manifest entries cover the income
 table and dictionary, INEA raw workbook, SMTR timetable and OSM ferry query.
 Running acquisition without IDs requests every entry. Regional street coverage
 and missing years of official histories remain separate acquisition needs.
@@ -48,9 +49,9 @@ and missing years of official histories remain separate acquisition needs.
 
 | Source | Status | Notes and open checks |
 | --- | --- | --- |
-| IBGE 2022 statistical grid, [ZIP index](https://geoftp.ibge.gov.br/recortes_para_fins_estatisticos/grade_estatistica/censo_2022/grade_estatistica/) · [methodological notes and tile map](https://geoftp.ibge.gov.br/recortes_para_fins_estatisticos/grade_estatistica/censo_2022/Notas_metodologicas_grade_estatistica_2022.pdf#page=13) | Tiles 26 and 27 pinned | Census reference year 2022, released June 2025. 200 m urban and 1 km rural cells with `ID_UNICO`, `QUADRANTE`, `TOTAL` and `TOTAL_DOM`. Overlay the metro boundary on the tile articulation, pin every intersecting tile and reconcile sums with census totals. |
+| IBGE 2022 statistical grid, [ZIP index](https://geoftp.ibge.gov.br/recortes_para_fins_estatisticos/grade_estatistica/censo_2022/grade_estatistica/) · [methodological notes and tile map](https://geoftp.ibge.gov.br/recortes_para_fins_estatisticos/grade_estatistica/censo_2022/Notas_metodologicas_grade_estatistica_2022.pdf#page=13) | Tiles 26 and 27 pinned | Census reference year 2022, released June 2025. 200 m urban and 1 km rural cells with `ID_UNICO`, `QUADRANTE`, `TOTAL` and `TOTAL_DOM`. Tile 26 alone covers the 22 municipalities; sums reconcile with SIDRA table 4709 within 0.5% per municipality ([check](pilot.md#metropolitan-population--2026-12-25)). |
 | IBGE municipal boundaries 2022, [ZIP index](https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2022/UFs/RJ/) | Pinned | Select the 22 municipalities in [LC 184/2018, Article 1](https://www.rj.gov.br/irm/sites/default/files/2023-04/lei-complementar-184.pdf). The 2023 municipal product states CC BY 4.0-compatible terms ([IBGE](https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv102152.pdf#page=10)). Confirm the 2022 archive notice. |
-| IBGE 2022 tract polygons, [ZIP index](https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/setores/shp/UF/?C=N%3BO%3DD) | Pending | State file `RJ_setores_CD2022.zip`. Needed only for tract context. Check validity, CRS, join field and island coverage. |
+| IBGE 2022 tract polygons, [ZIP index](https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/setores/shp/UF/?C=N%3BO%3DD) | Pinned 2026-12-25 | State file `RJ_setores_CD2022.zip`, members dated 2024-11-11. Carries district and neighbourhood names used to build the [case units](pilot.md#case-units--2026-12-25). |
 | IBGE 2022 tract aggregates and earnings of the household reference person, [release page](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=41852&t=downloads) | Pending | Earnings release added May 2026, with its dictionary in the manifest. Tracts without residents can be absent. The indicator choice is open ([decisions](decisions.md)). |
 
 ## Beaches, water quality and streets

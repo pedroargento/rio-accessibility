@@ -1,4 +1,4 @@
-from rio_accessibility.ferry_bathing import campaigns
+from rio_accessibility.inea import campaigns
 
 
 def history(rows_first, rows_second):
@@ -33,3 +33,10 @@ def test_split_not_sampled_cell_counts_as_a_campaign():
     rows = list(campaigns(text, 2023, ("AA000",), (6, 6), 1))
     assert rows[-1] == ("AA000", "2023-12-04", "n ão realizada")
     assert len(rows) == 12
+
+
+def test_split_suitable_word_is_rejoined():
+    cells = ["P rópria"] * 6
+    text = history([("AA000", cells)], [("AA000", FULL)])
+    rows = list(campaigns(text, 2023, ("AA000",), (6, 6), 1))
+    assert {status for _, _, status in rows} == {"própria"}

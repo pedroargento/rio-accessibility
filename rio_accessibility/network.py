@@ -23,7 +23,9 @@ are not modeled. Documented exceptions come from the manual block lists.
 from pathlib import Path
 import re
 import tomllib
+from xml.etree import ElementTree
 
+from rio_accessibility.acquire import inspect_snapshot
 from rio_accessibility.flamengo import distance_m
 
 CLAUSE = re.compile(r'\["([^"]+)"(?:(!?~)"([^"]*)")?\]')
@@ -83,6 +85,32 @@ def _tags(element):
 
 def _coordinates(node):
     return float(node.attrib["lon"]), float(node.attrib["lat"])
+
+
+def _refs(way):
+    return [node.attrib["ref"] for node in way.findall("nd")]
+
+
+def load_walking_network(raw, manifest, source_ids):
+    """Merge pinned OSM extracts, failing if they disagree on a shared element."""
+    nodes, ways, checksums = {}, {}, {}
+    for key in source_ids:
+        source = next(row for row in manifest if row["id"] == key)
+        snapshot = raw / source["filename"]
+        checksums[key] = inspect_snapshot(snapshot, source)["sha256"]
+        root = ElementTree.parse(snapshot).getroot()
+        if root.find("remark") is not None:
+            raise ValueError("OSM export contains a partial-query remark")
+        for kind, lookup, comparable in (("node", nodes, _coordinates), ("way", ways, _refs)):
+            for element in root.findall(kind):
+                osm_id = element.attrib["id"]
+                if osm_id in lookup and (
+                    comparable(lookup[osm_id]) != comparable(element)
+                    or _tags(lookup[osm_id]) != _tags(element)
+                ):
+                    raise ValueError(f"OSM snapshots disagree on shared {kind} {osm_id}")
+                lookup[osm_id] = element
+    return nodes, ways, checksums
 
 
 def walk_edges(ways, nodes, speed_m_per_minute, settings=None):

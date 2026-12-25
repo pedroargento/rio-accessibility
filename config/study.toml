@@ -149,5 +149,32 @@ items = [
   "tract socioeconomic indicator and resident allocation method",
   "segment boundaries where stations may describe different water",
   "transit service date and operator coverage",
-  "rule for choosing the essay's neighborhood cases (freeze before inspecting the metropolitan estimate)",
 ]
+
+[cases]
+# Frozen 2026-12-25, before any metropolitan estimate existed. Cases are
+# groups of residents, not beaches, named in advance with no result-ranked
+# slot. Each is an official unit (Rio administrative region, Niterói planning
+# region, municipal district), falling back to the whole municipality. Grid
+# cells are assigned by their centre. Flamengo and Botafogo open the essay and
+# are not cases. A case is published only after every approach its residents
+# use has passed the imagery check.
+assignment = "cell_centre"
+fallback_unit = "municipality"
+min_residents = 5000
+publish_requires = "imagery_checked_approaches"
+sections = [
+  { name = "Rio north shore", units = ["Rio de Janeiro RA XXX Maré", "Rio de Janeiro RA X Ramos"] },
+  { name = "Ilha do Governador", units = ["Rio de Janeiro RA XX Ilha do Governador"] },
+  { name = "Niterói", units = ["Niterói Região de Planejamento Praias da Baía"] },
+  { name = "São Gonçalo", units = ["São Gonçalo district containing Itaoca and Praia da Luz"] },
+  { name = "Inner bay", units = ["Magé district containing Mauá, Anil, Ipiranga and Piedade"] },
+  { name = "Inland", units = ["São João de Meriti", "Duque de Caxias 1st district"] },
+]
+# Districts named by the beaches they contain are confirmed when boundaries
+# are pinned. A unit below min_residents or without boundaries falls back to
+# its municipality, and the fallback is reported.
+# Resolved 2026-12-25 in config/case-units.csv from the pinned IBGE tracts:
+# São Gonçalo district "São Gonçalo" (seat) and Magé district "Guia de
+# Pacobaíba". Paquetá (3,486 residents, below min_residents) was dropped as
+# a case on 2026-12-25; its residents stay in every total.

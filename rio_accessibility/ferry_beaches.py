@@ -8,13 +8,11 @@ from math import inf, isclose
 from pathlib import Path
 from statistics import median
 import tomllib
-from xml.etree import ElementTree
 
-from rio_accessibility.acquire import inspect_snapshot
 from rio_accessibility.corridor import coordinates, refs, tags
 from rio_accessibility.ferry import clock_minutes, departures, next_departure
-from rio_accessibility.ferry_bathing import station_audit
-from rio_accessibility.network import load_walking_settings, walk_edges
+from rio_accessibility.inea import station_audit
+from rio_accessibility.network import load_walking_network, load_walking_settings, walk_edges
 from rio_accessibility.flamengo import distance_m
 from rio_accessibility.walking import nearest
 
@@ -74,27 +72,6 @@ def walking_links(edges, nodes, endpoints):
                 "geometry": {"type": "LineString", "coordinates": [coordinates(nodes[n]) for n in path]},
             })
     return links, features
-
-
-def load_walking_network(raw, manifest, source_ids):
-    nodes, ways, checksums = {}, {}, {}
-    for key in source_ids:
-        source = next(row for row in manifest if row["id"] == key)
-        snapshot = raw / source["filename"]
-        checksums[key] = inspect_snapshot(snapshot, source)["sha256"]
-        root = ElementTree.parse(snapshot).getroot()
-        if root.find("remark") is not None:
-            raise ValueError("OSM export contains a partial-query remark")
-        for kind, lookup, comparable in (("node", nodes, coordinates), ("way", ways, refs)):
-            for element in root.findall(kind):
-                osm_id = element.attrib["id"]
-                if osm_id in lookup and (
-                    comparable(lookup[osm_id]) != comparable(element)
-                    or tags(lookup[osm_id]) != tags(element)
-                ):
-                    raise ValueError(f"OSM snapshots disagree on shared {kind} {osm_id}")
-                lookup[osm_id] = element
-    return nodes, ways, checksums
 
 
 def paired_thresholds(baseline_times, restored_times, thresholds):

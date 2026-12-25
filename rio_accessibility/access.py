@@ -111,7 +111,7 @@ def promenade_approaches(beaches, features, raw, manifest, walking, metric_crs):
     from pyproj import Transformer
     from shapely import transform
 
-    from rio_accessibility.ferry_beaches import load_walking_network
+    from rio_accessibility.network import load_walking_network
 
     project = Transformer.from_crs(4326, metric_crs, always_xy=True).transform
     speed = walking["speed_kmh"] * 1000 / 60

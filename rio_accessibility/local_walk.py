@@ -16,11 +16,10 @@ import tomllib
 from rio_accessibility import destinations
 from rio_accessibility.acquire import inspect_snapshot
 from rio_accessibility.corridor import coordinates, refs, tags
-from rio_accessibility.ferry_bathing import station_audit
-from rio_accessibility.ferry_beaches import load_walking_network
+from rio_accessibility.inea import station_audit
 from rio_accessibility.flamengo import south_zone_screens
 from rio_accessibility.flamengo_essay import local_origins
-from rio_accessibility.network import walk_edges
+from rio_accessibility.network import load_walking_network, walk_edges
 from rio_accessibility.walking import nearest
 
 SCENARIOS = ("baseline", "restored")

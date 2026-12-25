@@ -9,6 +9,9 @@ Setup is in the [README](../README.md#setup). Analysis commands use local snapsh
 | Command | Output | Section |
 | --- | --- | --- |
 | `uv run python -m rio_accessibility.acquire [source-id ...]` | Snapshots and receipts in `data/raw/` | [Acquisition](#acquisition) |
+| `uv run python -m rio_accessibility.population` | `population-cells.parquet`, `population-check.json` | [Metropolitan population](#metropolitan-population--2026-12-25) |
+| `uv run python -m rio_accessibility.cases` | `case-units.geojson`, `case-units.json` (run after `population`) | [Case units](#case-units--2026-12-25) |
+| `uv run python -m rio_accessibility.screen` | `destination-screen.json`, `destination-screen.csv` | [Destination screen](#destination-screen--2026-12-25) |
 | `uv run python -m rio_accessibility.entrance_pilot` | `entrance-pilot.json` | [Entrance sensitivity](#entrance-sensitivity--2026-12-25) |
 | `uv run python -m rio_accessibility.local_walk` | Rebuilt inventory and `local-walk.svg`, `local-walk.json`, `local-walk.geojson` | [Six-window comparison](local-walk.md) |
 | `uv run python -m rio_accessibility.flamengo` | `south-zone-stations.json`, `flamengo-baseline-screen.json`, `praia-vermelha-baseline-screen.json` | [South Zone stations](#south-zone-stations) |
@@ -18,10 +21,15 @@ Setup is in the [README](../README.md#setup). Analysis commands use local snapsh
 | `uv run python -m rio_accessibility.destinations` | `beach-inventory.json`, `beach-shoreline-review.geojson` | [Destination inventory](bay-analysis.md#destination-inventory) |
 | `uv run python -m rio_accessibility.bay_inventory` | `bay-candidate-stations.geojson` | [Bay stations](#bay-stations) |
 | `uv run python -m rio_accessibility.mage` | `mage-station-audit.json` | [Inner bay](#inner-bay-stations) |
-| `uv run python -m rio_accessibility.ferry` | `ferry-saturday-audit.json` | [Ferry timetable](#saturday-ferry-timetable) |
-| `uv run python -m rio_accessibility.ferry_bathing` | `ferry-bathing-audit.json`, `ferry-bathing-campaigns.csv` | [Ferry beaches](#walk-plus-ferry-comparison) |
-| `uv run python -m rio_accessibility.ferry_beaches` | `ferry-beach-comparison.json`, `ferry-beach-walking-links.geojson` | [Ferry beaches](#walk-plus-ferry-comparison) |
+| `uv run python -m rio_accessibility.inea` | `inea-station-audit.json`, `inea-station-campaigns.csv` | [Niterói and Paquetá stations](#niterói-and-paquetá-across-the-baseline--2026-12-25) |
 | `uv run python -m rio_accessibility.walking tests/fixtures/walking.json` | Paired comparison on an invented fixture | Routing contract only |
+
+Ferry pilots, kept for later transit work and not used by the walking estimate:
+
+| Command | Writes | Results |
+| --- | --- | --- |
+| `uv run python -m rio_accessibility.ferry` | `ferry-saturday-audit.json` | [Ferry timetable](#saturday-ferry-timetable) |
+| `uv run python -m rio_accessibility.ferry_beaches` | `ferry-beach-comparison.json`, `ferry-beach-walking-links.geojson` | [Ferry beaches](#walk-plus-ferry-comparison) |
 
 ## Acquisition
 
@@ -162,6 +170,89 @@ Start minutes, out of 120, with a suitable beach within each threshold, as basel
 | Via Chico Xavier, Piratininga | Either | 120 → 120 | 120 → 120 | 120 → 120 | 120 → 120 |
 
 Arariboia reaches Piratininga on foot in about 187 minutes. A straight-line last walk from any modeled terminal takes at least 114 minutes, so no 90-minute trip to that approach exists through these terminals. The counts are shares of start times with no population weights. Bus and car networks could change the comparison.
+
+## Metropolitan population · 2026-12-25
+
+IBGE grid tile 26 alone covers the 22 municipalities listed in
+[`config/municipalities.csv`](../config/municipalities.csv). Each populated
+cell goes to the municipality containing its centre. The 191 shoreline cells
+whose centre falls in the water (9,789 residents, mostly on the Rio and
+Niterói waterfronts) go to the municipality they overlap most. Without that
+rule those residents, the ones nearest the beaches, would drop out.
+
+| | Value |
+| --- | ---: |
+| Populated cells | 53,994 |
+| Grid residents | 12,011,690 |
+| Census 2022 residents (SIDRA table 4709) | 12,021,871 |
+| Difference | −0.085% |
+| Largest municipal gap | Mesquita −0.47%, Nilópolis +0.42% |
+
+The pipeline stops if any municipality differs from the census by more
+than 1%. Per-municipality figures are in `population-check.json`.
+
+## Case units · 2026-12-25
+
+The frozen cases are built from IBGE 2022 tract neighbourhoods and
+districts ([`config/case-units.csv`](../config/case-units.csv)). Rio's
+administrative regions follow the city's Bairros Cariocas listing.
+Niterói's Praias da Baía region follows Map 01 of Lei 3.385/2019
+(17 neighbourhoods). Cells are assigned to the tract containing their
+centre; every cell was assigned.
+
+| Unit | Residents | Meets 5,000 |
+| --- | ---: | --- |
+| Maré (RA XXX) | 124,836 | yes |
+| Ramos (RA X: Bonsucesso, Manguinhos, Olaria, Ramos) | 130,770 | yes |
+| Ilha do Governador (RA XX, 15 neighbourhoods) | 184,531 | yes |
+| Paquetá (RA XXI), dropped as a case on 2026-12-25; residents stay in totals | 3,486 | no |
+| Niterói Praias da Baía | 199,848 | yes |
+| São Gonçalo district (seat), containing Itaóca and Praia da Luz | 286,155 | yes |
+| Magé district Guia de Pacobaíba, containing the four stations | 28,247 | yes |
+| São João de Meriti | 441,351 | yes |
+| Duque de Caxias first district | 298,012 | yes |
+
+The São Gonçalo seat district is large; Itaóca alone (3,485 residents) is
+also below the minimum. The Rio region lists come from the city portal as
+cited by Wikipedia and have not been checked against the portal itself.
+
+## Destination screen · 2026-12-25
+
+Every candidate in [`config/beaches.csv`](../config/beaches.csv) is screened
+under the frozen rule over 2023–2025, reading the official histories listed
+in [`config/inea-histories.toml`](../config/inea-histories.toml). A campaign
+counts as suitable only when every station of the beach was suitable on that
+date. A year fails outright when coverage is complete and the share is below
+80%, or when the share could not reach 80% even if every unclassified
+campaign had been suitable. One failing year settles a beach.
+
+| Area | Pass (measured) | Fail (measured) | Unknown (assumed) | No station (assumed) |
+| --- | ---: | ---: | ---: | ---: |
+| Bay | 0 | 26 | 13 | 19 |
+| Outside the bay | 11 | 9 | 3 | 4 |
+
+- **No bay beach passes the baseline.** Flamengo is closest: FL004 passes
+  2024 (77/96) but FL000 does not (76/96), and their joint record fails
+  (71/96). Every other monitored bay beach fails at least one year,
+  usually all three. Under the restore policy, restoration therefore adds
+  every bay beach, and the realized part of the gain is zero under both the
+  2023–2025 and 2024–2025 baselines.
+- **Unknown bay beaches** are the 12 Ilha do Governador and Ramos beaches
+  (no histories obtained) and Praia da Luz (never sampled).
+- **Copacabana fails 2025 on one station.** CP100 had 50/63 suitable; the
+  other three stations pass every year. Under the frozen rule the whole
+  beach is unavailable in both scenarios. Ipanema (IP003 in 2023 and 2024),
+  Vidigal and São Conrado (2024) fail the same way. Segment boundaries for
+  long beaches are an open item in the decision log.
+- **Three western alternatives are unknown** (Recreio, Recreio/Reserva and
+  Prainha). Their 2023 rows are blank before March in the official file,
+  so the first quarter is missing. The Relevos transcription has results
+  for those dates. These beaches are hours from the bay on foot.
+- **Reader checks.** The general reader now reads all 38–39 South Zone and
+  Barra stations in each year. It matches the reconciled FL004, FL000,
+  BT000, BT001 and VR000 counts exactly, and agrees with the Relevos
+  transcription on all 9,350 shared records. The 2023 and 2024 files split
+  "Própria" as "P rópria", and the reader rejoins it.
 
 ## Entrance sensitivity · 2026-12-25
 
