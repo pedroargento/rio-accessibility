@@ -1,4 +1,5 @@
-# Checksums may be added as sha256 after each candidate is inspected.
+# Source manifest. Pinned entries carry the sha256 of the local snapshot in
+# data/raw/. Entries without sha256 are pending acquisition.
 [[source]]
 id = "ibge-municipalities-rj"
 url = "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2022/UFs/RJ/RJ_Municipios_2022.zip"
@@ -47,15 +48,6 @@ coverage = "Rio municipal South and Southwest zones"
 terms = "Public mirror. Redistribution terms pending."
 
 [[source]]
-id = "inea-paqueta-2026"
-url = "https://relevos.com.br/wp-content/uploads/2026/12/inea-historico-balneabilidade-paqueta-2026.pdf"
-filename = "inea-historico-balneabilidade-paqueta-2026.pdf"
-format = "pdf"
-reference = "2026 bulletin history sample, mirrored by Relevos"
-coverage = "Paquetá"
-terms = "Public mirror. Redistribution terms pending."
-
-[[source]]
 id = "inea-raw-2026-10"
 url = "https://www.inea.rj.gov.br/wp-content/uploads/2026/10/Dados-brutos_Praias_Portal-atualiz.-22-10-26.xlsx"
 filename = "Dados-brutos_Praias_Portal-atualiz.-22-10-26.xlsx"
@@ -72,15 +64,6 @@ format = "gtfs"
 reference = "Mutable endpoint. Pin a checksum and confirm service dates after retrieval."
 coverage = "Rio municipal bus and BRT"
 terms = "Confirm publisher terms for exact snapshot."
-
-[[source]]
-id = "osm-urca-scout"
-url = "https://api.openstreetmap.org/api/0.6/map?bbox=-43.174,-22.952,-43.171,-22.949"
-filename = "osm-urca-scout.osm"
-format = "osm"
-reference = "Mutable API sample for tag inspection. Pin a dated extract for routing."
-coverage = "Small Urca bounding box"
-terms = "ODbL. Credit OpenStreetMap contributors."
 
 [[source]]
 id = "ibge-grid-26"
@@ -101,16 +84,6 @@ format = "shapefile"
 reference = "2022 census statistical grid, 2025 release"
 coverage = "Quadrant 27, east of the Flamengo screening extent"
 terms = "Public access. Redistribution terms pending."
-
-[[source]]
-id = "osm-flamengo-scout"
-url = "https://api.openstreetmap.org/api/0.6/map?bbox=-43.177,-22.932,-43.169,-22.925"
-filename = "flamengo.osm"
-sha256 = "320427692e59c1d8a095bfa780df4c86077793ea365c8bd8925d797fc6c57373"
-format = "osm"
-reference = "OSM API response imported 2026-12-24. XML provides element timestamps and no extract-wide data timestamp."
-coverage = "Corrêa Dutra approach and the adjacent Flamengo beach stretch near INEA station FL004"
-terms = "ODbL. Credit OpenStreetMap contributors."
 
 [[source]]
 id = "relevos-bathing-campaigns"
@@ -171,15 +144,6 @@ format = "csv"
 reference = "Secondary INEA bulletin transcription. Filter Magé and verify against dated official histories."
 coverage = "Magé and Coroa Grande in Itaguaí"
 terms = "CC BY 4.0 per publisher. Attribute PraiasHoje and link the report."
-
-[[source]]
-id = "inea-niteroi-2025-sample"
-url = "https://www.inea.rj.gov.br/wp-content/uploads/2025/04/niteroi_historico-1.pdf"
-filename = "niteroi_historico-1.pdf"
-format = "pdf"
-reference = "2025 partial-year history. Sample for format and station identity checks."
-coverage = "Niterói municipal bathing stations, bay and ocean shores"
-terms = "Public access. Redistribution terms pending."
 
 [[source]]
 id = "osm-bay-ferries"

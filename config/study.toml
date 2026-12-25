@@ -113,6 +113,16 @@ parking = "excluded"
 # Every table and figure uses the same thresholds for every origin in a mode.
 common_thresholds = true
 report = ["resolved_share", "full_population_share", "unresolved_residents", "newly_served_range"]
+# Added 2026-12-24, after the freeze, as a reporting addition that changes no
+# frozen value. Both baselines use the same restoration scenario, so
+#   realized  = gain vs 2023-2025 baseline - gain vs 2024-2025 baseline
+#   remaining = gain vs 2024-2025 baseline
+# Report both for every headline count. Attribute a realized gain to specific
+# works only with dated external evidence.
+decompose_gain = ["realized", "remaining"]
+# Essay figure conventions are in docs/essay-plan.md. Access maps use these
+# bands, and catchment maps use "none within horizon" beyond the horizon.
+figure_time_bands_minutes = [15, 30, 45, 60]
 
 [open]
 # Not frozen. Decide before the step that needs them.
@@ -120,4 +130,5 @@ items = [
   "tract socioeconomic indicator and resident allocation method",
   "segment boundaries where stations may describe different water",
   "transit service date and operator coverage",
+  "rule for choosing the essay's neighborhood cases (freeze before inspecting the metropolitan estimate)",
 ]

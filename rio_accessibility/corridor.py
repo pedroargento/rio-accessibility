@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from rio_accessibility.acquire import inspect_snapshot
-from rio_accessibility.flamengo import build_outputs, distance_m
+from rio_accessibility.flamengo import distance_m, station_screens
 from rio_accessibility.network import walk_edges
 from rio_accessibility.walking import compare, nearest
 
@@ -101,7 +101,7 @@ def run(raw, output):
     for source in (grid, osm):
         inspect_snapshot(raw / source["filename"], source)
     # Rebuild checked station summaries from their own pinned inputs for this run.
-    _, _, fl, vr = build_outputs(raw, include_baseline=True)
+    fl, vr = station_screens(raw)
     if vr["in_bay"] or vr["station_code"] != "VR000" or fl["station_code"] != "FL004":
         raise ValueError("unexpected station eligibility inputs")
 

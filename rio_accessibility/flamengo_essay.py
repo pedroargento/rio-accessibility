@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 from rio_accessibility.acquire import inspect_snapshot
 from rio_accessibility.corridor import coordinates, grid_polygons, refs, ring_contains, tags
 from rio_accessibility.network import walk_edges
-from rio_accessibility.flamengo import build_outputs, distance_m
+from rio_accessibility.flamengo import distance_m, station_screens
 from rio_accessibility.flamengo_figures import render
 from rio_accessibility.walking import compare, nearest
 
@@ -64,7 +64,7 @@ def build(raw, output):
     grid, osm = [sources[key] for key in ("ibge-grid-26", "osm-flamengo-vermelha-corridor")]
     for source in (grid, osm):
         inspect_snapshot(raw / source["filename"], source)
-    _, _, fl, vr = build_outputs(raw, include_baseline=True)
+    fl, vr = station_screens(raw)
     root = ElementTree.parse(raw / osm["filename"]).getroot()
     nodes = {node.attrib["id"]: node for node in root.findall("node")}
     ways = {way.attrib["id"]: way for way in root.findall("way")}

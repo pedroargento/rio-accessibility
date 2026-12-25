@@ -7,7 +7,7 @@ import math
 INK = "#142d34"
 MUTED = "#4a6470"
 PALETTE = {"within": "#087f78", "outside": "#ced8db", "unresolved": "#b77f37"}
-SOURCE = "Sources  IBGE Census 2022 · INEA bathing histories / Relevos · © OpenStreetMap contributors"
+SOURCE = "Sources  IBGE Census 2022 · INEA bathing histories 2023–2025 · © OpenStreetMap contributors"
 
 
 def label(x, y, value, size=16, fill=INK, weight=400, anchor="start"):
@@ -150,6 +150,6 @@ def render(output, config, result, features, roads, entrances):
         label(135, 419, "Flamengo · FL004", 15),
         '<rect x="332" y="407" width="15" height="13" fill="#087f78"/>',
         label(355, 419, "Praia Vermelha · VR000", 15),
-        label(35, 460, "2023 uses a secondary transcription. The 2024 and 2025 totals were reconciled with INEA PDFs.", 13, MUTED),
+        label(35, 460, "All three years were reconciled with the official INEA histories.", 13, MUTED),
     ])
     (output / "flamengo-baseline-chart.svg").write_text(svg_document(855, 480, items), encoding="utf-8")

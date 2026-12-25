@@ -1,4 +1,4 @@
-"""Compare walking and walk-plus-ferry access to a small restored beach set."""
+"""Compare walking and walk-plus-ferry access under 2025 beach eligibility and restoration."""
 
 import argparse
 from collections import defaultdict
@@ -114,36 +114,25 @@ def paired_thresholds(baseline_times, restored_times, thresholds):
     }
 
 
-def build(raw, output, paired=False):
+def build(raw, output):
     settings = tomllib.loads(Path("config/ferry-beach-pilot.toml").read_text(encoding="utf-8"))
     timetable = tomllib.loads(Path("config/ferry-saturday.toml").read_text(encoding="utf-8"))
     manifest = tomllib.loads(Path("config/sources.toml").read_text(encoding="utf-8"))["source"]
-    sources = ["osm-bay-ferry-walk-links"]
-    outcomes = None
-    if paired:
-        design = tomllib.loads(Path("config/ferry-water-quality-2025.toml").read_text(encoding="utf-8"))
-        sources.append(design["extension_source"])
-        bathing, _ = station_audit(raw)
-        outcomes = {
-            row["station"]: row["meets_annual_rule"] for row in bathing["station_years"]
-            if row["year"] == design["baseline_year"]
-        }
+    sources = settings["osm_sources"]
+    bathing, _ = station_audit(raw)
+    outcomes = {
+        row["station"]: row["meets_annual_rule"] for row in bathing["station_years"]
+        if row["year"] == settings["baseline_year"]
+    }
     nodes, ways, checksums = load_walking_network(raw, manifest, sources)
     edges = walk_edges(ways, nodes, settings["walking_speed_kmh"] * 1000 / 60)
     terminals = settings["terminal"]
     origins, beaches = settings["origin"], settings["beach"]
-    if paired:
-        origins = [*origins, design["origin"]]
-        beaches = [*beaches, design["alternative"]]
-        baseline = [
-            beach for beach in beaches if outcomes[beach["station"]] is True
-        ]
-        if not baseline:
-            raise ValueError("expected a baseline alternative in the paired beach inventory")
-        if outcomes[design["alternative"]["station"]] is not True or any(
-            outcomes[beach["station"]] is None for beach in beaches
-        ):
-            raise ValueError("the paired pilot requires an annual determination for every beach")
+    if any(outcomes[beach["station"]] is None for beach in beaches):
+        raise ValueError("the paired pilot requires an annual determination for every beach")
+    baseline = [beach for beach in beaches if outcomes[beach["station"]] is True]
+    if not baseline:
+        raise ValueError("expected a baseline alternative in the paired beach inventory")
     for name, terminal in terminals.items():
         building = ways[terminal["building_way"]]
         if tags(building).get("amenity") != "ferry_terminal" or not {
@@ -181,9 +170,8 @@ def build(raw, output, paired=False):
                     origin["node"], ready, walks, ferry_connections, settings["boarding_buffer_minutes"],
                 )
                 first_beach = min(arrival.get(beach["node"], inf) for beach in beaches)
-                if paired:
-                    baseline_times.append(min(arrival.get(beach["node"], inf) for beach in baseline) - ready)
-                    restoration_times.append(first_beach - ready)
+                baseline_times.append(min(arrival.get(beach["node"], inf) for beach in baseline) - ready)
+                restoration_times.append(first_beach - ready)
                 if first_beach < inf:
                     any_beach.append(first_beach - ready)
                 for beach in beaches:
@@ -220,53 +208,45 @@ def build(raw, output, paired=False):
                 },
                 "example_itineraries_at_09": example,
             })
-            if paired:
-                comparison = paired_thresholds(
-                    baseline_times, restoration_times, settings["threshold_minutes"],
+            comparison = paired_thresholds(
+                baseline_times, restoration_times, settings["threshold_minutes"],
+            )
+            # Ignore all time before the final walk. Even this optimistic
+            # bound applies to the stated beach endpoints and ferry stops.
+            last_walk_starts = {origin["node"]}
+            if ferry_connections:
+                last_walk_starts.update(terminal["alight"] for terminal in terminals.values())
+            walk_m_per_minute = settings["walking_speed_kmh"] * 1000 / 60
+            lower_bound = min(
+                distance_m(coordinates(nodes[start]), coordinates(nodes[beach["node"]]))
+                / walk_m_per_minute
+                for start in last_walk_starts for beach in baseline
+            )
+            for threshold, row in comparison.items():
+                row["new_within_no_baseline_path_but_beyond_straight_line_bound"] = (
+                    row["new_within_without_modeled_baseline_path"] if lower_bound > int(threshold) else 0
                 )
-                # Ignore all time before the final walk. Even this optimistic
-                # bound applies to the stated beach endpoints and ferry stops.
-                last_walk_starts = {origin["node"]}
-                if ferry_connections:
-                    last_walk_starts.update(terminal["alight"] for terminal in terminals.values())
-                walk_m_per_minute = settings["walking_speed_kmh"] * 1000 / 60
-                lower_bound = min(
-                    distance_m(coordinates(nodes[start]), coordinates(nodes[beach["node"]]))
-                    / walk_m_per_minute
-                    for start in last_walk_starts for beach in baseline
-                )
-                for threshold, row in comparison.items():
-                    row["new_within_no_baseline_path_but_beyond_straight_line_bound"] = (
-                        row["new_within_without_modeled_baseline_path"] if lower_bound > int(threshold) else 0
-                    )
-                cases[-1].update({
-                    "paired_start_counts": comparison,
-                    "baseline_optimistic_final_walk_minutes": round(lower_bound, 2),
-                })
+            cases[-1].update({
+                "paired_start_counts": comparison,
+                "baseline_optimistic_final_walk_minutes": round(lower_bound, 2),
+            })
     result = {
-        "scope": "three candidate beaches assumed suitable; representative route probes",
+        "scope": "2025 water quality; four destinations and selected origin points",
+        "baseline_year": settings["baseline_year"],
+        "baseline_beach_ids": [beach["id"] for beach in baseline],
+        "restoration_beach_ids": [beach["id"] for beach in beaches],
         "readiness_window": [settings["ready_from"], settings["ready_until"]],
         "readiness_sample_count": len(ready_times),
         "boarding_buffer_minutes": settings["boarding_buffer_minutes"],
         "schedule_review_date": timetable["review_date"].isoformat(),
         "beaches": beaches, "terminals": terminals, "cases": cases,
-        "osm_sha256": checksums[sources[0]],
+        "osm_snapshots_sha256": checksums,
+        "bathing_sources_sha256": bathing["source_sha256"],
     }
-    basename = "ferry-beach"
-    if paired:
-        basename = "ferry-beach-2025"
-        result.update({
-            "scope": "2025 water quality; four destinations and selected origin points",
-            "baseline_year": design["baseline_year"],
-            "baseline_beach_ids": [beach["id"] for beach in baseline],
-            "restoration_beach_ids": [beach["id"] for beach in beaches],
-            "osm_snapshots_sha256": checksums,
-            "bathing_sources_sha256": bathing["source_sha256"],
-        })
     output.mkdir(parents=True, exist_ok=True)
     for filename, content in (
-        (f"{basename}-comparison.json", result),
-        (f"{basename}-walking-links.geojson", {"type": "FeatureCollection", "features": features}),
+        ("ferry-beach-comparison.json", result),
+        ("ferry-beach-walking-links.geojson", {"type": "FeatureCollection", "features": features}),
     ):
         (output / filename).write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -275,10 +255,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--output", type=Path, default=Path("data/derived"))
-    parser.add_argument("--water-quality-2025", action="store_true")
     args = parser.parse_args()
     try:
-        build(args.raw, args.output, paired=args.water_quality_2025)
+        build(args.raw, args.output)
     except (OSError, ValueError, KeyError) as exc:
         parser.error(str(exc))
 
