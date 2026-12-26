@@ -1,0 +1,357 @@
+{
+  "residents": 12011690,
+  "unsnapped_residents": 59075,
+  "residents_by_snap_tier": {
+    "0": 59075,
+    "1": 11700433,
+    "2": 158264,
+    "3": 93918
+  },
+  "headline": {
+    "within": {
+      "15": {
+        "baseline": 247983,
+        "restored": 569662
+      },
+      "30": {
+        "baseline": 449610,
+        "restored": 1075620
+      },
+      "45": {
+        "baseline": 649734,
+        "restored": 1491151
+      },
+      "60": {
+        "baseline": 799725,
+        "restored": 1901950
+      }
+    },
+    "newly_within_primary": 626010,
+    "status_restored": {
+      "beyond_horizon": 9959861,
+      "no_path": 90804,
+      "timed": 1901950,
+      "unsnapped": 59075
+    }
+  },
+  "realized_and_remaining": {
+    "within_primary_2023_2025": 449610,
+    "within_primary_2024_2025": 564390,
+    "within_primary_restored": 1075620,
+    "realized": 114780,
+    "remaining": 511230
+  },
+  "unknown_policy_sensitivity": {
+    "2023_2025_restore": {
+      "within": {
+        "15": {
+          "baseline": 247983,
+          "restored": 569662
+        },
+        "30": {
+          "baseline": 449610,
+          "restored": 1075620
+        },
+        "45": {
+          "baseline": 649734,
+          "restored": 1491151
+        },
+        "60": {
+          "baseline": 799725,
+          "restored": 1901950
+        }
+      },
+      "newly_within_primary": 626010,
+      "status_restored": {
+        "beyond_horizon": 9959861,
+        "no_path": 90804,
+        "timed": 1901950,
+        "unsnapped": 59075
+      }
+    },
+    "2023_2025_exclude": {
+      "within": {
+        "15": {
+          "baseline": 247983,
+          "restored": 564628
+        },
+        "30": {
+          "baseline": 449610,
+          "restored": 1040013
+        },
+        "45": {
+          "baseline": 649734,
+          "restored": 1397795
+        },
+        "60": {
+          "baseline": 799725,
+          "restored": 1735032
+        }
+      },
+      "newly_within_primary": 590403,
+      "status_restored": {
+        "beyond_horizon": 10126779,
+        "no_path": 90804,
+        "timed": 1735032,
+        "unsnapped": 59075
+      }
+    },
+    "2023_2025_eligible_in_both": {
+      "within": {
+        "15": {
+          "baseline": 261919,
+          "restored": 569662
+        },
+        "30": {
+          "baseline": 516136,
+          "restored": 1075620
+        },
+        "45": {
+          "baseline": 807096,
+          "restored": 1491151
+        },
+        "60": {
+          "baseline": 1082158,
+          "restored": 1901950
+        }
+      },
+      "newly_within_primary": 559484,
+      "status_restored": {
+        "beyond_horizon": 9959861,
+        "no_path": 90804,
+        "timed": 1901950,
+        "unsnapped": 59075
+      }
+    }
+  },
+  "excluding_documented_barriers": {
+    "within": {
+      "15": {
+        "baseline": 247983,
+        "restored": 569662
+      },
+      "30": {
+        "baseline": 449610,
+        "restored": 1075620
+      },
+      "45": {
+        "baseline": 649734,
+        "restored": 1491151
+      },
+      "60": {
+        "baseline": 799725,
+        "restored": 1901950
+      }
+    },
+    "newly_within_primary": 626010,
+    "status_restored": {
+      "beyond_horizon": 9959861,
+      "no_path": 90804,
+      "timed": 1901950,
+      "unsnapped": 59075
+    }
+  },
+  "artificial_basins_available_today": {
+    "within": {
+      "15": {
+        "baseline": 262035,
+        "restored": 569662
+      },
+      "30": {
+        "baseline": 523764,
+        "restored": 1075620
+      },
+      "45": {
+        "baseline": 823127,
+        "restored": 1491151
+      },
+      "60": {
+        "baseline": 1109656,
+        "restored": 1901950
+      }
+    },
+    "newly_within_primary": 551856,
+    "status_restored": {
+      "beyond_horizon": 9959861,
+      "no_path": 90804,
+      "timed": 1901950,
+      "unsnapped": 59075
+    }
+  },
+  "newly_within_primary_by_municipality": {
+    "3300456": {
+      "residents": 484069,
+      "newly_within_primary": 0
+    },
+    "3300803": {
+      "residents": 56867,
+      "newly_within_primary": 0
+    },
+    "3301702": {
+      "residents": 807233,
+      "newly_within_primary": 0
+    },
+    "3301850": {
+      "residents": 51557,
+      "newly_within_primary": 0
+    },
+    "3301900": {
+      "residents": 223854,
+      "newly_within_primary": 0
+    },
+    "3302007": {
+      "residents": 116935,
+      "newly_within_primary": 0
+    },
+    "3302270": {
+      "residents": 96141,
+      "newly_within_primary": 0
+    },
+    "3302502": {
+      "residents": 228460,
+      "newly_within_primary": 21638
+    },
+    "3302700": {
+      "residents": 197222,
+      "newly_within_primary": 0
+    },
+    "3302858": {
+      "residents": 166349,
+      "newly_within_primary": 0
+    },
+    "3303203": {
+      "residents": 147395,
+      "newly_within_primary": 0
+    },
+    "3303302": {
+      "residents": 482656,
+      "newly_within_primary": 177604
+    },
+    "3303500": {
+      "residents": 787179,
+      "newly_within_primary": 0
+    },
+    "3303609": {
+      "residents": 41242,
+      "newly_within_primary": 0
+    },
+    "3303906": {
+      "residents": 278873,
+      "newly_within_primary": 0
+    },
+    "3304144": {
+      "residents": 140408,
+      "newly_within_primary": 0
+    },
+    "3304300": {
+      "residents": 56299,
+      "newly_within_primary": 0
+    },
+    "3304557": {
+      "residents": 6199977,
+      "newly_within_primary": 391161
+    },
+    "3304904": {
+      "residents": 896043,
+      "newly_within_primary": 35607
+    },
+    "3305109": {
+      "residents": 441351,
+      "newly_within_primary": 0
+    },
+    "3305554": {
+      "residents": 80485,
+      "newly_within_primary": 0
+    },
+    "3305752": {
+      "residents": 31095,
+      "newly_within_primary": 0
+    }
+  },
+  "newly_within_primary_by_case_unit": {
+    "duque-de-caxias-district-1": {
+      "residents": 298012,
+      "newly_within_primary": 0
+    },
+    "mage-district-guia-de-pacobaiba": {
+      "residents": 28247,
+      "newly_within_primary": 21638
+    },
+    "niteroi-praias-da-baia": {
+      "residents": 199848,
+      "newly_within_primary": 176015
+    },
+    "rio-ra-ilha-do-governador": {
+      "residents": 184531,
+      "newly_within_primary": 151506
+    },
+    "rio-ra-mare": {
+      "residents": 124836,
+      "newly_within_primary": 37634
+    },
+    "rio-ra-ramos": {
+      "residents": 130770,
+      "newly_within_primary": 34517
+    },
+    "sao-goncalo-district-sede": {
+      "residents": 286155,
+      "newly_within_primary": 3858
+    },
+    "sao-joao-de-meriti": {
+      "residents": 441351,
+      "newly_within_primary": 0
+    }
+  },
+  "newly_within_primary_by_restored_beach": {
+    "icarai": 116957,
+    "flamengo": 85430,
+    "botafogo": 76640,
+    "ramos": 74154,
+    "pedrinhas": 32481,
+    "flechas": 28805,
+    "capanema-ilha": 28523,
+    "guanabara-ilha": 27302,
+    "bandeira-ilha": 23282,
+    "bica": 22146,
+    "jardim-guanabara": 16731,
+    "sao-bento-ilha": 15997,
+    "sao-francisco-niteroi": 13494,
+    "charitas": 10032,
+    "pitangueiras-ilha": 9671,
+    "piedade": 9235,
+    "anil": 7083,
+    "engenhoca-ilha": 5213,
+    "ipiranga": 3556,
+    "luz": 3126,
+    "gragoata": 2684,
+    "boa-viagem-niteroi": 2015,
+    "ribeira-ilha-governador": 2006,
+    "maua": 1764,
+    "varzea-jurujuba": 1577,
+    "jose-bonifacio-paqueta": 1126,
+    "ponta-ilha-jurujuba": 982,
+    "bananal-ilha": 624,
+    "adao": 526,
+    "buraco-paqueta": 507,
+    "jurujuba": 422,
+    "tamoios-paqueta": 307,
+    "coqueiros-paqueta": 293,
+    "grossa-paqueta": 291,
+    "moreninha-paqueta": 268,
+    "frades-paqueta": 230,
+    "moema-iracema-paqueta": 188,
+    "catimbau-paqueta": 89,
+    "ribeira-paqueta": 69,
+    "cais-jurujuba": 55,
+    "canto-jurujuba": 30,
+    "lameirao-paqueta": 29,
+    "sao-roque-paqueta": 27,
+    "eva": 25,
+    "imbuca-paqueta": 11,
+    "galeao": 7
+  },
+  "approaches": {
+    "beaches": 72,
+    "points": 3444
+  }
+}

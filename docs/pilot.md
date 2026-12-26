@@ -4,7 +4,7 @@ Milestone 1 pilots on small, deliberately chosen footprints. None of these runs 
 
 ## Commands
 
-Setup is in the [README](../README.md#setup). Analysis commands use local snapshots in `data/raw/` and write to `data/derived/`. Acquisition populates the raw directory. The routing fixture needs no downloads. Add `--offline` to `uv run` when the registry is unreachable.
+Setup is in the [reproducing guide](reproducing.md). Analysis commands use local snapshots in `data/raw/` and write to `data/derived/`. Acquisition populates the raw directory. The routing fixture needs no downloads. Add `--offline` to `uv run` when the registry is unreachable.
 
 | Command | Output | Section |
 | --- | --- | --- |
@@ -16,6 +16,9 @@ Setup is in the [README](../README.md#setup). Analysis commands use local snapsh
 | `uv run python -m rio_accessibility.metro_drive` | `metro-drive.json`, `metro-drive-cells.parquet` (after `drive_network`, `approaches`) | [Metropolitan driving estimate](#metropolitan-driving-estimate--first-run-2026-12-25) |
 | `uv run python -m rio_accessibility.rail_gtfs` | `transit/rail-<scenario>.zip`, `rail-feeds.json` (after `regional_network`) | [Transit estimate](#transit-estimate-for-rio-residents--first-run-2026-12-25) |
 | `uv run python -m rio_accessibility.metro_transit` | `metro-transit.json`, `metro-transit-cells.parquet`, `transit/matrix-<scenario>.npz` (after `rail_gtfs`, `approaches`) | [Transit estimate](#transit-estimate-for-rio-residents--first-run-2026-12-25) |
+| `uv run python -m rio_accessibility.reference_layers` | Map reference layers (expressways, rail, forest) from the 1 January 2026 snapshot in `data/derived/reference/` | [Figures](figures.md) |
+| `uv run python -m rio_accessibility.figures` | Essay figures (SVG + PNG, Portuguese labels) in `data/derived/figures/` | [Figures](figures.md) |
+| `uv run python -m rio_accessibility.report` | `docs/results.md` (after the three metropolitan runs; `--check` fails if stale) | [Results](results.md) |
 | `uv run python -m rio_accessibility.metro_walk --pilot-check` | `metro-walk-pilot-check.json` (run after `regional_network`, `population` and `local_walk`) | [Routing check](#routing-on-the-regional-network--2026-12-25) |
 | `uv run python -m rio_accessibility.population` | `population-cells.parquet`, `population-check.json` | [Metropolitan population](#metropolitan-population--2026-12-25) |
 | `uv run python -m rio_accessibility.cases` | `case-units.geojson`, `case-units.json` (run after `population`) | [Case units](#case-units--2026-12-25) |
@@ -70,7 +73,7 @@ Suitable over classified campaigns in the official INEA histories ([2023](https:
 
 ## Flamengo window
 
-The [essay draft](flamengo-essay.md) describes this run: 24 inhabited grid cells (39,056 residents) in a window along the Flamengo waterfront, two destinations, the Flamengo promenade proxy near FL004 and Praia Vermelha.
+The first essay draft described this run; the essay's section 1 now uses the metropolitan walking run instead: 24 inhabited grid cells (39,056 residents) in a window along the Flamengo waterfront, two destinations, the Flamengo promenade proxy near FL004 and Praia Vermelha.
 
 | Threshold | 2023 records (= 2023–2025 baseline) | 2024–2025 records (= restoration) |
 | ---: | ---: | ---: |
@@ -229,12 +232,15 @@ the gain has been realized (the cells near Flamengo's FL004 segment) and
 | Unknown-beach policy | Within 30 min, baseline | Restored | Newly within 30 |
 | --- | ---: | ---: | ---: |
 | Restore (headline) | 449,610 | 1,075,620 | 626,010 |
-| Exclude unknown bay beaches | 449,610 | 814,357 | 364,747 |
-| Unknown bay beaches eligible in both | 724,525 | 1,075,620 | 351,095 |
+| Exclude unknown bay beaches | 449,610 | 1,040,013 | 590,403 |
+| Unknown bay beaches eligible in both | 516,136 | 1,075,620 | 559,484 |
 | Piscinão de Ramos counted as available today | 523,764 | 1,075,620 | 551,856 |
 
-About 260,000 of the headline gain rests on beaches without complete
-records, almost all on Ilha do Governador and at Ramos.
+Since the Ilha do Governador and Ramos stations were classified from INEA's
+raw counts (decision log, 2026-12-26), only Praia da Luz and the 19
+unmonitored bay beaches remain assumed; the sensitivities above
+sit close to the headline. Current values for every mode are in
+[results.md](results.md).
 
 | Municipality | Newly within 30 min |
 | --- | ---: |
@@ -327,8 +333,8 @@ planning areas needs their official boundaries, a new source.
 | --- | --- | ---: | ---: |
 | Free-flow (headline) | 11,117,710 → 11,722,525 | 604,815 | 8.3 |
 | Congestion, speeds × 0.6 | 6,806,614 → 9,932,591 | 3,125,977 | 13.2 |
-| Unknown bay beaches excluded | 11,117,710 → 11,585,518 | 467,808 | |
-| Unknown bay beaches eligible in both | 11,678,824 → 11,722,525 | 43,701 | |
+| Unknown bay beaches excluded | 11,117,710 → 11,682,026 | 564,316 | 7.5 |
+| Unknown bay beaches eligible in both | 11,373,990 → 11,722,525 | 348,535 | 5.8 |
 | Piscinão de Ramos counted as available today | | 173,901 | 2.8 (median 0) |
 
 The count of residents newly within 45 minutes depends heavily on speed:
@@ -372,16 +378,17 @@ within reach under the 2024–2025 reference and 1,062,453 remain. Among the
 | Central rail (headline) | 1,228,803 | 1,264,270 | 7.0 |
 | Optimistic rail | 1,275,764 | 1,238,878 | 6.9 |
 | Pessimistic rail | 1,184,522 | 1,292,674 | 7.9 |
-| Unknown bay beaches excluded | | 211,282 | |
-| Unknown bay beaches eligible in both | | 121,157 | |
+| Unknown bay beaches excluded | | 1,264,270 | |
+| Unknown bay beaches eligible in both | | 1,084,730 | |
 | Piscinão de Ramos counted as available today | 2,203,863 | 289,210 | 0.0 (mean 2.1) |
 
 The rail assumptions barely move the result. Two choices do:
 
 - **Praia de Ramos** is the nearest restored beach for 926,442 of the newly
   reached residents, as the bay beach closest to the Leopoldina trains and
-  Avenida Brasil. It has an INEA station (RM0000) but no history in the
-  pinned files, so it is restored under the unknown-beach policy.
+  Avenida Brasil. Its station RM0000 was suitable in none of 59 campaigns
+  in 2023–2025 (classified from INEA's raw counts), so it fails on
+  measured records.
 - **Piscinão de Ramos**, the treated artificial basin beside it, already
   draws large crowds. The frozen headline leaves artificial basins out,
   because a pool is not a beach; counted as available today, the gain falls
@@ -490,7 +497,7 @@ segments pass, and its passing segments are baseline destinations.
 
 | Area | Pass | Partial | Fail | Unknown (assumed) | No station (assumed) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Bay | 0 | 0 | 26 | 13 | 19 |
+| Bay | 0 | 0 | 38 | 1 | 19 |
 | Outside the bay | 10 | 6 | 6 | 1 | 4 |
 
 Under the frozen all-stations rule, kept as a sensitivity, the outside-bay
@@ -512,8 +519,12 @@ row is 11 pass, 9 fail and 3 unknown, with no partial beaches.
 - **Unplaced stations.** IP010 and BD011 postdate the January 2019
   coordinate list, so they are screened but cannot define a segment; their
   stretch takes the status of the nearest placed station.
-- **Unknown bay beaches** are the 12 Ilha do Governador and Ramos beaches
-  (no histories obtained) and Praia da Luz (never sampled).
+- **Ilha do Governador and Ramos** have no published 2023–2025 history.
+  Their campaigns are classified from INEA's raw enterococci counts with
+  the CONAMA 274 five-sample rule, which reproduces INEA's published Magé
+  labels. Every station fails every year (Ramos 0/21, 0/19, 0/19; best,
+  Bica BC0003, 8/19 in 2025).
+- **The one unknown bay beach** is Praia da Luz (never sampled).
 - **Western alternatives.** The 2023 rows for Recreio, Recreio/Reserva,
   Prainha and Grumari GM001 are blank before March in the official file,
   so their first quarter is missing; the Relevos transcription has results
@@ -528,7 +539,7 @@ row is 11 pass, 9 fail and 3 unknown, with no partial beaches.
 
 Run `uv run python -m rio_accessibility.entrance_pilot` with the pinned local
 IBGE tile 26 and OSM extracts listed in the [pilot configuration](../config/entrance-pilot.toml).
-The [local JSON](../data/derived/entrance-pilot.json) records source hashes,
+The local JSON (`data/derived/entrance-pilot.json`) records source hashes,
 endpoints, gaps, cell times and population counts. Sources include IBGE 2022
 and © OpenStreetMap contributors, ODbL. See [source inventory](data-sources.md).
 

@@ -52,9 +52,11 @@ terms = "Public mirror. Redistribution terms pending."
 id = "inea-raw-2026-10"
 url = "https://www.inea.rj.gov.br/wp-content/uploads/2026/10/Dados-brutos_Praias_Portal-atualiz.-22-10-26.xlsx"
 filename = "Dados-brutos_Praias_Portal-atualiz.-22-10-26.xlsx"
+sha256 = "5d01f8418873741a62668b2e81db30543c07cadfd47a51679ce3f439ce139c20"
+retrieved = "2026-12-25"
 format = "xlsx"
 reference = "Publisher describes records from 2005. File name indicates a 2026-10-22 update."
-coverage = "Monitored beaches in Rio de Janeiro state"
+coverage = "Monitored beaches in Rio de Janeiro state; raw enterococci counts (NMP/100 mL) per station and sampling date. Sheet 'I.Gov. (Enteroc.) desde 2011' holds the 13 Ilha do Governador and Ramos stations, 2011-01-12 to 2026-10-15 (23, 19 and 19 campaigns in 2023, 2024 and 2025)."
 terms = "Public access. Redistribution terms pending."
 
 [[source]]

@@ -202,7 +202,7 @@ report = ["resolved_share", "full_population_share", "unresolved_residents", "ne
 # Report both for every headline count. Attribute a realized gain to specific
 # works only with dated external evidence.
 decompose_gain = ["realized", "remaining"]
-# Essay figure conventions are in docs/essay-plan.md. Access maps use these
+# Figure conventions are in docs/figures.md. Access maps use these
 # bands, and catchment maps use "none within horizon" beyond the horizon.
 figure_time_bands_minutes = [15, 30, 45, 60]
 # Added 2026-12-25. Report the headline walking result under both profiles:

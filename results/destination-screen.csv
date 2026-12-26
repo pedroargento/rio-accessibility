@@ -1,0 +1,86 @@
+beach_id,beach_name,area,stations,2023,2024,2025,baseline,recent,segments,baseline_all_stations,evidence,available_at_baseline
+flamengo,Flamengo,bay,FL000 FL004,fail 30/93,fail 71/96,pass 53/63,fail,partial,FL000 fail; FL004 fail,fail,measured,False
+botafogo,Botafogo,bay,BT000 BT001,fail 6/93,fail 9/96,fail 4/63,fail,fail,BT000 fail; BT001 fail,fail,measured,False
+gloria,Glória,bay,FL008,missing,insufficient 20/26,fail 47/63,fail,fail,FL008 fail,fail,measured,False
+urca,Urca,bay,UR000,fail 49/93,fail 64/96,fail 47/62,fail,fail,UR000 fail,fail,measured,False
+praia-vermelha-urca,Praia Vermelha,alternative,VR000,pass 93/93,pass 88/96,pass 59/63,pass,pass,VR000 pass,pass,measured,True
+leme,Leme,alternative,LM002,pass 90/93,pass 87/96,pass 59/63,pass,pass,LM002 pass,pass,measured,True
+copacabana,Copacabana,alternative,CP100 CP004 CP005 CP008,pass 87/93,pass 82/96,fail 44/63,partial,partial,CP100 fail; CP004 pass; CP005 pass; CP008 pass,fail,measured,True
+diabo,Diabo,alternative,PD000,pass 89/93,pass 78/96,pass 59/63,pass,pass,PD000 pass,pass,measured,True
+arpoador,Arpoador,alternative,AR000,pass 79/93,pass 80/96,pass 55/63,pass,pass,AR000 pass,pass,measured,True
+ipanema,Ipanema,alternative,IP003 IP010 IP006,fail 71/92,fail 67/95,pass 55/62,partial,partial,IP003 fail; IP010 pass; IP006 pass,fail,measured,True
+leblon,Leblon,alternative,LB000 LB001 LB003,fail 42/92,fail 27/96,fail 36/62,fail,fail,LB000 fail; LB001 fail; LB003 fail,fail,measured,False
+vidigal,Vidigal,alternative,VD000,pass 81/92,fail 74/97,pass 51/61,fail,fail,VD000 fail,fail,measured,False
+sao-conrado,São Conrado,alternative,GV001 GV002,pass 79/93,fail 62/97,pass 52/63,fail,fail,GV001 fail; GV002 fail,fail,measured,False
+pepino,Pepino,alternative,PP010,pass 88/93,pass 84/96,pass 56/63,pass,pass,PP010 pass,pass,measured,True
+joatinga,Joatinga,alternative,JT000,fail 49/77,pass 56/68,fail 38/53,fail,fail,JT000 fail,fail,measured,False
+barra-da-tijuca,Barra da Tijuca,alternative,BD005 BD007 BD009 BD010,fail 8/93,fail 20/96,fail 13/63,partial,partial,BD005 unknown; BD007 pass; BD009 fail; BD010 fail,fail,measured,True
+recreio-reserva,Recreio / Reserva,alternative,BD003 BD011,insufficient 65/65,pass 93/96,pass 63/63,partial,pass,BD003 pass; BD011 unknown,unknown,measured,True
+recreio,Recreio,alternative,BD000 BD002,insufficient 64/65,pass 92/96,pass 62/63,partial,pass,BD000 pass; BD002 unknown,unknown,measured,True
+pontal-sernambetiba,Pontal de Sernambetiba,alternative,PS001 PS000,fail 18/76,fail 58/96,fail 39/63,fail,fail,PS001 fail; PS000 fail,fail,measured,False
+prainha-rio,Prainha,alternative,PN000,insufficient 65/65,pass 94/96,pass 61/61,unknown,pass,PN000 unknown,unknown,assumed,False
+grumari,Grumari,alternative,GM000 GM001,pass 56/65,pass 91/96,pass 52/62,partial,pass,GM000 pass; GM001 unknown,pass,measured,True
+barra-guaratiba,Barra de Guaratiba,alternative,BG000,fail_by_bound 22/64,fail 53/96,fail 27/63,fail,fail,BG000 fail,fail,measured,False
+galeao,Galeão,bay,GL0001,fail 0/21,fail 0/19,fail 0/19,fail,fail,GL0001 fail,fail,measured,False
+sao-bento-ilha,São Bento,bay,SB0000,fail 0/21,fail 0/19,fail 0/19,fail,fail,SB0000 fail,fail,measured,False
+jardim-guanabara,Jardim Guanabara,bay,JG0000,fail 0/21,fail 0/19,fail 5/19,fail,fail,JG0000 fail,fail,measured,False
+bica,Bica,bay,BC0001 BC0003,fail 2/21,fail 2/19,fail 1/19,fail,fail,BC0001 fail; BC0003 fail,fail,measured,False
+ribeira-ilha-governador,Ribeira (Ilha do Governador),bay,RB0000,fail 0/21,fail 6/19,fail 1/19,fail,fail,RB0000 fail,fail,measured,False
+engenhoca-ilha,Engenhoca,bay,EN0000,fail 0/21,fail 0/19,fail 1/19,fail,fail,EN0000 fail,fail,measured,False
+pitangueiras-ilha,Pitangueiras,bay,PT0000,fail 0/21,fail 0/19,fail 0/19,fail,fail,PT0000 fail,fail,measured,False
+bandeira-ilha,Bandeira,bay,BN0000,fail 0/21,fail 0/19,fail 0/19,fail,fail,BN0000 fail,fail,measured,False
+capanema-ilha,B. Capanema,bay,BP0000,fail 0/21,fail 1/19,fail 0/19,fail,fail,BP0000 fail,fail,measured,False
+guanabara-ilha,Guanabara,bay,GB0001,fail 4/21,fail 8/19,fail 5/19,fail,fail,GB0001 fail,fail,measured,False
+pelonias,Pelônias,bay,PL0000,fail 0/21,fail 0/19,fail 0/19,fail,fail,PL0000 fail,fail,measured,False
+ramos,Ramos,bay,RM0000,fail 0/21,fail 0/19,fail 0/19,fail,fail,RM0000 fail,fail,measured,False
+imbuca-paqueta,Imbuca,bay,IU0000,missing,fail 20/49,fail 25/50,fail,fail,IU0000 fail,fail,measured,False
+ribeira-paqueta,Ribeira (Paquetá),bay,RR0000,missing,fail 21/49,fail 33/50,fail,fail,RR0000 fail,fail,measured,False
+grossa-paqueta,Grossa,bay,GS0000,missing,fail 18/49,fail 23/50,fail,fail,GS0000 fail,fail,measured,False
+tamoios-paqueta,Tamoios,bay,TM0000,missing,fail 7/49,fail 16/50,fail,fail,TM0000 fail,fail,measured,False
+catimbau-paqueta,Catimbau,bay,CT0000,missing,fail 28/49,fail 35/50,fail,fail,CT0000 fail,fail,measured,False
+coqueiros-paqueta,Coqueiros,bay,CS0000,missing,fail 10/49,fail 17/50,fail,fail,CS0000 fail,fail,measured,False
+moreninha-paqueta,Moreninha (Paquetá),bay,MR0000,missing,fail 38/49,fail 37/50,fail,fail,MR0000 fail,fail,measured,False
+jose-bonifacio-paqueta,J. Bonifácio,bay,JB0000,missing,fail 15/49,fail 17/50,fail,fail,JB0000 fail,fail,measured,False
+prainha-paqueta,Prainha (Darke de Matos),bay,DM0000,missing,fail_by_bound 19/34,pass 44/50,fail,fail,DM0000 fail,fail,measured,False
+anil,Anil,bay,AL0001,fail_by_bound 0/9,fail 0/10,fail 0/11,fail,fail,AL0001 fail,fail,measured,False
+ipiranga,Ipiranga,bay,IN0000,fail_by_bound 0/9,fail 0/10,fail 0/11,fail,fail,IN0000 fail,fail,measured,False
+maua,Mauá,bay,MA0000,fail_by_bound 0/9,fail 0/10,fail 0/11,fail,fail,MA0000 fail,fail,measured,False
+piedade,Piedade,bay,PI0001,fail_by_bound 1/9,fail 0/10,fail 0/11,fail,fail,PI0001 fail,fail,measured,False
+luz,Praia da Luz,bay,LZ0000,insufficient 0/0,missing,insufficient 0/0,unknown,unknown,LZ0000 unknown,unknown,assumed,False
+pedrinhas,Praia das Pedrinhas,bay,,,,,no_record,no_record,,no_record,assumed,False
+gragoata,Gragoatá,bay,GR000,fail 38/93,fail 51/92,fail 49/82,fail,fail,GR000 fail,fail,measured,False
+boa-viagem-niteroi,Boa Viagem,bay,BV001,fail 52/93,fail 62/92,fail 55/82,fail,fail,BV001 fail,fail,measured,False
+flechas,Flechas,bay,FC000 FC001,fail 27/93,fail 49/92,fail 45/82,fail,fail,FC000 fail; FC001 fail,fail,measured,False
+icarai,Icaraí,bay,IC000 IC001 IC002 IC003,fail 28/93,fail 29/92,fail 24/82,fail,fail,IC000 fail; IC001 fail; IC002 fail; IC003 fail,fail,measured,False
+sao-francisco-niteroi,São Francisco,bay,SF000 SF001 SF002,fail 2/93,fail 0/92,fail 1/82,fail,fail,SF000 fail; SF001 fail; SF002 fail,fail,measured,False
+charitas,Charitas,bay,CH000 CH001 CH002,fail 4/93,fail 5/92,fail 2/82,fail,fail,CH000 fail; CH001 fail; CH002 fail,fail,measured,False
+jurujuba,Jurujuba,bay,JR000 JR001,fail 5/93,fail 9/92,fail 27/81,fail,fail,JR000 fail; JR001 fail,fail,measured,False
+eva,Eva,bay,EA000,fail 70/93,fail 60/92,fail 65/82,fail,fail,EA000 fail,fail,measured,False
+adao,Adão,bay,AD000,fail 69/93,fail 62/92,fail 61/82,fail,fail,AD000 fail,fail,measured,False
+piratininga,Piratininga,alternative,PR000 PR001 PR002 PR003,pass 91/93,pass 86/92,pass 79/80,pass,pass,PR000 pass; PR001 pass; PR002 pass; PR003 pass,pass,measured,True
+sossego,Sossego,alternative,SG000,pass 93/93,pass 92/92,pass 82/82,pass,pass,SG000 pass,pass,measured,True
+camboinhas,Camboinhas,alternative,CM000 CM001,pass 91/93,pass 90/92,pass 82/82,pass,pass,CM000 pass; CM001 pass,pass,measured,True
+itaipu,Itaipu,alternative,II000 II001,pass 86/93,pass 85/92,pass 80/82,pass,pass,II000 pass; II001 pass,pass,measured,True
+itacoatiara,Itacoatiara,alternative,IA000 IA001,pass 91/93,pass 92/92,pass 80/81,pass,pass,IA000 pass; IA001 pass,pass,measured,True
+sao-roque-paqueta,São Roque,bay,,,,,no_record,no_record,,no_record,assumed,False
+lameirao-paqueta,Lameirão,bay,,,,,no_record,no_record,,no_record,assumed,False
+buraco-paqueta,Buraco,bay,,,,,no_record,no_record,,no_record,assumed,False
+frades-paqueta,Manuel Luís (Frades),bay,,,,,no_record,no_record,,no_record,assumed,False
+moema-iracema-paqueta,Moema e Iracema,bay,,,,,no_record,no_record,,no_record,assumed,False
+bananal-ilha,Bananal (Ilha do Governador),bay,,,,,no_record,no_record,,no_record,assumed,False
+beira-itaoca,Beira (Itaoca),bay,,,,,no_record,no_record,,no_record,assumed,False
+sao-gabriel-itaoca,São Gabriel (Itaoca),bay,,,,,no_record,no_record,,no_record,assumed,False
+caieira-itaoca,Caieira (Itaoca),bay,,,,,no_record,no_record,,no_record,assumed,False
+sao-joao-itaoca,São João (Itaoca),bay,,,,,no_record,no_record,,no_record,assumed,False
+focinho-de-porco-itaoca,Focinho de Porco (Itaoca),bay,,,,,no_record,no_record,,no_record,assumed,False
+curvo-niteroi,Curvo,bay,,,,,no_record,no_record,,no_record,assumed,False
+canto-jurujuba,Canto (Jurujuba),bay,,,,,no_record,no_record,,no_record,assumed,False
+secreta-jurujuba,Secreta (Jurujuba),bay,,,,,no_record,no_record,,no_record,assumed,False
+fora-niteroi,Fora (Niterói),alternative,,,,,no_record,no_record,,no_record,assumed,False
+cais-jurujuba,Cais de Jurujuba,bay,,,,,no_record,no_record,,no_record,assumed,False
+varzea-jurujuba,Várzea,bay,,,,,no_record,no_record,,no_record,assumed,False
+ponta-ilha-jurujuba,Ponta da Ilha,bay,,,,,no_record,no_record,,no_record,assumed,False
+samangu,Samangu,bay,,,,,no_record,no_record,,no_record,assumed,False
+imbui,Imbuí,alternative,,,,,no_record,no_record,,no_record,assumed,False
+havaizinho,Havaizinho,alternative,,,,,no_record,no_record,,no_record,assumed,False
+barra-piratininga,Barra de Piratininga,alternative,,,,,no_record,no_record,,no_record,assumed,False

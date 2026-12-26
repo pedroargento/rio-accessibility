@@ -1,4 +1,9 @@
-"""Retrieve and inspect the structure of pilot source files."""
+"""Download the pinned sources into data/raw/ and verify each one.
+
+Every source in config/sources.toml with a SHA-256 is fetched from its URL,
+or copied from --from-dir, unless an identical file is already present.
+Sources without a checksum are pending and are fetched only when named.
+"""
 
 import argparse
 import csv
@@ -148,11 +153,11 @@ def main():
     parser.add_argument("--manifest", type=Path, default=Path("config/sources.toml"))
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--from-dir", type=Path)
-    parser.add_argument("ids", nargs="*", help="source IDs, defaults to every source")
+    parser.add_argument("ids", nargs="*", help="source IDs, defaults to every pinned source")
     args = parser.parse_args()
     with args.manifest.open("rb") as stream:
         sources = {item["id"]: item for item in tomllib.load(stream)["source"]}
-    selected = args.ids or list(sources)
+    selected = args.ids or [key for key, item in sources.items() if item.get("sha256")]
     if missing := set(selected) - sources.keys():
         parser.error(f"unknown source IDs: {', '.join(sorted(missing))}")
     args.raw.mkdir(parents=True, exist_ok=True)

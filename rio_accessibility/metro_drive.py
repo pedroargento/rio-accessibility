@@ -172,16 +172,16 @@ def run(derived):
     def scenario(network, policy="restore", extra=()):
         base, restored = eligible(rows, screen, "baseline", policy)
         base, restored = base + list(extra), restored + list(extra)
-        tb, _ = times(network, base)
+        tb, bb = times(network, base)
         tr, br = times(network, restored)
         newly = (np.nan_to_num(tb, nan=np.inf) > primary) & (np.nan_to_num(tr, nan=np.inf) <= primary)
         return {
             "within": {str(t): {"baseline": within(tb, t), "restored": within(tr, t)} for t in thresholds},
             "newly_within_primary": int(residents[newly].sum()),
             "minutes_saved": saved(tb, tr),
-        }, tb, tr, br, newly
+        }, tb, tr, (bb, br), newly
 
-    headline, tb, tr, br, newly = scenario(free)
+    headline, tb, tr, (bb, br), newly = scenario(free)
     recent, _ = eligible(rows, screen, "recent", "restore")
     t_recent, _ = times(free, recent)
     decomposition = {"within_primary_2023_2025": within(tb, primary),
@@ -224,7 +224,8 @@ def run(derived):
     }
     pd.DataFrame({"cell_id": cells["cell_id"], "residents": residents,
                   "minutes_baseline": np.round(tb, 3), "minutes_recent": np.round(t_recent, 3),
-                  "minutes_restored": np.round(tr, 3), "beach_restored": br}).to_parquet(
+                  "minutes_restored": np.round(tr, 3), "beach_baseline": bb, "beach_restored": br,
+                  "status": np.where(nodes < 0, "unsnapped", np.where(np.isfinite(tr), "timed", "beyond_horizon"))}).to_parquet(
         derived / "metro-drive-cells.parquet", index=False)
     (derived / "metro-drive.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     return report

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Who would gain a beach if Guanabara Bay were clean? Beach access scenarios for metropolitan Rio de Janeiro"
+type: software
+authors:
+  - family-names: Argento
+    given-names: Pedro
+version: 1.0.0
+license: MIT
+keywords:
+  - accessibility
+  - beaches
+  - water quality
+  - Guanabara Bay
+  - Rio de Janeiro
+  - transport

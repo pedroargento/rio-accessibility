@@ -9,5 +9,11 @@ __pycache__/
 /docs/*.pdf
 /docs/*.csv
 
-# Personal working notes kept outside the published repository.
+# Personal working notes and essay drafts, kept outside the published repository.
 /docs/GUIA_EDITORIAL.md
+/docs/ensaio.md
+/docs/essay-plan.md
+/docs/flamengo-essay.md
+
+# Release assets, built by `rio_accessibility.release assets`.
+/dist/

@@ -1,0 +1,222 @@
+{
+  "residents": 6199977,
+  "origins": 15989,
+  "destinations": 293,
+  "service_date": "2026-10-17",
+  "departure_window": [
+    "08:00",
+    "10:00"
+  ],
+  "r5py": "1.1.7",
+  "scenarios": {
+    "central": {
+      "within": {
+        "30": {
+          "baseline": 742881,
+          "restored": 1294209
+        },
+        "45": {
+          "baseline": 1228803,
+          "restored": 2493073
+        },
+        "60": {
+          "baseline": 2114386,
+          "restored": 3893264
+        }
+      },
+      "newly_within_primary": 1264270,
+      "minutes_saved": {
+        "residents_timed_in_both": 4631797,
+        "mean_minutes_saved": 13.92,
+        "median_minutes_saved": 6.99,
+        "residents_saving_10_or_more": 1868636
+      },
+      "realized_and_remaining": {
+        "realized": 201817,
+        "remaining": 1062453
+      },
+      "no_beach_within_horizon_restored": 587170,
+      "artificial_basins_available_today": {
+        "within": {
+          "30": {
+            "baseline": 1022153,
+            "restored": 1294209
+          },
+          "45": {
+            "baseline": 2203863,
+            "restored": 2493073
+          },
+          "60": {
+            "baseline": 3846046,
+            "restored": 3893264
+          }
+        },
+        "newly_within_primary": 289210,
+        "minutes_saved": {
+          "residents_timed_in_both": 5609289,
+          "mean_minutes_saved": 2.1,
+          "median_minutes_saved": 0.0,
+          "residents_saving_10_or_more": 285112
+        }
+      },
+      "unknown_policy_sensitivity": {
+        "exclude": {
+          "newly_within_primary": 1264270
+        },
+        "eligible_in_both": {
+          "newly_within_primary": 1084730
+        }
+      },
+      "by_case_unit": {
+        "rio-ra-ilha-do-governador": {
+          "residents": 184531,
+          "newly_within_primary": 183235,
+          "residents_timed_in_both": 94724,
+          "mean_minutes_saved": 67.37,
+          "median_minutes_saved": 66.01,
+          "residents_saving_10_or_more": 94724
+        },
+        "rio-ra-mare": {
+          "residents": 124836,
+          "newly_within_primary": 124836,
+          "residents_timed_in_both": 124836,
+          "mean_minutes_saved": 43.44,
+          "median_minutes_saved": 43.91,
+          "residents_saving_10_or_more": 124836
+        },
+        "rio-ra-ramos": {
+          "residents": 130770,
+          "newly_within_primary": 125856,
+          "residents_timed_in_both": 130770,
+          "mean_minutes_saved": 35.3,
+          "median_minutes_saved": 33.92,
+          "residents_saving_10_or_more": 130770
+        }
+      },
+      "newly_within_primary_by_restored_beach": {
+        "ramos": 926442,
+        "flamengo": 105688,
+        "sao-bento-ilha": 48168,
+        "guanabara-ilha": 47421,
+        "botafogo": 41747,
+        "bica": 36998,
+        "bandeira-ilha": 21429,
+        "capanema-ilha": 10571,
+        "pitangueiras-ilha": 7815,
+        "engenhoca-ilha": 5137,
+        "jardim-guanabara": 4191,
+        "ribeira-ilha-governador": 2605,
+        "galeao": 1529,
+        "jose-bonifacio-paqueta": 1126,
+        "bananal-ilha": 1043
+      }
+    },
+    "optimistic": {
+      "within": {
+        "30": {
+          "baseline": 744044,
+          "restored": 1293101
+        },
+        "45": {
+          "baseline": 1275764,
+          "restored": 2514642
+        },
+        "60": {
+          "baseline": 2244866,
+          "restored": 3923779
+        }
+      },
+      "newly_within_primary": 1238878,
+      "minutes_saved": {
+        "residents_timed_in_both": 4835130,
+        "mean_minutes_saved": 13.16,
+        "median_minutes_saved": 6.94,
+        "residents_saving_10_or_more": 1916283
+      },
+      "realized_and_remaining": {
+        "realized": 191297,
+        "remaining": 1047581
+      },
+      "no_beach_within_horizon_restored": 588453,
+      "artificial_basins_available_today": {
+        "within": {
+          "30": {
+            "baseline": 1020287,
+            "restored": 1293101
+          },
+          "45": {
+            "baseline": 2237832,
+            "restored": 2514642
+          },
+          "60": {
+            "baseline": 3871506,
+            "restored": 3923779
+          }
+        },
+        "newly_within_primary": 276810,
+        "minutes_saved": {
+          "residents_timed_in_both": 5607912,
+          "mean_minutes_saved": 2.11,
+          "median_minutes_saved": 0.0,
+          "residents_saving_10_or_more": 274159
+        }
+      }
+    },
+    "pessimistic": {
+      "within": {
+        "30": {
+          "baseline": 733358,
+          "restored": 1288068
+        },
+        "45": {
+          "baseline": 1184522,
+          "restored": 2477196
+        },
+        "60": {
+          "baseline": 2019347,
+          "restored": 3874909
+        }
+      },
+      "newly_within_primary": 1292674,
+      "minutes_saved": {
+        "residents_timed_in_both": 4401866,
+        "mean_minutes_saved": 14.38,
+        "median_minutes_saved": 7.94,
+        "residents_saving_10_or_more": 1786177
+      },
+      "realized_and_remaining": {
+        "realized": 214821,
+        "remaining": 1077853
+      },
+      "no_beach_within_horizon_restored": 594309,
+      "artificial_basins_available_today": {
+        "within": {
+          "30": {
+            "baseline": 1011788,
+            "restored": 1288068
+          },
+          "45": {
+            "baseline": 2194587,
+            "restored": 2477196
+          },
+          "60": {
+            "baseline": 3831041,
+            "restored": 3874909
+          }
+        },
+        "newly_within_primary": 282609,
+        "minutes_saved": {
+          "residents_timed_in_both": 5602150,
+          "mean_minutes_saved": 2.1,
+          "median_minutes_saved": 0.0,
+          "residents_saving_10_or_more": 314883
+        }
+      }
+    }
+  },
+  "matrix_reused": {
+    "central": true,
+    "optimistic": true,
+    "pessimistic": true
+  }
+}

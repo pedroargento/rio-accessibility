@@ -1,6 +1,6 @@
 # Walking access in six local windows
 
-Milestone 1 · 25 December 2026 · [Maps](../data/derived/local-walk.svg) · [Cell routes](../data/derived/local-walk.geojson) · [Counts, beach screens and sensitivities](../data/derived/local-walk.json)
+Milestone 1 · 25 December 2026 · Maps (`data/derived/local-walk.svg`) · Cell routes (`data/derived/local-walk.geojson`) · Counts, beach screens and sensitivities (`data/derived/local-walk.json`)
 
 This pilot tests the method and the figure layout on five mainland windows and Paquetá. Its counts depend on which beaches the windows can reach, on a single year of bathing records and on provisional beach approaches. They are not estimates for any neighborhood or for metropolitan Rio.
 

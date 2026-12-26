@@ -1,0 +1,201 @@
+{
+  "sources": {
+    "ibge-grid-26": "497df9f0f6d33a7db19a89dad8e94023626b7bf75bed61685779f6e74697457c",
+    "ibge-municipalities-rj": "2158c211288424e6b907f2c7fce95cea5e6decf0038cff748508d4a83fdb364f",
+    "ibge-census-2022-rmrj-population": "39b68f0ff93664cc0be14455238b6a9e6004c4752fff8a5a16952df451e38605"
+  },
+  "assignment_rule": "cell centre; shoreline cells whose centre lies outside every municipality go to the municipality they overlap most",
+  "cells": 53994,
+  "residents": 12011690,
+  "census": 12021871,
+  "difference_pct": -0.085,
+  "tolerance_pct_per_municipality": 1.0,
+  "by_assignment": {
+    "centre": {
+      "cells": 53803,
+      "residents": 12001901
+    },
+    "largest_overlap": {
+      "cells": 191,
+      "residents": 9789
+    }
+  },
+  "municipalities": [
+    {
+      "municipality_ibge": "3300456",
+      "name": "Belford Roxo",
+      "census": 483087,
+      "grid": 484069,
+      "difference": 982,
+      "difference_pct": 0.203
+    },
+    {
+      "municipality_ibge": "3300803",
+      "name": "Cachoeiras de Macacu",
+      "census": 56943,
+      "grid": 56867,
+      "difference": -76,
+      "difference_pct": -0.133
+    },
+    {
+      "municipality_ibge": "3301702",
+      "name": "Duque de Caxias",
+      "census": 808161,
+      "grid": 807233,
+      "difference": -928,
+      "difference_pct": -0.115
+    },
+    {
+      "municipality_ibge": "3301850",
+      "name": "Guapimirim",
+      "census": 51696,
+      "grid": 51557,
+      "difference": -139,
+      "difference_pct": -0.269
+    },
+    {
+      "municipality_ibge": "3301900",
+      "name": "Itaboraí",
+      "census": 224267,
+      "grid": 223854,
+      "difference": -413,
+      "difference_pct": -0.184
+    },
+    {
+      "municipality_ibge": "3302007",
+      "name": "Itaguaí",
+      "census": 116841,
+      "grid": 116935,
+      "difference": 94,
+      "difference_pct": 0.08
+    },
+    {
+      "municipality_ibge": "3302270",
+      "name": "Japeri",
+      "census": 96289,
+      "grid": 96141,
+      "difference": -148,
+      "difference_pct": -0.154
+    },
+    {
+      "municipality_ibge": "3302502",
+      "name": "Magé",
+      "census": 228127,
+      "grid": 228460,
+      "difference": 333,
+      "difference_pct": 0.146
+    },
+    {
+      "municipality_ibge": "3302700",
+      "name": "Maricá",
+      "census": 197277,
+      "grid": 197222,
+      "difference": -55,
+      "difference_pct": -0.028
+    },
+    {
+      "municipality_ibge": "3302858",
+      "name": "Mesquita",
+      "census": 167127,
+      "grid": 166349,
+      "difference": -778,
+      "difference_pct": -0.466
+    },
+    {
+      "municipality_ibge": "3303203",
+      "name": "Nilópolis",
+      "census": 146774,
+      "grid": 147395,
+      "difference": 621,
+      "difference_pct": 0.423
+    },
+    {
+      "municipality_ibge": "3303302",
+      "name": "Niterói",
+      "census": 481749,
+      "grid": 482656,
+      "difference": 907,
+      "difference_pct": 0.188
+    },
+    {
+      "municipality_ibge": "3303500",
+      "name": "Nova Iguaçu",
+      "census": 785867,
+      "grid": 787179,
+      "difference": 1312,
+      "difference_pct": 0.167
+    },
+    {
+      "municipality_ibge": "3303609",
+      "name": "Paracambi",
+      "census": 41375,
+      "grid": 41242,
+      "difference": -133,
+      "difference_pct": -0.321
+    },
+    {
+      "municipality_ibge": "3303906",
+      "name": "Petrópolis",
+      "census": 278881,
+      "grid": 278873,
+      "difference": -8,
+      "difference_pct": -0.003
+    },
+    {
+      "municipality_ibge": "3304144",
+      "name": "Queimados",
+      "census": 140523,
+      "grid": 140408,
+      "difference": -115,
+      "difference_pct": -0.082
+    },
+    {
+      "municipality_ibge": "3304300",
+      "name": "Rio Bonito",
+      "census": 56276,
+      "grid": 56299,
+      "difference": 23,
+      "difference_pct": 0.041
+    },
+    {
+      "municipality_ibge": "3304557",
+      "name": "Rio de Janeiro",
+      "census": 6211223,
+      "grid": 6199977,
+      "difference": -11246,
+      "difference_pct": -0.181
+    },
+    {
+      "municipality_ibge": "3305554",
+      "name": "Seropédica",
+      "census": 80596,
+      "grid": 80485,
+      "difference": -111,
+      "difference_pct": -0.138
+    },
+    {
+      "municipality_ibge": "3304904",
+      "name": "São Gonçalo",
+      "census": 896744,
+      "grid": 896043,
+      "difference": -701,
+      "difference_pct": -0.078
+    },
+    {
+      "municipality_ibge": "3305109",
+      "name": "São João de Meriti",
+      "census": 440962,
+      "grid": 441351,
+      "difference": 389,
+      "difference_pct": 0.088
+    },
+    {
+      "municipality_ibge": "3305752",
+      "name": "Tanguá",
+      "census": 31086,
+      "grid": 31095,
+      "difference": 9,
+      "difference_pct": 0.029
+    }
+  ]
+}

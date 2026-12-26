@@ -2,8 +2,12 @@
 name = "rio-accessibility"
 version = "0.1.0"
 description = "Reproducible beach-access scenarios for metropolitan Rio de Janeiro"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Pedro Argento" }]
 requires-python = "==3.12.3"
 dependencies = [
+    "cairosvg==2.9.1",
     "duckdb==2.0.1",
     "geopandas==1.2.1",
     "osmium==4.4.0",

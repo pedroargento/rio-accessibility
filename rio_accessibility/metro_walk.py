@@ -362,22 +362,22 @@ def run(derived):
         return int(residents[np.nan_to_num(times, nan=np.inf) <= t].sum())
 
     def compare(base_items, restored_items):
-        tb, _, sb = minutes(base_items)
+        tb, bb, sb = minutes(base_items)
         tr, br, sr = minutes(restored_items)
         newly = (np.nan_to_num(tb, nan=np.inf) > primary) & (np.nan_to_num(tr, nan=np.inf) <= primary)
         return {
             "within": {str(t): {"baseline": within(tb, t), "restored": within(tr, t)} for t in thresholds},
             "newly_within_primary": int(residents[newly].sum()),
             "status_restored": {k: int(residents[sr == k].sum()) for k in np.unique(sr)},
-        }, newly, tr, br, tb
+        }, newly, tr, br, tb, bb
 
     scenarios = {}
     for policy in ("restore", "exclude", "eligible_in_both"):
         base, restored = eligible(rows, screen, "baseline", policy)
         scenarios[f"2023_2025_{policy}"] = compare(base, restored)[0]
-    headline, newly, t_rest, b_rest, t_base = compare(*eligible(rows, screen, "baseline", "restore"))
+    headline, newly, t_rest, b_rest, t_base, b_base = compare(*eligible(rows, screen, "baseline", "restore"))
     recent_base, _ = eligible(rows, screen, "recent", "restore")
-    t_recent = minutes(recent_base)[0]
+    t_recent, b_recent, _ = minutes(recent_base)
     decomposition = {
         "within_primary_2023_2025": within(t_base, primary),
         "within_primary_2024_2025": within(t_recent, primary),
@@ -416,7 +416,11 @@ def run(derived):
     }
     out = pd.DataFrame({"cell_id": cells["cell_id"], "residents": residents,
                         "minutes_baseline": np.round(t_base, 3), "minutes_recent": np.round(t_recent, 3),
-                        "minutes_restored": np.round(t_rest, 3), "beach_restored": b_rest})
+                        "minutes_restored": np.round(t_rest, 3), "beach_baseline": b_base,
+                        "beach_recent": b_recent, "beach_restored": b_rest,
+                        # unsnapped or no path to any approach: the route is unresolved, not
+                        # beyond the horizon (figures hatch these cells).
+                        "status": minutes(restored_h)[2]})
     out.to_parquet(derived / "metro-walk-cells.parquet", index=False)
     (derived / "metro-walk.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     return report

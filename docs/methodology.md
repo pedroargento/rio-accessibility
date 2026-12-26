@@ -6,7 +6,7 @@ The choices for the metropolitan estimate were frozen on 2026-12-24 in [`config/
 
 | Comparison | Water records | Access assumption |
 | --- | --- | --- |
-| [Flamengo opening](flamengo-essay.md) | 2023 and 2024–2025, plus the three-year baseline | Fixed FL004 proxy and Praia Vermelha path. Check the undivided Flamengo sensitivity. |
+| [Flamengo pilot](pilot.md) | 2023 and 2024–2025, plus the three-year baseline | Fixed FL004 proxy and Praia Vermelha path. Check the undivided Flamengo sensitivity. |
 | [Entrance placement](pilot.md#entrance-sensitivity--2026-12-25) | Assume the selected beach qualifies | Vary approach locations to the same beach. |
 | [Local walking](local-walk.md) | 2025 joint-station screen by beach | Hold verified entrances and provisional promenade approaches fixed during restoration. Repeat with verified entrances only and with the pre-correction walking profile. |
 | Metropolitan estimate, pending | 2023–2025 baseline and 2024–2025 reference | Use audited public approaches and hold them fixed across the paired water scenarios. |

@@ -1,0 +1,474 @@
+{
+  "residents": 12011690,
+  "unsnapped_residents": 19507,
+  "approaches": {
+    "beaches": 59,
+    "points": 3957,
+    "by_kind": {
+      "proximity": 3942,
+      "station_fallback": 11,
+      "sand_fallback": 4
+    }
+  },
+  "headline_free_flow": {
+    "within": {
+      "30": {
+        "baseline": 8243672,
+        "restored": 10610368
+      },
+      "45": {
+        "baseline": 11117710,
+        "restored": 11722525
+      },
+      "60": {
+        "baseline": 11715476,
+        "restored": 11923836
+      }
+    },
+    "newly_within_primary": 604815,
+    "minutes_saved": {
+      "residents_timed_in_both": 11959643,
+      "mean_minutes_saved": 8.27,
+      "median_minutes_saved": 8.79,
+      "residents_saving_5_or_more": 6935681,
+      "residents_saving_10_or_more": 5590470,
+      "share_saving_10_or_more": 0.467
+    }
+  },
+  "realized_and_remaining": {
+    "within_primary_2023_2025": 11117710,
+    "within_primary_2024_2025": 11154731,
+    "within_primary_restored": 11722525,
+    "realized": 37021,
+    "remaining": 567794
+  },
+  "unknown_policy_sensitivity": {
+    "exclude": {
+      "within": {
+        "30": {
+          "baseline": 8243672,
+          "restored": 10525163
+        },
+        "45": {
+          "baseline": 11117710,
+          "restored": 11682026
+        },
+        "60": {
+          "baseline": 11715476,
+          "restored": 11906651
+        }
+      },
+      "newly_within_primary": 564316,
+      "minutes_saved": {
+        "residents_timed_in_both": 11959643,
+        "mean_minutes_saved": 7.54,
+        "median_minutes_saved": 7.94,
+        "residents_saving_5_or_more": 6869040,
+        "residents_saving_10_or_more": 5323624,
+        "share_saving_10_or_more": 0.445
+      }
+    },
+    "eligible_in_both": {
+      "within": {
+        "30": {
+          "baseline": 8631685,
+          "restored": 10610368
+        },
+        "45": {
+          "baseline": 11373990,
+          "restored": 11722525
+        },
+        "60": {
+          "baseline": 11783330,
+          "restored": 11923836
+        }
+      },
+      "newly_within_primary": 348535,
+      "minutes_saved": {
+        "residents_timed_in_both": 11960955,
+        "mean_minutes_saved": 5.78,
+        "median_minutes_saved": 3.2,
+        "residents_saving_5_or_more": 5425092,
+        "residents_saving_10_or_more": 3955603,
+        "share_saving_10_or_more": 0.331
+      }
+    }
+  },
+  "congestion_sensitivity": {
+    "factor": 0.6,
+    "within": {
+      "30": {
+        "baseline": 3650639,
+        "restored": 6957554
+      },
+      "45": {
+        "baseline": 6806614,
+        "restored": 9932591
+      },
+      "60": {
+        "baseline": 9897650,
+        "restored": 11225224
+      }
+    },
+    "newly_within_primary": 3125977,
+    "minutes_saved": {
+      "residents_timed_in_both": 11498801,
+      "mean_minutes_saved": 13.21,
+      "median_minutes_saved": 13.05,
+      "residents_saving_5_or_more": 6960257,
+      "residents_saving_10_or_more": 6250213,
+      "share_saving_10_or_more": 0.544
+    }
+  },
+  "artificial_basins_available_today": {
+    "within": {
+      "30": {
+        "baseline": 10111868,
+        "restored": 10610368
+      },
+      "45": {
+        "baseline": 11548624,
+        "restored": 11722525
+      },
+      "60": {
+        "baseline": 11869320,
+        "restored": 11923836
+      }
+    },
+    "newly_within_primary": 173901,
+    "minutes_saved": {
+      "residents_timed_in_both": 11963534,
+      "mean_minutes_saved": 2.81,
+      "median_minutes_saved": 0.0,
+      "residents_saving_5_or_more": 2083915,
+      "residents_saving_10_or_more": 1706542,
+      "share_saving_10_or_more": 0.143
+    }
+  },
+  "by_region": {
+    "rio_de_janeiro": {
+      "residents": 6199977,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 6164112,
+      "mean_minutes_saved": 3.68,
+      "median_minutes_saved": 2.15,
+      "residents_saving_5_or_more": 1744870,
+      "residents_saving_10_or_more": 774845,
+      "share_saving_10_or_more": 0.126
+    },
+    "metro_excluding_rio": {
+      "residents": 5811713,
+      "newly_within_primary": 604815,
+      "residents_timed_in_both": 5795531,
+      "mean_minutes_saved": 13.15,
+      "median_minutes_saved": 12.76,
+      "residents_saving_5_or_more": 5190811,
+      "residents_saving_10_or_more": 4815625,
+      "share_saving_10_or_more": 0.831
+    }
+  },
+  "by_municipality": {
+    "3300456": {
+      "residents": 484069,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 484044,
+      "mean_minutes_saved": 12.59,
+      "median_minutes_saved": 12.76,
+      "residents_saving_5_or_more": 484044,
+      "residents_saving_10_or_more": 484044,
+      "share_saving_10_or_more": 1.0
+    },
+    "3300803": {
+      "residents": 56867,
+      "newly_within_primary": 25215,
+      "residents_timed_in_both": 54180,
+      "mean_minutes_saved": 22.68,
+      "median_minutes_saved": 22.47,
+      "residents_saving_5_or_more": 54180,
+      "residents_saving_10_or_more": 54180,
+      "share_saving_10_or_more": 1.0
+    },
+    "3301702": {
+      "residents": 807233,
+      "newly_within_primary": 1799,
+      "residents_timed_in_both": 805845,
+      "mean_minutes_saved": 12.74,
+      "median_minutes_saved": 11.98,
+      "residents_saving_5_or_more": 805845,
+      "residents_saving_10_or_more": 805845,
+      "share_saving_10_or_more": 1.0
+    },
+    "3301850": {
+      "residents": 51557,
+      "newly_within_primary": 50984,
+      "residents_timed_in_both": 51415,
+      "mean_minutes_saved": 25.1,
+      "median_minutes_saved": 25.56,
+      "residents_saving_5_or_more": 51415,
+      "residents_saving_10_or_more": 51415,
+      "share_saving_10_or_more": 1.0
+    },
+    "3301900": {
+      "residents": 223854,
+      "newly_within_primary": 43070,
+      "residents_timed_in_both": 223670,
+      "mean_minutes_saved": 21.84,
+      "median_minutes_saved": 22.47,
+      "residents_saving_5_or_more": 223665,
+      "residents_saving_10_or_more": 222212,
+      "share_saving_10_or_more": 0.993
+    },
+    "3302007": {
+      "residents": 116935,
+      "newly_within_primary": 216,
+      "residents_timed_in_both": 116248,
+      "mean_minutes_saved": 0.05,
+      "median_minutes_saved": 0.0,
+      "residents_saving_5_or_more": 417,
+      "residents_saving_10_or_more": 405,
+      "share_saving_10_or_more": 0.003
+    },
+    "3302270": {
+      "residents": 96141,
+      "newly_within_primary": 90935,
+      "residents_timed_in_both": 96081,
+      "mean_minutes_saved": 12.73,
+      "median_minutes_saved": 12.84,
+      "residents_saving_5_or_more": 96081,
+      "residents_saving_10_or_more": 96081,
+      "share_saving_10_or_more": 1.0
+    },
+    "3302502": {
+      "residents": 228460,
+      "newly_within_primary": 101007,
+      "residents_timed_in_both": 228270,
+      "mean_minutes_saved": 27.19,
+      "median_minutes_saved": 24.76,
+      "residents_saving_5_or_more": 228270,
+      "residents_saving_10_or_more": 228270,
+      "share_saving_10_or_more": 1.0
+    },
+    "3302700": {
+      "residents": 197222,
+      "newly_within_primary": 10,
+      "residents_timed_in_both": 194579,
+      "mean_minutes_saved": 0.02,
+      "median_minutes_saved": 0.0,
+      "residents_saving_5_or_more": 367,
+      "residents_saving_10_or_more": 0,
+      "share_saving_10_or_more": 0.0
+    },
+    "3302858": {
+      "residents": 166349,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 166334,
+      "mean_minutes_saved": 10.23,
+      "median_minutes_saved": 10.86,
+      "residents_saving_5_or_more": 166314,
+      "residents_saving_10_or_more": 90793,
+      "share_saving_10_or_more": 0.546
+    },
+    "3303203": {
+      "residents": 147395,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 147395,
+      "mean_minutes_saved": 8.18,
+      "median_minutes_saved": 6.94,
+      "residents_saving_5_or_more": 147146,
+      "residents_saving_10_or_more": 38812,
+      "share_saving_10_or_more": 0.263
+    },
+    "3303302": {
+      "residents": 482656,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 481769,
+      "mean_minutes_saved": 9.4,
+      "median_minutes_saved": 11.62,
+      "residents_saving_5_or_more": 373080,
+      "residents_saving_10_or_more": 294089,
+      "share_saving_10_or_more": 0.61
+    },
+    "3303500": {
+      "residents": 787179,
+      "newly_within_primary": 11244,
+      "residents_timed_in_both": 786950,
+      "mean_minutes_saved": 11.53,
+      "median_minutes_saved": 12.84,
+      "residents_saving_5_or_more": 700666,
+      "residents_saving_10_or_more": 680895,
+      "share_saving_10_or_more": 0.865
+    },
+    "3303609": {
+      "residents": 41242,
+      "newly_within_primary": 273,
+      "residents_timed_in_both": 40865,
+      "mean_minutes_saved": 12.84,
+      "median_minutes_saved": 12.84,
+      "residents_saving_5_or_more": 40865,
+      "residents_saving_10_or_more": 40865,
+      "share_saving_10_or_more": 1.0
+    },
+    "3303906": {
+      "residents": 278873,
+      "newly_within_primary": 127983,
+      "residents_timed_in_both": 274629,
+      "mean_minutes_saved": 13.21,
+      "median_minutes_saved": 11.98,
+      "residents_saving_5_or_more": 274629,
+      "residents_saving_10_or_more": 274629,
+      "share_saving_10_or_more": 1.0
+    },
+    "3304144": {
+      "residents": 140408,
+      "newly_within_primary": 33253,
+      "residents_timed_in_both": 140379,
+      "mean_minutes_saved": 12.84,
+      "median_minutes_saved": 12.84,
+      "residents_saving_5_or_more": 140379,
+      "residents_saving_10_or_more": 140379,
+      "share_saving_10_or_more": 1.0
+    },
+    "3304300": {
+      "residents": 56299,
+      "newly_within_primary": 50240,
+      "residents_timed_in_both": 55150,
+      "mean_minutes_saved": 22.34,
+      "median_minutes_saved": 22.47,
+      "residents_saving_5_or_more": 55148,
+      "residents_saving_10_or_more": 55093,
+      "share_saving_10_or_more": 0.999
+    },
+    "3304557": {
+      "residents": 6199977,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 6164112,
+      "mean_minutes_saved": 3.68,
+      "median_minutes_saved": 2.15,
+      "residents_saving_5_or_more": 1744870,
+      "residents_saving_10_or_more": 774845,
+      "share_saving_10_or_more": 0.126
+    },
+    "3304904": {
+      "residents": 896043,
+      "newly_within_primary": 139,
+      "residents_timed_in_both": 895670,
+      "mean_minutes_saved": 16.31,
+      "median_minutes_saved": 17.61,
+      "residents_saving_5_or_more": 837338,
+      "residents_saving_10_or_more": 749361,
+      "share_saving_10_or_more": 0.837
+    },
+    "3305109": {
+      "residents": 441351,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 441190,
+      "mean_minutes_saved": 12.51,
+      "median_minutes_saved": 12.76,
+      "residents_saving_5_or_more": 441190,
+      "residents_saving_10_or_more": 441190,
+      "share_saving_10_or_more": 1.0
+    },
+    "3305554": {
+      "residents": 80485,
+      "newly_within_primary": 37786,
+      "residents_timed_in_both": 80047,
+      "mean_minutes_saved": 6.77,
+      "median_minutes_saved": 3.72,
+      "residents_saving_5_or_more": 38951,
+      "residents_saving_10_or_more": 36246,
+      "share_saving_10_or_more": 0.453
+    },
+    "3305752": {
+      "residents": 31095,
+      "newly_within_primary": 30661,
+      "residents_timed_in_both": 30821,
+      "mean_minutes_saved": 21.88,
+      "median_minutes_saved": 22.47,
+      "residents_saving_5_or_more": 30821,
+      "residents_saving_10_or_more": 30821,
+      "share_saving_10_or_more": 1.0
+    }
+  },
+  "by_case_unit": {
+    "duque-de-caxias-district-1": {
+      "residents": 298012,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 297001,
+      "mean_minutes_saved": 11.76,
+      "median_minutes_saved": 11.98,
+      "residents_saving_5_or_more": 297001,
+      "residents_saving_10_or_more": 297001,
+      "share_saving_10_or_more": 1.0
+    },
+    "mage-district-guia-de-pacobaiba": {
+      "residents": 28247,
+      "newly_within_primary": 27195,
+      "residents_timed_in_both": 28245,
+      "mean_minutes_saved": 48.07,
+      "median_minutes_saved": 48.95,
+      "residents_saving_5_or_more": 28245,
+      "residents_saving_10_or_more": 28245,
+      "share_saving_10_or_more": 1.0
+    },
+    "niteroi-praias-da-baia": {
+      "residents": 199848,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 199836,
+      "mean_minutes_saved": 12.8,
+      "median_minutes_saved": 13.25,
+      "residents_saving_5_or_more": 198817,
+      "residents_saving_10_or_more": 181178,
+      "share_saving_10_or_more": 0.907
+    },
+    "rio-ra-ilha-do-governador": {
+      "residents": 184531,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 183565,
+      "mean_minutes_saved": 19.61,
+      "median_minutes_saved": 19.79,
+      "residents_saving_5_or_more": 183565,
+      "residents_saving_10_or_more": 182244,
+      "share_saving_10_or_more": 0.993
+    },
+    "rio-ra-mare": {
+      "residents": 124836,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 124836,
+      "mean_minutes_saved": 11.28,
+      "median_minutes_saved": 10.13,
+      "residents_saving_5_or_more": 124836,
+      "residents_saving_10_or_more": 69117,
+      "share_saving_10_or_more": 0.554
+    },
+    "rio-ra-ramos": {
+      "residents": 130770,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 130770,
+      "mean_minutes_saved": 10.71,
+      "median_minutes_saved": 10.49,
+      "residents_saving_5_or_more": 130770,
+      "residents_saving_10_or_more": 83798,
+      "share_saving_10_or_more": 0.641
+    },
+    "sao-goncalo-district-sede": {
+      "residents": 286155,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 285943,
+      "mean_minutes_saved": 19.76,
+      "median_minutes_saved": 21.71,
+      "residents_saving_5_or_more": 285943,
+      "residents_saving_10_or_more": 279279,
+      "share_saving_10_or_more": 0.977
+    },
+    "sao-joao-de-meriti": {
+      "residents": 441351,
+      "newly_within_primary": 0,
+      "residents_timed_in_both": 441190,
+      "mean_minutes_saved": 12.51,
+      "median_minutes_saved": 12.76,
+      "residents_saving_5_or_more": 441190,
+      "residents_saving_10_or_more": 441190,
+      "share_saving_10_or_more": 1.0
+    }
+  }
+}

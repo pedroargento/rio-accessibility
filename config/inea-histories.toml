@@ -76,3 +76,12 @@ layout = "mage"
 source = "praiashoje-mage-campaigns"
 year = 2024
 municipality = "Magé"
+
+# Ilha do Governador and Ramos have no published 2023-2025 history; their
+# campaigns are classified from INEA's raw enterococci counts with the
+# CONAMA 274 five-sample rule (rio_accessibility/inea_counts.py). Decision log
+# 2026-12-26.
+[[counts]]
+source = "inea-raw-2026-10"
+sheet = "I.Gov. (Enteroc.) desde 2011"
+years = [2023, 2024, 2025]

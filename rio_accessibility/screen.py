@@ -32,6 +32,7 @@ import tomllib
 
 from rio_accessibility import mage
 from rio_accessibility.acquire import inspect_snapshot
+from rio_accessibility import inea_counts
 from rio_accessibility.inea import campaigns
 
 SUITABLE, UNSUITABLE = "própria", "imprópria"
@@ -59,6 +60,19 @@ def read_histories(raw, sources, settings, codes):
             if key in records:
                 raise ValueError(f"duplicate campaign {key}")
             records[key] = status
+        evidence[item["source"]]["stations"] = sorted({station for station, _ in found})
+    for item in settings.get("counts", []):
+        # Classifications derived from raw counts (inea_counts); used only for
+        # stations without a published history, never to override one.
+        source = sources[item["source"]]
+        path = raw / source["filename"]
+        evidence[item["source"]] = {"years": item["years"], "sha256": inspect_snapshot(path, source)["sha256"],
+                                    "kind": "derived_from_counts", "sheet": item["sheet"]}
+        found = inea_counts.campaigns(path, item["sheet"], set(item["years"]), codes)
+        for key, status in found.items():
+            if any(station == key[0] for station, _ in records):
+                raise ValueError(f"counts would override a published history for {key[0]}")
+        records.update(found)
         evidence[item["source"]]["stations"] = sorted({station for station, _ in found})
     for item in settings.get("transcription", []):
         source = sources[item["source"]]
