@@ -14,6 +14,8 @@ Setup is in the [README](../README.md#setup). Analysis commands use local snapsh
 | `uv run python -m rio_accessibility.metro_walk` | `metro-walk.json`, `metro-walk-cells.parquet` (run after `approaches`, `population`, `cases`) | [Metropolitan walking estimate](#metropolitan-walking-estimate--first-run-2026-12-25) |
 | `uv run python -m rio_accessibility.drive_network` | `drive-network/` (after `regional_network`) | [Metropolitan driving estimate](#metropolitan-driving-estimate--first-run-2026-12-25) |
 | `uv run python -m rio_accessibility.metro_drive` | `metro-drive.json`, `metro-drive-cells.parquet` (after `drive_network`, `approaches`) | [Metropolitan driving estimate](#metropolitan-driving-estimate--first-run-2026-12-25) |
+| `uv run python -m rio_accessibility.rail_gtfs` | `transit/rail-<scenario>.zip`, `rail-feeds.json` (after `regional_network`) | [Transit estimate](#transit-estimate-for-rio-residents--first-run-2026-12-25) |
+| `uv run python -m rio_accessibility.metro_transit` | `metro-transit.json`, `metro-transit-cells.parquet`, `transit/matrix-<scenario>.npz` (after `rail_gtfs`, `approaches`) | [Transit estimate](#transit-estimate-for-rio-residents--first-run-2026-12-25) |
 | `uv run python -m rio_accessibility.metro_walk --pilot-check` | `metro-walk-pilot-check.json` (run after `regional_network`, `population` and `local_walk`) | [Routing check](#routing-on-the-regional-network--2026-12-25) |
 | `uv run python -m rio_accessibility.population` | `population-cells.parquet`, `population-check.json` | [Metropolitan population](#metropolitan-population--2026-12-25) |
 | `uv run python -m rio_accessibility.cases` | `case-units.geojson`, `case-units.json` (run after `population`) | [Case units](#case-units--2026-12-25) |
@@ -229,6 +231,7 @@ the gain has been realized (the cells near Flamengo's FL004 segment) and
 | Restore (headline) | 449,610 | 1,075,620 | 626,010 |
 | Exclude unknown bay beaches | 449,610 | 814,357 | 364,747 |
 | Unknown bay beaches eligible in both | 724,525 | 1,075,620 | 351,095 |
+| Piscinão de Ramos counted as available today | 523,764 | 1,075,620 | 551,856 |
 
 About 260,000 of the headline gain rests on beaches without complete
 records, almost all on Ilha do Governador and at Ramos.
@@ -326,6 +329,7 @@ planning areas needs their official boundaries, a new source.
 | Congestion, speeds × 0.6 | 6,806,614 → 9,932,591 | 3,125,977 | 13.2 |
 | Unknown bay beaches excluded | 11,117,710 → 11,585,518 | 467,808 | |
 | Unknown bay beaches eligible in both | 11,678,824 → 11,722,525 | 43,701 | |
+| Piscinão de Ramos counted as available today | | 173,901 | 2.8 (median 0) |
 
 The count of residents newly within 45 minutes depends heavily on speed:
 with congestion, most of the Baixada crosses the threshold. The minutes
@@ -335,6 +339,66 @@ saved are the more stable measure. By case unit, the mean saving is about
 São João de Meriti, and 48 in Magé's Guia de Pacobaíba.
 
 19,507 residents (0.2%) have no drivable road within 300 m.
+
+By car the Piscinão de Ramos, beside Avenida Brasil, is within easy reach
+of much of the North Zone and the Baixada. Counted as available today, it
+cuts the mean saving from 8.3 to 2.8 minutes, with a median of zero.
+
+## Transit estimate for Rio residents · first run, 2026-12-25
+
+The 6,199,977 residents of the municipality of Rio (15,989 cells), routed
+with r5py 1.1.7 (R5 7.5.1) on the snapshot clipped to Rio and Niterói plus
+3 km. Feeds: the pinned SMTR bus and BRT feed and the assumed Metro, VLT,
+train and Barcas schedules ([`config/transit-rail.toml`](../config/transit-rail.toml)).
+Median travel time over departures between 08:00 and 10:00 on Saturday
+17 October 2026; destinations are the walking approaches thinned to 293
+points. Commands: `uv run python -m rio_accessibility.rail_gtfs`, then
+`uv run python -m rio_accessibility.metro_transit` (about 20 minutes per
+rail scenario on 30 threads; saved travel-time tables are reused).
+
+| Residents within, central rail | 2023–2025 records | Restored bay |
+| --- | ---: | ---: |
+| 30 min | 742,881 | 1,294,209 |
+| 45 min | 1,228,803 | 2,493,073 |
+| 60 min | 2,114,386 | 3,893,264 |
+
+**1,264,270 residents come newly within 45 minutes**; 201,817 are already
+within reach under the 2024–2025 reference and 1,062,453 remain. Among the
+4,631,797 timed within 90 minutes in both scenarios, the median saving is
+7.0 minutes and the mean 13.9.
+
+| Sensitivity | Within 45 min today | Newly within 45 | Median minutes saved |
+| --- | ---: | ---: | ---: |
+| Central rail (headline) | 1,228,803 | 1,264,270 | 7.0 |
+| Optimistic rail | 1,275,764 | 1,238,878 | 6.9 |
+| Pessimistic rail | 1,184,522 | 1,292,674 | 7.9 |
+| Unknown bay beaches excluded | | 211,282 | |
+| Unknown bay beaches eligible in both | | 121,157 | |
+| Piscinão de Ramos counted as available today | 2,203,863 | 289,210 | 0.0 (mean 2.1) |
+
+The rail assumptions barely move the result. Two choices do:
+
+- **Praia de Ramos** is the nearest restored beach for 926,442 of the newly
+  reached residents, as the bay beach closest to the Leopoldina trains and
+  Avenida Brasil. It has an INEA station (RM0000) but no history in the
+  pinned files, so it is restored under the unknown-beach policy.
+- **Piscinão de Ramos**, the treated artificial basin beside it, already
+  draws large crowds. The frozen headline leaves artificial basins out,
+  because a pool is not a beach; counted as available today, the gain falls
+  to 289,210. The truth lies between the two, depending on how far the
+  pool substitutes for a beach. The model measures access, not choice.
+
+| Case unit | Residents | Newly within 45 min | Median minutes saved |
+| --- | ---: | ---: | ---: |
+| Ilha do Governador | 184,531 | 183,235 | 66.0 |
+| Maré | 124,836 | 124,836 | 43.9 |
+| Ramos | 130,770 | 125,856 | 33.9 |
+
+587,170 residents have no qualifying beach within 90 minutes even after
+restoration, mostly in the far West Zone; the Sepetiba-side beaches are
+outside the inventory. R5 samples 60 random schedule phases for
+frequency-based trips, so times vary by about 0.6 minutes between runs;
+both water scenarios use the same saved table.
 
 ## Routing on the regional network · 2026-12-25
 

@@ -40,4 +40,6 @@ the inventory and produces `local-walk.svg`, `local-walk.json` and
 `local-walk.geojson` in `data/derived/`. See [all pilot commands](docs/pilot.md#commands)
 for the historical Flamengo comparison, ferries and shoreline review.
 
+Some inputs are assumptions waiting for better data, most importantly the Saturday rail and metro timetables. The roadmap lists [future improvements and contributions](docs/roadmap.md#future-improvements-and-contributions) where outside help would replace an assumption with data.
+
 Map data © OpenStreetMap contributors, ODbL. Population from IBGE Census 2022. Bathing classifications from INEA.

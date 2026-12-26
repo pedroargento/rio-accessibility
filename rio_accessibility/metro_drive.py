@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 import shapely
 
-from rio_accessibility.metro_walk import component_labels, eligible, nearest_approach
+from rio_accessibility.metro_walk import basin_items, component_labels, eligible, nearest_approach
 from rio_accessibility.screen import segment_for
 
 RIO_IBGE = "3304557"
@@ -169,8 +169,9 @@ def run(derived):
             "share_saving_10_or_more": round(float(w[delta >= 10].sum() / w.sum()), 3),
         }
 
-    def scenario(network, policy="restore"):
+    def scenario(network, policy="restore", extra=()):
         base, restored = eligible(rows, screen, "baseline", policy)
+        base, restored = base + list(extra), restored + list(extra)
         tb, _ = times(network, base)
         tr, br = times(network, restored)
         newly = (np.nan_to_num(tb, nan=np.inf) > primary) & (np.nan_to_num(tr, nan=np.inf) <= primary)
@@ -190,6 +191,7 @@ def run(derived):
     decomposition["remaining"] = decomposition["within_primary_restored"] - decomposition["within_primary_2024_2025"]
     policies = {p: scenario(free, p)[0] for p in ("exclude", "eligible_in_both")}
     congested = scenario(load_reverse(folder, settings["congestion_factor"]))[0]
+    with_basins = scenario(free, extra=basin_items(rows))[0]
 
     frame = pd.DataFrame({"municipality_ibge": cells["municipality_ibge"].values, "unit_id": unit,
                           "residents": residents, "newly": newly, "tb": tb, "tr": tr})
@@ -215,6 +217,7 @@ def run(derived):
         "realized_and_remaining": decomposition,
         "unknown_policy_sensitivity": policies,
         "congestion_sensitivity": {"factor": settings["congestion_factor"], **congested},
+        "artificial_basins_available_today": with_basins,
         "by_region": by_region,
         "by_municipality": by_municipality,
         "by_case_unit": by_unit,

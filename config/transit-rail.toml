@@ -1,0 +1,153 @@
+# Rail and ferry schedules assumed for the transit run (decided 2026-12-25).
+#
+# No operator publishes a timetable feed or a static Saturday timetable for
+# the Metro, VLT or SuperVia/TrensRJ; exact times exist only in their trip
+# planners and apps. Stops and their order come from the OSM route relations
+# in the pinned 1 January 2026 snapshot. Run times are along-track distance
+# divided by an assumed commercial speed (dwell included). Headways are
+# assumed Saturday-morning values from the evidence noted per line, with an
+# optimistic and a pessimistic value; the transit run reports all three.
+#
+# FUTURE IMPROVEMENT: replace these assumptions with official Saturday
+# timetables (operator planners, a Lei de Acesso à Informação request, or an
+# open-source contribution of a validated GTFS feed). See docs/roadmap.md.
+
+service_date = 2026-10-17          # Saturday, no holiday exception in SMTR calendar_dates
+service_start = "05:00"
+service_end = "23:30"
+scenarios = ["central", "optimistic", "pessimistic"]
+
+[speed_kmh]                        # commercial speed, dwell included
+subway = { central = 32, optimistic = 35, pessimistic = 28 }
+train = { central = 40, optimistic = 45, pessimistic = 35 }
+tram = { central = 15, optimistic = 17, pessimistic = 13 }
+
+# Each line: OSM relations whose stops are joined in order (optionally sliced
+# from a named stop), the GTFS route_type, and headways in minutes. The
+# reverse direction runs the same stops backwards.
+
+[[line]]
+id = "metro-1-4"
+name = "Metrô Linhas 1 e 4: Uruguai – Jardim Oceânico"
+mode = "subway"
+relations = [{ id = 285322 }, { id = 6432700 }]
+headway = { central = 6, optimistic = 5, pessimistic = 8 }
+evidence = "Weekend service Uruguai–Jardim Oceânico per MetrôRio (Sua Viagem, weekend notices 2026). Headway assumed; MetrôRio publishes none."
+
+[[line]]
+id = "metro-2"
+name = "Metrô Linha 2: Pavuna – General Osório (weekend)"
+mode = "subway"
+relations = [{ id = 285324 }, { id = 285322, from = "Botafogo" }]
+headway = { central = 7, optimistic = 6, pessimistic = 10 }
+evidence = "On Saturdays Line 2 runs Pavuna–General Osório (MetrôRio notice, 25/12/2026 banner). Headway assumed."
+
+[[line]]
+id = "vlt-1"
+name = "VLT 1: Santos Dumont – Terminal Gentileza"
+mode = "tram"
+relations = [{ id = 6667529 }]
+headway = { central = 15, optimistic = 12, pessimistic = 20 }
+evidence = "Saturday intervals of 12–20 minutes on lines 1, 3 and 4 (press reports of normal Saturday operation, 2025–2026)."
+
+[[line]]
+id = "vlt-2"
+name = "VLT 2: Praia Formosa – Praça XV"
+mode = "tram"
+relations = [{ id = 7064052 }]
+headway = { central = 30, optimistic = 20, pessimistic = 60 }
+evidence = "Line 2 runs at intervals of up to 60 minutes on Saturdays (press reports)."
+
+[[line]]
+id = "vlt-3"
+name = "VLT 3: Central – Santos Dumont"
+mode = "tram"
+relations = [{ id = 9453119 }]
+headway = { central = 15, optimistic = 12, pessimistic = 20 }
+evidence = "As VLT 1."
+
+[[line]]
+id = "vlt-4"
+name = "VLT 4: Terminal Gentileza – Praça XV"
+mode = "tram"
+relations = [{ id = 19644242 }]
+headway = { central = 15, optimistic = 12, pessimistic = 20 }
+evidence = "As VLT 1."
+
+[[line]]
+id = "train-deodoro"
+name = "Ramal Deodoro"
+mode = "train"
+relations = [{ id = 1609111 }]
+headway = { central = 15, optimistic = 12, pessimistic = 20 }
+evidence = "Assumed; the shortest, most frequent branch (weekday peak 10 minutes in operator notices)."
+
+[[line]]
+id = "train-santa-cruz"
+name = "Ramal Santa Cruz"
+mode = "train"
+relations = [{ id = 1609112 }]
+headway = { central = 20, optimistic = 17, pessimistic = 30 }
+evidence = "About 17 minutes on a January 2026 event Saturday (Diário do Transporte); regular Saturday assumed longer."
+
+[[line]]
+id = "train-japeri"
+name = "Ramal Japeri"
+mode = "train"
+relations = [{ id = 1589649 }]
+headway = { central = 20, optimistic = 17, pessimistic = 30 }
+evidence = "As Santa Cruz. TrensRJ reported Queimados–Japeri suspended in December 2026; its start date is unknown."
+pessimistic_until = "Queimados"
+
+[[line]]
+id = "train-paracambi"
+name = "Ramal Paracambi: Japeri – Paracambi"
+mode = "train"
+relations = [{ id = 9963668 }]
+headway = { central = 60, optimistic = 40, pessimistic = 90 }
+evidence = "Assumed shuttle. Suspended in December 2026 (TrensRJ notice); dropped in the pessimistic scenario."
+pessimistic_drop = true
+
+[[line]]
+id = "train-belford-roxo"
+name = "Ramal Belford Roxo"
+mode = "train"
+relations = [{ id = 1578053 }]
+headway = { central = 30, optimistic = 23, pessimistic = 40 }
+evidence = "Off-peak weekday average 23 minutes before February 2026 (Diário do Rio); Saturday assumed longer."
+
+[[line]]
+id = "train-saracuruna"
+name = "Ramal Saracuruna"
+mode = "train"
+relations = [{ id = 1306884 }, { id = 6018221 }]
+headway = { central = 20, optimistic = 20, pessimistic = 30 }
+evidence = "20 minutes Central–Saracuruna on a January 2026 event Saturday (Diário do Transporte)."
+
+[[line]]
+id = "train-guapimirim"
+name = "Ramal Guapimirim: Saracuruna – Guapimirim"
+mode = "train"
+relations = [{ id = 1604427 }]
+headway = { central = 120, optimistic = 90, pessimistic = 180 }
+evidence = "Diesel service with few daily trips; assumed."
+
+[[line]]
+id = "train-vila-inhomirim"
+name = "Ramal Vila Inhomirim: Saracuruna – Vila Inhomirim"
+mode = "train"
+relations = [{ id = 1604426 }]
+headway = { central = 60, optimistic = 60, pessimistic = 90 }
+evidence = "Diesel service; assumed."
+
+# Ferries use the pinned operator timetable (config/ferry-saturday.toml):
+# crossing times are the published upper values, with no assumption range.
+[[ferry]]
+id = "barcas-arariboia"
+relation = 610745
+timetable = ["praca-xv-to-arariboia", "arariboia-to-praca-xv"]
+
+[[ferry]]
+id = "barcas-paqueta"
+relation = 610748
+timetable = ["praca-xv-to-paqueta", "paqueta-to-praca-xv"]

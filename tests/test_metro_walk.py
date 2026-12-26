@@ -57,3 +57,10 @@ def test_scenarios_restore_bay_segments_and_hold_alternatives_fixed():
     assert ids(eligible(rows, screen, "baseline", "eligible_in_both")[0]) == [0, 2, 3]
     # Alternatives keep their 2023-2025 status even under the recent period.
     assert 4 not in ids(eligible(rows, screen, "recent", "restore")[0])
+
+
+def test_basins_reuse_proxy_beach_approaches():
+    from rio_accessibility.metro_walk import basin_items
+    rows = [{"beach_id": "ramos", "node_id": 5, "index": 2, "connector_minutes": 0.1},
+            {"beach_id": "flamengo", "node_id": 6, "index": 3, "connector_minutes": 0.0}]
+    assert basin_items(rows) == [(2, 0.1, "piscinao-ramos|basin|5")]

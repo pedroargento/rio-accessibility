@@ -265,6 +265,20 @@ def pilot_check(derived):
     return report
 
 
+def basin_items(approaches):
+    """Approach items for open artificial bathing basins (config/artificial-basins.csv).
+
+    A basin is reached through its proxy beach's approaches and counts as
+    available in both scenarios. Used only for the paired sensitivity: the
+    frozen headline leaves basins out.
+    """
+    import csv
+    with Path("config/artificial-basins.csv").open(encoding="utf-8") as stream:
+        proxies = {r["proxy_beach"]: r["basin_id"] for r in csv.DictReader(stream) if r["status"] == "open"}
+    return [(row["index"], row["connector_minutes"], f"{proxies[row['beach_id']]}|basin|{row['node_id']}")
+            for row in approaches if row["beach_id"] in proxies]
+
+
 def eligible(approaches, screen, period, policy, excluded=()):
     """Return (baseline, restored) approach lists for one water period and unknown policy.
 
@@ -372,6 +386,9 @@ def run(derived):
     decomposition["realized"] = decomposition["within_primary_2024_2025"] - decomposition["within_primary_2023_2025"]
     decomposition["remaining"] = decomposition["within_primary_restored"] - decomposition["within_primary_2024_2025"]
     barrier = compare(*eligible(rows, screen, "baseline", "restore", excluded=closed))[0]
+    basins = basin_items(rows)
+    base_h, restored_h = eligible(rows, screen, "baseline", "restore")
+    with_basins = compare(base_h + basins, restored_h + basins)[0]
 
     frame = pd.DataFrame({"cell_id": cells["cell_id"], "municipality_ibge": cells["municipality_ibge"],
                           "unit_id": cells["unit_id"], "residents": residents, "newly": newly,
@@ -391,6 +408,7 @@ def run(derived):
         "realized_and_remaining": decomposition,
         "unknown_policy_sensitivity": scenarios,
         "excluding_documented_barriers": barrier,
+        "artificial_basins_available_today": with_basins,
         "newly_within_primary_by_municipality": by_municipality,
         "newly_within_primary_by_case_unit": by_unit,
         "newly_within_primary_by_restored_beach": {k: int(v) for k, v in by_beach.items()},

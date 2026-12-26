@@ -153,6 +153,13 @@ travel_time_statistic = "median over departures in the window"
 engine = "r5py"
 # r5py 1.1.7 (locked) downloads R5 v7.5.1 (r5-v7.5.1-r5py-all.jar, sha256
 # d50be106cadd7b636cfc0e209052767d7df570629f79fdf98ecd5cf5d2d89be7) on first use; Java 21.
+# R5 samples 60 random schedule phases (Monte Carlo draws) for
+# frequency-based trips, so travel times vary between runs: on a 40-origin
+# check, nearest-beach times moved by 0.6 minutes on average and at most 2.
+# Baseline and restored scenarios come from the same saved travel-time
+# table (data/derived/transit/matrix-<scenario>.npz), so the paired gain is
+# not affected; the saved tables make reruns reproducible.
+horizon_minutes = 90
 
 [driving]
 endpoint = "legal road approach near each beach"
